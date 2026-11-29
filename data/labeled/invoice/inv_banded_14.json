@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Wood, Ramos and Sampson",
+  "invoice_date": "2025-10-21",
+  "invoice_number": "A-2025-7895",
+  "currency": null,
+  "subtotal": 5247.14,
+  "tax": 314.83,
+  "total": 5561.97,
+  "line_items": [
+    {
+      "description": "Wireless keyboard",
+      "quantity": 12.0,
+      "unit_price": 134.46,
+      "amount": 1613.52
+    },
+    {
+      "description": "Support plan",
+      "quantity": 7.5,
+      "unit_price": 273.34,
+      "amount": 2050.05
+    },
+    {
+      "description": "Project management",
+      "quantity": 12.0,
+      "unit_price": 104.68,
+      "amount": 1256.16
+    },
+    {
+      "description": "Server maintenance",
+      "quantity": 1.0,
+      "unit_price": 327.41,
+      "amount": 327.41
+    }
+  ]
+}

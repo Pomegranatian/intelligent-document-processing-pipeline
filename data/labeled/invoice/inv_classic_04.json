@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Rice-Maddox",
+  "invoice_date": "2025-03-09",
+  "invoice_number": "S710-QA",
+  "currency": null,
+  "subtotal": 32132.01,
+  "tax": 1606.6,
+  "total": 33738.61,
+  "line_items": [
+    {
+      "description": "HDMI cable 2m",
+      "quantity": 12.0,
+      "unit_price": 166.99,
+      "amount": 2003.88
+    },
+    {
+      "description": "Paper (case of 10 reams)",
+      "quantity": 1.0,
+      "unit_price": 143.85,
+      "amount": 143.85
+    },
+    {
+      "description": "Market research survey",
+      "quantity": 12.0,
+      "unit_price": 2494.83,
+      "amount": 29937.96
+    },
+    {
+      "description": "Paper (case of 10 reams)",
+      "quantity": 1.0,
+      "unit_price": 46.32,
+      "amount": 46.32
+    }
+  ]
+}

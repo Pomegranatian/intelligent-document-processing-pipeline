@@ -1,0 +1,17 @@
+{
+  "vendor_name": "Stuart, Higgins and Strickland",
+  "invoice_date": "2026-08-22",
+  "invoice_number": "K379-QA",
+  "currency": "USD",
+  "subtotal": 744.0,
+  "tax": 46.5,
+  "total": 790.5,
+  "line_items": [
+    {
+      "description": "Project management",
+      "quantity": 12.0,
+      "unit_price": 62.0,
+      "amount": 744.0
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Decker, Nguyen and Chavez",
+  "invoice_date": "2026-10-06",
+  "invoice_number": "662445",
+  "currency": "USD",
+  "subtotal": 6840.63,
+  "tax": 427.54,
+  "total": 7268.17,
+  "line_items": [
+    {
+      "description": "Video editing",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1992.55
+    },
+    {
+      "description": "Video editing",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 508.56
+    },
+    {
+      "description": "Quarterly tax filing",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 2488.8
+    },
+    {
+      "description": "Website redesign phase 1",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1356.98
+    },
+    {
+      "description": "Legal review of contract",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 493.74
+    }
+  ]
+}

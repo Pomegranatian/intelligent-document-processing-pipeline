@@ -1,0 +1,53 @@
+{
+  "vendor_name": "Richardson-Curry",
+  "invoice_date": "2026-01-19",
+  "invoice_number": "INV-84177",
+  "currency": "USD",
+  "subtotal": 14777.71,
+  "tax": 1034.44,
+  "total": 15812.15,
+  "line_items": [
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 1.0,
+      "unit_price": 17.68,
+      "amount": 17.68
+    },
+    {
+      "description": "Market research survey",
+      "quantity": 1.0,
+      "unit_price": 8.42,
+      "amount": 8.42
+    },
+    {
+      "description": "Consulting hours",
+      "quantity": 12.0,
+      "unit_price": 216.79,
+      "amount": 2601.48
+    },
+    {
+      "description": "Annual domain renewal",
+      "quantity": 5.0,
+      "unit_price": 290.39,
+      "amount": 1451.95
+    },
+    {
+      "description": "Training session",
+      "quantity": 12.0,
+      "unit_price": 387.09,
+      "amount": 4645.08
+    },
+    {
+      "description": "Annual domain renewal",
+      "quantity": 2.0,
+      "unit_price": 350.13,
+      "amount": 700.26
+    },
+    {
+      "description": "Database tuning",
+      "quantity": 12.0,
+      "unit_price": 446.07,
+      "amount": 5352.84
+    }
+  ]
+}

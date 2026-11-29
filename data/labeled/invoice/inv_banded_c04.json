@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Wilkins-Begum",
+  "invoice_date": "2026-09-01",
+  "invoice_number": "229556",
+  "currency": "GBP",
+  "subtotal": 6499.34,
+  "tax": 568.69,
+  "total": 7068.03,
+  "line_items": [
+    {
+      "description": "HDMI cable 2m",
+      "quantity": 2.0,
+      "unit_price": 1417.87,
+      "amount": 2835.74
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 1.0,
+      "unit_price": 57.57,
+      "amount": 57.57
+    },
+    {
+      "description": "Office chair",
+      "quantity": 3.0,
+      "unit_price": 166.87,
+      "amount": 500.61
+    },
+    {
+      "description": "Custom API integration",
+      "quantity": 5.0,
+      "unit_price": 588.42,
+      "amount": 2942.1
+    },
+    {
+      "description": "SEO report",
+      "quantity": 3.0,
+      "unit_price": 54.44,
+      "amount": 163.32
+    }
+  ]
+}

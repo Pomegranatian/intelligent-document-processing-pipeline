@@ -1,0 +1,59 @@
+{
+  "vendor_name": "Moore PLC",
+  "invoice_date": "2026-05-18",
+  "invoice_number": "INV-47700",
+  "currency": null,
+  "subtotal": 25899.41,
+  "tax": 2266.2,
+  "total": 28165.61,
+  "line_items": [
+    {
+      "description": "Server maintenance",
+      "quantity": 1.0,
+      "unit_price": 54.36,
+      "amount": 54.36
+    },
+    {
+      "description": "Backup storage 1TB",
+      "quantity": 12.0,
+      "unit_price": 1082.89,
+      "amount": 12994.68
+    },
+    {
+      "description": "Security audit",
+      "quantity": 5.0,
+      "unit_price": 32.31,
+      "amount": 161.55
+    },
+    {
+      "description": "Database tuning",
+      "quantity": 4.0,
+      "unit_price": 137.69,
+      "amount": 550.76
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 4.0,
+      "unit_price": 166.27,
+      "amount": 665.08
+    },
+    {
+      "description": "Onboarding workshop",
+      "quantity": 1.0,
+      "unit_price": 42.46,
+      "amount": 42.46
+    },
+    {
+      "description": "Software license",
+      "quantity": 4.0,
+      "unit_price": 2104.72,
+      "amount": 8418.88
+    },
+    {
+      "description": "Annual domain renewal",
+      "quantity": 12.0,
+      "unit_price": 250.97,
+      "amount": 3011.64
+    }
+  ]
+}

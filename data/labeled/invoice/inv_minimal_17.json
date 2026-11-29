@@ -1,0 +1,17 @@
+{
+  "vendor_name": "Green-Ewing",
+  "invoice_date": "2026-10-28",
+  "invoice_number": "INV-42044",
+  "currency": "USD",
+  "subtotal": 3189.24,
+  "tax": 199.33,
+  "total": 3388.57,
+  "line_items": [
+    {
+      "description": "Legal review of contract",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3189.24
+    }
+  ]
+}

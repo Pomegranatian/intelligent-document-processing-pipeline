@@ -1,0 +1,59 @@
+{
+  "vendor_name": "Swamy-Bhakta",
+  "invoice_date": "2025-06-13",
+  "invoice_number": "640139",
+  "currency": "INR",
+  "subtotal": 1307925.13,
+  "tax": 130792.51,
+  "total": 1438717.64,
+  "line_items": [
+    {
+      "description": "Cloud hosting (monthly)",
+      "quantity": 10.0,
+      "unit_price": 1678.27,
+      "amount": 16782.7
+    },
+    {
+      "description": "Laptop stand",
+      "quantity": 2.0,
+      "unit_price": 18157.67,
+      "amount": 36315.34
+    },
+    {
+      "description": "HDMI cable 2m",
+      "quantity": 12.0,
+      "unit_price": 67367.88,
+      "amount": 808414.56
+    },
+    {
+      "description": "Security audit",
+      "quantity": 7.5,
+      "unit_price": 31585.71,
+      "amount": 236892.82
+    },
+    {
+      "description": "Mobile app QA testing",
+      "quantity": 1.0,
+      "unit_price": 2162.62,
+      "amount": 2162.62
+    },
+    {
+      "description": "Custom API integration",
+      "quantity": 12.0,
+      "unit_price": 1875.2,
+      "amount": 22502.4
+    },
+    {
+      "description": "Office chair",
+      "quantity": 5.0,
+      "unit_price": 3291.21,
+      "amount": 16456.05
+    },
+    {
+      "description": "Data migration",
+      "quantity": 12.0,
+      "unit_price": 14033.22,
+      "amount": 168398.64
+    }
+  ]
+}

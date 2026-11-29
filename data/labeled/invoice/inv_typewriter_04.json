@@ -1,0 +1,53 @@
+{
+  "vendor_name": "Turner, Hill and Brown",
+  "invoice_date": "2026-08-13",
+  "invoice_number": "T872-QA",
+  "currency": null,
+  "subtotal": 14278.54,
+  "tax": 856.71,
+  "total": 15135.25,
+  "line_items": [
+    {
+      "description": "Cloud hosting (monthly)",
+      "quantity": 12.0,
+      "unit_price": 277.65,
+      "amount": 3331.8
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 3.0,
+      "unit_price": 1366.2,
+      "amount": 4098.6
+    },
+    {
+      "description": "Onboarding workshop",
+      "quantity": 1.0,
+      "unit_price": 95.99,
+      "amount": 95.99
+    },
+    {
+      "description": "Data migration",
+      "quantity": 4.0,
+      "unit_price": 52.75,
+      "amount": 211.0
+    },
+    {
+      "description": "Annual domain renewal",
+      "quantity": 10.0,
+      "unit_price": 240.41,
+      "amount": 2404.1
+    },
+    {
+      "description": "27in monitor",
+      "quantity": 2.5,
+      "unit_price": 57.66,
+      "amount": 144.15
+    },
+    {
+      "description": "Data migration",
+      "quantity": 2.0,
+      "unit_price": 1996.45,
+      "amount": 3992.9
+    }
+  ]
+}

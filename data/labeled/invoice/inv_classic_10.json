@@ -1,0 +1,47 @@
+{
+  "vendor_name": "Harris-Walters",
+  "invoice_date": "2025-07-29",
+  "invoice_number": "820892",
+  "currency": null,
+  "subtotal": 1685.48,
+  "tax": 134.84,
+  "total": 1820.32,
+  "line_items": [
+    {
+      "description": "Shipping and handling",
+      "quantity": 2.0,
+      "unit_price": 104.5,
+      "amount": 209.0
+    },
+    {
+      "description": "Data migration",
+      "quantity": 1.0,
+      "unit_price": 4.52,
+      "amount": 4.52
+    },
+    {
+      "description": "Copywriting",
+      "quantity": 10.0,
+      "unit_price": 15.94,
+      "amount": 159.4
+    },
+    {
+      "description": "Consulting hours",
+      "quantity": 3.0,
+      "unit_price": 208.98,
+      "amount": 626.94
+    },
+    {
+      "description": "SEO report",
+      "quantity": 7.5,
+      "unit_price": 49.76,
+      "amount": 373.2
+    },
+    {
+      "description": "Security audit",
+      "quantity": 1.0,
+      "unit_price": 312.42,
+      "amount": 312.42
+    }
+  ]
+}

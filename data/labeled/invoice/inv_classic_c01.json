@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Evans, Jones and Holmes",
+  "invoice_date": "2025-09-13",
+  "invoice_number": "313071",
+  "currency": "GBP",
+  "subtotal": 2396.59,
+  "tax": 149.79,
+  "total": 2546.38,
+  "line_items": [
+    {
+      "description": "Backup storage 1TB",
+      "quantity": 3.0,
+      "unit_price": 172.44,
+      "amount": 517.32
+    },
+    {
+      "description": "Market research survey",
+      "quantity": 1.0,
+      "unit_price": 1715.03,
+      "amount": 1715.03
+    },
+    {
+      "description": "Mobile app QA testing",
+      "quantity": 2.0,
+      "unit_price": 82.12,
+      "amount": 164.24
+    }
+  ]
+}

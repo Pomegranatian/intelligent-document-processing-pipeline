@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Rodriguez, Figueroa and Sanchez",
+  "invoice_date": "2026-10-17",
+  "invoice_number": "K559-WX",
+  "currency": "USD",
+  "subtotal": 10355.21,
+  "tax": 647.2,
+  "total": 11002.41,
+  "line_items": [
+    {
+      "description": "Onboarding workshop",
+      "quantity": 1.0,
+      "unit_price": 45.53,
+      "amount": 45.53
+    },
+    {
+      "description": "Cloud hosting (monthly)",
+      "quantity": 12.0,
+      "unit_price": 859.14,
+      "amount": 10309.68
+    }
+  ]
+}

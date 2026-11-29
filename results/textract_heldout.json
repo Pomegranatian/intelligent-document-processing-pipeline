@@ -1,0 +1,2188 @@
+{
+  "summary": {
+    "docs": 44,
+    "field_accuracy": 0.9642857142857143,
+    "line_accuracy": 0.9543560606060606,
+    "fully_correct_rate": 0.7045454545454546,
+    "per_field": {
+      "vendor_name": 0.8636363636363636,
+      "invoice_date": 1.0,
+      "invoice_number": 0.8863636363636364,
+      "currency": 1.0,
+      "subtotal": 1.0,
+      "tax": 1.0,
+      "total": 1.0
+    },
+    "approach": "textract",
+    "split": "heldout",
+    "missing_cache": 0,
+    "cost_per_doc_usd": 0.01,
+    "p95_latency_s": 2.746,
+    "by_currency": {
+      "EUR": {
+        "docs": 2,
+        "field_accuracy": 0.9285714285714286,
+        "line_accuracy": 0.6666666666666666,
+        "fully_correct_rate": 0.5,
+        "per_field": {
+          "vendor_name": 1.0,
+          "invoice_date": 1.0,
+          "invoice_number": 0.5,
+          "currency": 1.0,
+          "subtotal": 1.0,
+          "tax": 1.0,
+          "total": 1.0
+        }
+      },
+      "GBP": {
+        "docs": 2,
+        "field_accuracy": 1.0,
+        "line_accuracy": 1.0,
+        "fully_correct_rate": 1.0,
+        "per_field": {
+          "vendor_name": 1.0,
+          "invoice_date": 1.0,
+          "invoice_number": 1.0,
+          "currency": 1.0,
+          "subtotal": 1.0,
+          "tax": 1.0,
+          "total": 1.0
+        }
+      },
+      "INR": {
+        "docs": 2,
+        "field_accuracy": 0.8571428571428571,
+        "line_accuracy": 1.0,
+        "fully_correct_rate": 0.0,
+        "per_field": {
+          "vendor_name": 0.5,
+          "invoice_date": 1.0,
+          "invoice_number": 0.5,
+          "currency": 1.0,
+          "subtotal": 1.0,
+          "tax": 1.0,
+          "total": 1.0
+        }
+      },
+      "JPY": {
+        "docs": 2,
+        "field_accuracy": 1.0,
+        "line_accuracy": 1.0,
+        "fully_correct_rate": 1.0,
+        "per_field": {
+          "vendor_name": 1.0,
+          "invoice_date": 1.0,
+          "invoice_number": 1.0,
+          "currency": 1.0,
+          "subtotal": 1.0,
+          "tax": 1.0,
+          "total": 1.0
+        }
+      },
+      "USD": {
+        "docs": 28,
+        "field_accuracy": 0.9744897959183673,
+        "line_accuracy": 0.994047619047619,
+        "fully_correct_rate": 0.7857142857142857,
+        "per_field": {
+          "vendor_name": 0.8928571428571429,
+          "invoice_date": 1.0,
+          "invoice_number": 0.9285714285714286,
+          "currency": 1.0,
+          "subtotal": 1.0,
+          "tax": 1.0,
+          "total": 1.0
+        }
+      },
+      "none": {
+        "docs": 8,
+        "field_accuracy": 0.9464285714285714,
+        "line_accuracy": 0.853125,
+        "fully_correct_rate": 0.5,
+        "per_field": {
+          "vendor_name": 0.75,
+          "invoice_date": 1.0,
+          "invoice_number": 0.875,
+          "currency": 1.0,
+          "subtotal": 1.0,
+          "tax": 1.0,
+          "total": 1.0
+        }
+      }
+    }
+  },
+  "docs": [
+    {
+      "doc_id": "inv_grid_01",
+      "template": "grid",
+      "degraded": true,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Coffey-Patton",
+        "invoice_date": "2025-10-23",
+        "invoice_number": "214532",
+        "currency": "USD",
+        "subtotal": 9751.66,
+        "tax": 682.62,
+        "total": 10434.28,
+        "line_items": [
+          {
+            "description": "Server maintenance",
+            "quantity": 2.5,
+            "unit_price": 1132.49,
+            "amount": 2831.22
+          },
+          {
+            "description": "Annual domain renewal",
+            "quantity": 2.0,
+            "unit_price": 290.05,
+            "amount": 580.1
+          },
+          {
+            "description": "Desk lamp",
+            "quantity": 1.0,
+            "unit_price": 157.79,
+            "amount": 157.79
+          },
+          {
+            "description": "Server maintenance",
+            "quantity": 7.5,
+            "unit_price": 824.34,
+            "amount": 6182.55
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_02",
+      "template": "grid",
+      "degraded": false,
+      "currency": "none",
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "invoice_number: predicted None, expected 'M835-NE'"
+      ],
+      "prediction": {
+        "vendor_name": "Mendoza, Bennett and Frye",
+        "invoice_date": "2025-12-05",
+        "invoice_number": null,
+        "currency": null,
+        "subtotal": 11738.27,
+        "tax": 704.3,
+        "total": 12442.57,
+        "line_items": [
+          {
+            "description": "Project management",
+            "quantity": 1.0,
+            "unit_price": 42.15,
+            "amount": 42.15
+          },
+          {
+            "description": "Backup storage 1TB",
+            "quantity": 7.5,
+            "unit_price": 56.36,
+            "amount": 422.7
+          },
+          {
+            "description": "Logo design",
+            "quantity": 3.0,
+            "unit_price": 2014.32,
+            "amount": 6042.96
+          },
+          {
+            "description": "Project management",
+            "quantity": 10.0,
+            "unit_price": 45.37,
+            "amount": 453.7
+          },
+          {
+            "description": "Office chair",
+            "quantity": 1.0,
+            "unit_price": 72.36,
+            "amount": 72.36
+          },
+          {
+            "description": "Training session",
+            "quantity": 2.5,
+            "unit_price": 57.88,
+            "amount": 144.7
+          },
+          {
+            "description": "Market research\nsurvey",
+            "quantity": 12.0,
+            "unit_price": 375.67,
+            "amount": 4508.04
+          },
+          {
+            "description": "Installation labor",
+            "quantity": 1.0,
+            "unit_price": 51.66,
+            "amount": 51.66
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_03",
+      "template": "grid",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Harris PLC",
+        "invoice_date": "2026-08-05",
+        "invoice_number": "INV-71000",
+        "currency": "USD",
+        "subtotal": 1260.0,
+        "tax": 0.0,
+        "total": 1260.0,
+        "line_items": [
+          {
+            "description": "Shipping and handling",
+            "quantity": 1.0,
+            "unit_price": 277.17,
+            "amount": 277.17
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 1.0,
+            "unit_price": 92.43,
+            "amount": 92.43
+          },
+          {
+            "description": "Installation labor",
+            "quantity": 2.0,
+            "unit_price": 190.42,
+            "amount": 380.84
+          },
+          {
+            "description": "Copywriting",
+            "quantity": 2.0,
+            "unit_price": 254.78,
+            "amount": 509.56
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_04",
+      "template": "grid",
+      "degraded": true,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Gentry and Sons",
+        "invoice_date": "2026-05-30",
+        "invoice_number": "444056",
+        "currency": "USD",
+        "subtotal": 17762.69,
+        "tax": 1065.76,
+        "total": 18828.45,
+        "line_items": [
+          {
+            "description": "Logo design",
+            "quantity": 2.5,
+            "unit_price": 1019.58,
+            "amount": 2548.95
+          },
+          {
+            "description": "SSL certificate",
+            "quantity": 2.0,
+            "unit_price": 1355.46,
+            "amount": 2710.92
+          },
+          {
+            "description": "Security audit",
+            "quantity": 4.0,
+            "unit_price": 1990.44,
+            "amount": 7961.76
+          },
+          {
+            "description": "Desk lamp",
+            "quantity": 2.0,
+            "unit_price": 2053.48,
+            "amount": 4106.96
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 10.0,
+            "unit_price": 43.41,
+            "amount": 434.1
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_05",
+      "template": "grid",
+      "degraded": true,
+      "currency": "none",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 0.625,
+      "fully_correct": false,
+      "errors": [
+        "line missing/wrong: {'description': 'Data migration', 'quantity': 1.0, 'unit_price': 27.73, 'amount': 27.73}",
+        "line missing/wrong: {'description': 'Logo design', 'quantity': 1.0, 'unit_price': 1510.57, 'amount': 1510.57}",
+        "line missing/wrong: {'description': 'Paper (case of 10 reams)', 'quantity': 1.0, 'unit_price': 1372.31, 'amount': 1372.31}"
+      ],
+      "prediction": {
+        "vendor_name": "Lopez and Sons",
+        "invoice_date": "2025-02-26",
+        "invoice_number": "359535",
+        "currency": null,
+        "subtotal": 15315.82,
+        "tax": 1340.13,
+        "total": 16655.95,
+        "line_items": [
+          {
+            "description": "Training session",
+            "quantity": 1.0,
+            "unit_price": 215.31,
+            "amount": 215.31
+          },
+          {
+            "description": "Data migration",
+            "quantity": 2.5,
+            "unit_price": 5.22,
+            "amount": 13.05
+          },
+          {
+            "description": "Data migration",
+            "quantity": null,
+            "unit_price": 27.73,
+            "amount": 27.73
+          },
+          {
+            "description": "Project management",
+            "quantity": 5.0,
+            "unit_price": 2014.84,
+            "amount": 10074.2
+          },
+          {
+            "description": "Custom API integration",
+            "quantity": 3.0,
+            "unit_price": 190.04,
+            "amount": 570.12
+          },
+          {
+            "description": "Annual domain renewal",
+            "quantity": 1.0,
+            "unit_price": 1532.53,
+            "amount": 1532.53
+          },
+          {
+            "description": "Logo design",
+            "quantity": null,
+            "unit_price": 1510.57,
+            "amount": 1510.57
+          },
+          {
+            "description": "Paper (case of 10 reams)",
+            "quantity": null,
+            "unit_price": 1372.31,
+            "amount": 1372.31
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_06",
+      "template": "grid",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Durham, Todd and Pham",
+        "invoice_date": "2026-03-06",
+        "invoice_number": "INV-62725",
+        "currency": "USD",
+        "subtotal": 941.02,
+        "tax": 58.81,
+        "total": 999.83,
+        "line_items": [
+          {
+            "description": "Software license",
+            "quantity": 2.0,
+            "unit_price": 470.51,
+            "amount": 941.02
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_07",
+      "template": "grid",
+      "degraded": false,
+      "currency": "none",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Hansen Ltd",
+        "invoice_date": "2025-02-27",
+        "invoice_number": "B452-QA",
+        "currency": null,
+        "subtotal": 34041.87,
+        "tax": 2978.66,
+        "total": 37020.53,
+        "line_items": [
+          {
+            "description": "Shipping and handling",
+            "quantity": 10.0,
+            "unit_price": 2324.43,
+            "amount": 23244.3
+          },
+          {
+            "description": "27in monitor",
+            "quantity": 12.0,
+            "unit_price": 288.66,
+            "amount": 3463.92
+          },
+          {
+            "description": "Office chair",
+            "quantity": 7.5,
+            "unit_price": 977.82,
+            "amount": 7333.65
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_08",
+      "template": "grid",
+      "degraded": true,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Good Group",
+        "invoice_date": "2026-02-23",
+        "invoice_number": "A-2026-1515",
+        "currency": "USD",
+        "subtotal": 2514.34,
+        "tax": 251.43,
+        "total": 2765.77,
+        "line_items": [
+          {
+            "description": "Training session",
+            "quantity": 2.0,
+            "unit_price": 25.08,
+            "amount": 50.16
+          },
+          {
+            "description": "Project management",
+            "quantity": 2.5,
+            "unit_price": 217.43,
+            "amount": 543.58
+          },
+          {
+            "description": "Onboarding workshop",
+            "quantity": 10.0,
+            "unit_price": 192.06,
+            "amount": 1920.6
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_09",
+      "template": "grid",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "invoice_number: predicted None, expected 'C922-QA'"
+      ],
+      "prediction": {
+        "vendor_name": "Flores, Harper and Chambers",
+        "invoice_date": "2026-08-25",
+        "invoice_number": null,
+        "currency": "USD",
+        "subtotal": 6565.59,
+        "tax": 656.56,
+        "total": 7222.15,
+        "line_items": [
+          {
+            "description": "Security audit",
+            "quantity": 5.0,
+            "unit_price": 15.7,
+            "amount": 78.5
+          },
+          {
+            "description": "Copywriting",
+            "quantity": 2.0,
+            "unit_price": 99.89,
+            "amount": 199.78
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 2.5,
+            "unit_price": 2321.77,
+            "amount": 5804.43
+          },
+          {
+            "description": "SSL certificate",
+            "quantity": 2.0,
+            "unit_price": 241.44,
+            "amount": 482.88
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_10",
+      "template": "grid",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Sanchez-Harris",
+        "invoice_date": "2026-02-28",
+        "invoice_number": "305721",
+        "currency": "USD",
+        "subtotal": 5208.72,
+        "tax": 364.61,
+        "total": 5573.33,
+        "line_items": [
+          {
+            "description": "Project management",
+            "quantity": 12.0,
+            "unit_price": 434.06,
+            "amount": 5208.72
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_11",
+      "template": "grid",
+      "degraded": true,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Garcia-Zavala",
+        "invoice_date": "2025-09-09",
+        "invoice_number": "INV-22624",
+        "currency": "USD",
+        "subtotal": 32524.02,
+        "tax": 1951.44,
+        "total": 34475.46,
+        "line_items": [
+          {
+            "description": "Market research survey",
+            "quantity": 10.0,
+            "unit_price": 292.85,
+            "amount": 2928.5
+          },
+          {
+            "description": "Market research survey",
+            "quantity": 5.0,
+            "unit_price": 755.46,
+            "amount": 3777.3
+          },
+          {
+            "description": "Support plan",
+            "quantity": 1.0,
+            "unit_price": 55.35,
+            "amount": 55.35
+          },
+          {
+            "description": "Wireless keyboard",
+            "quantity": 1.0,
+            "unit_price": 287.19,
+            "amount": 287.19
+          },
+          {
+            "description": "HDMI cable 2m",
+            "quantity": 7.5,
+            "unit_price": 419.2,
+            "amount": 3144.0
+          },
+          {
+            "description": "Market research survey",
+            "quantity": 3.0,
+            "unit_price": 276.83,
+            "amount": 830.49
+          },
+          {
+            "description": "Server maintenance",
+            "quantity": 1.0,
+            "unit_price": 424.89,
+            "amount": 424.89
+          },
+          {
+            "description": "Paper (case of 10 reams)",
+            "quantity": 10.0,
+            "unit_price": 2107.63,
+            "amount": 21076.3
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_12",
+      "template": "grid",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Taylor-Mccoy",
+        "invoice_date": "2026-01-18",
+        "invoice_number": "INV-49226",
+        "currency": "USD",
+        "subtotal": 10993.39,
+        "tax": 961.92,
+        "total": 11955.31,
+        "line_items": [
+          {
+            "description": "Onboarding workshop",
+            "quantity": 5.0,
+            "unit_price": 874.3,
+            "amount": 4371.5
+          },
+          {
+            "description": "Custom API integration",
+            "quantity": 7.5,
+            "unit_price": 280.96,
+            "amount": 2107.2
+          },
+          {
+            "description": "Onboarding workshop",
+            "quantity": 4.0,
+            "unit_price": 34.95,
+            "amount": 139.8
+          },
+          {
+            "description": "Support plan",
+            "quantity": 5.0,
+            "unit_price": 51.34,
+            "amount": 256.7
+          },
+          {
+            "description": "Server maintenance",
+            "quantity": 2.0,
+            "unit_price": 355.16,
+            "amount": 710.32
+          },
+          {
+            "description": "Support plan",
+            "quantity": 1.0,
+            "unit_price": 988.78,
+            "amount": 988.78
+          },
+          {
+            "description": "27in monitor",
+            "quantity": 1.0,
+            "unit_price": 2419.09,
+            "amount": 2419.09
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_13",
+      "template": "grid",
+      "degraded": true,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 0.8333333333333334,
+      "fully_correct": false,
+      "errors": [
+        "line missing/wrong: {'description': 'Backup storage 1TB', 'quantity': 4.0, 'unit_price': 1198.15, 'amount': 4792.6}"
+      ],
+      "prediction": {
+        "vendor_name": "Perez, Sutton and Abbott",
+        "invoice_date": "2026-02-03",
+        "invoice_number": "A-2026-5910",
+        "currency": "USD",
+        "subtotal": 20388.25,
+        "tax": 1783.97,
+        "total": 22172.22,
+        "line_items": [
+          {
+            "description": "Onboarding workshop",
+            "quantity": 4.0,
+            "unit_price": 2475.8,
+            "amount": 9903.2
+          },
+          {
+            "description": "Data migration",
+            "quantity": 10.0,
+            "unit_price": 45.75,
+            "amount": 457.5
+          },
+          {
+            "description": "Cloud hosting (monthly)",
+            "quantity": 3.0,
+            "unit_price": 268.71,
+            "amount": 806.13
+          },
+          {
+            "description": "Custom API integration",
+            "quantity": 7.5,
+            "unit_price": 397.48,
+            "amount": 2981.1
+          },
+          {
+            "description": "Backup storage ITB",
+            "quantity": 4.0,
+            "unit_price": 1198.15,
+            "amount": 4792.6
+          },
+          {
+            "description": "27in monitor",
+            "quantity": 2.0,
+            "unit_price": 723.86,
+            "amount": 1447.72
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_14",
+      "template": "grid",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Mcfarland LLC",
+        "invoice_date": "2026-03-18",
+        "invoice_number": "A-2026-9884",
+        "currency": "USD",
+        "subtotal": 15127.61,
+        "tax": 1058.93,
+        "total": 16186.54,
+        "line_items": [
+          {
+            "description": "Onboarding workshop",
+            "quantity": 10.0,
+            "unit_price": 198.74,
+            "amount": 1987.4
+          },
+          {
+            "description": "Project management",
+            "quantity": 12.0,
+            "unit_price": 170.31,
+            "amount": 2043.72
+          },
+          {
+            "description": "Printer toner cartridge",
+            "quantity": 4.0,
+            "unit_price": 47.63,
+            "amount": 190.52
+          },
+          {
+            "description": "27in monitor",
+            "quantity": 7.5,
+            "unit_price": 107.21,
+            "amount": 804.07
+          },
+          {
+            "description": "SSL certificate",
+            "quantity": 1.0,
+            "unit_price": 13.36,
+            "amount": 13.36
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 2.0,
+            "unit_price": 1441.19,
+            "amount": 2882.38
+          },
+          {
+            "description": "Custom API integration",
+            "quantity": 5.0,
+            "unit_price": 163.58,
+            "amount": 817.9
+          },
+          {
+            "description": "Wireless keyboard",
+            "quantity": 3.0,
+            "unit_price": 2129.42,
+            "amount": 6388.26
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_15",
+      "template": "grid",
+      "degraded": true,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Frazier Ltd",
+        "invoice_date": "2025-07-01",
+        "invoice_number": "A-2025-8797",
+        "currency": "USD",
+        "subtotal": 43289.33,
+        "tax": 0.0,
+        "total": 43289.33,
+        "line_items": [
+          {
+            "description": "Copywriting",
+            "quantity": 3.0,
+            "unit_price": 1431.12,
+            "amount": 4293.36
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 3.0,
+            "unit_price": 25.06,
+            "amount": 75.18
+          },
+          {
+            "description": "HDMI cable 2m",
+            "quantity": 12.0,
+            "unit_price": 59.85,
+            "amount": 718.2
+          },
+          {
+            "description": "Project management",
+            "quantity": 2.5,
+            "unit_price": 15.74,
+            "amount": 39.35
+          },
+          {
+            "description": "27in monitor",
+            "quantity": 7.5,
+            "unit_price": 908.24,
+            "amount": 6811.8
+          },
+          {
+            "description": "Mobile app QA testing",
+            "quantity": 2.5,
+            "unit_price": 1343.04,
+            "amount": 3357.6
+          },
+          {
+            "description": "Project management",
+            "quantity": 12.0,
+            "unit_price": 2332.82,
+            "amount": 27993.84
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_16",
+      "template": "grid",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Santana, Stein and Spence",
+        "invoice_date": "2026-10-23",
+        "invoice_number": "641058",
+        "currency": "USD",
+        "subtotal": 7425.06,
+        "tax": 445.5,
+        "total": 7870.56,
+        "line_items": [
+          {
+            "description": "Logo design",
+            "quantity": 3.0,
+            "unit_price": 206.35,
+            "amount": 619.05
+          },
+          {
+            "description": "Desk lamp",
+            "quantity": 10.0,
+            "unit_price": 45.82,
+            "amount": 458.2
+          },
+          {
+            "description": "27in monitor",
+            "quantity": 3.0,
+            "unit_price": 1636.04,
+            "amount": 4908.12
+          },
+          {
+            "description": "USB-C dock",
+            "quantity": 3.0,
+            "unit_price": 59.87,
+            "amount": 179.61
+          },
+          {
+            "description": "Mobile app QA testing",
+            "quantity": 2.5,
+            "unit_price": 11.93,
+            "amount": 29.82
+          },
+          {
+            "description": "Data migration",
+            "quantity": 3.0,
+            "unit_price": 208.98,
+            "amount": 626.94
+          },
+          {
+            "description": "Laptop stand",
+            "quantity": 2.0,
+            "unit_price": 301.66,
+            "amount": 603.32
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_17",
+      "template": "grid",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "invoice_number: predicted None, expected 'S710-NE'"
+      ],
+      "prediction": {
+        "vendor_name": "Taylor, Flores and Valentine",
+        "invoice_date": "2026-03-13",
+        "invoice_number": null,
+        "currency": "USD",
+        "subtotal": 47578.91,
+        "tax": 2854.73,
+        "total": 50433.64,
+        "line_items": [
+          {
+            "description": "Paper (case of 10 reams)",
+            "quantity": 2.0,
+            "unit_price": 791.41,
+            "amount": 1582.82
+          },
+          {
+            "description": "Paper (case of 10 reams)",
+            "quantity": 4.0,
+            "unit_price": 814.38,
+            "amount": 3257.52
+          },
+          {
+            "description": "Data migration",
+            "quantity": 4.0,
+            "unit_price": 984.52,
+            "amount": 3938.08
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 12.0,
+            "unit_price": 356.47,
+            "amount": 4277.64
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 5.0,
+            "unit_price": 1427.92,
+            "amount": 7139.6
+          },
+          {
+            "description": "HDMI cable 2m",
+            "quantity": 12.0,
+            "unit_price": 193.46,
+            "amount": 2321.52
+          },
+          {
+            "description": "Onboarding workshop",
+            "quantity": 12.0,
+            "unit_price": 2081.29,
+            "amount": 24975.48
+          },
+          {
+            "description": "SSL certificate",
+            "quantity": 7.5,
+            "unit_price": 11.5,
+            "amount": 86.25
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_18",
+      "template": "grid",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Jones, Abbott and Pope",
+        "invoice_date": "2026-05-14",
+        "invoice_number": "INV-38905",
+        "currency": "USD",
+        "subtotal": 3061.55,
+        "tax": 153.08,
+        "total": 3214.63,
+        "line_items": [
+          {
+            "description": "Software license",
+            "quantity": 10.0,
+            "unit_price": 158.2,
+            "amount": 1582.0
+          },
+          {
+            "description": "Market research survey",
+            "quantity": 3.0,
+            "unit_price": 224.77,
+            "amount": 674.31
+          },
+          {
+            "description": "Printer toner cartridge",
+            "quantity": 4.0,
+            "unit_price": 201.31,
+            "amount": 805.24
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_c01",
+      "template": "grid",
+      "degraded": true,
+      "currency": "EUR",
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 0.3333333333333333,
+      "fully_correct": false,
+      "errors": [
+        "invoice_number: predicted None, expected 'C371-WX'",
+        "line missing/wrong: {'description': 'Wireless keyboard', 'quantity': 1.0, 'unit_price': 1306.5, 'amount': 1306.5}",
+        "line missing/wrong: {'description': 'Installation labor', 'quantity': 2.5, 'unit_price': 44.91, 'amount': 112.27}"
+      ],
+      "prediction": {
+        "vendor_name": "Kranz Losekann GbR",
+        "invoice_date": "2026-10-30",
+        "invoice_number": null,
+        "currency": "EUR",
+        "subtotal": 9603.22,
+        "tax": 768.26,
+        "total": 10371.48,
+        "line_items": [
+          {
+            "description": "Database tuning",
+            "quantity": 7.5,
+            "unit_price": 1091.26,
+            "amount": 8184.45
+          },
+          {
+            "description": "Database tuning",
+            "quantity": 1.0,
+            "unit_price": 1306.5,
+            "amount": 1306.5
+          },
+          {
+            "description": "Wireless keyboard",
+            "quantity": 2.5,
+            "unit_price": 44.91,
+            "amount": 112.27
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_c02",
+      "template": "grid",
+      "degraded": false,
+      "currency": "GBP",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Bishop, Russell and Riley",
+        "invoice_date": "2025-08-20",
+        "invoice_number": "INV-15853",
+        "currency": "GBP",
+        "subtotal": 1198.86,
+        "tax": 119.89,
+        "total": 1318.75,
+        "line_items": [
+          {
+            "description": "Support plan",
+            "quantity": 1.0,
+            "unit_price": 1139.24,
+            "amount": 1139.24
+          },
+          {
+            "description": "Project management",
+            "quantity": 2.5,
+            "unit_price": 23.85,
+            "amount": 59.62
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_c03",
+      "template": "grid",
+      "degraded": false,
+      "currency": "INR",
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "invoice_number: predicted None, expected 'S169-NE'"
+      ],
+      "prediction": {
+        "vendor_name": "Chadha-Parekh",
+        "invoice_date": "2025-04-26",
+        "invoice_number": null,
+        "currency": "INR",
+        "subtotal": 3152.72,
+        "tax": 157.64,
+        "total": 3310.36,
+        "line_items": [
+          {
+            "description": "Cloud hosting (monthly)",
+            "quantity": 2.0,
+            "unit_price": 1576.36,
+            "amount": 3152.72
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_grid_c04",
+      "template": "grid",
+      "degraded": false,
+      "currency": "JPY",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Barrera-Nguyen",
+        "invoice_date": "2026-07-03",
+        "invoice_number": "726737",
+        "currency": "JPY",
+        "subtotal": 630521.0,
+        "tax": 0.0,
+        "total": 630521.0,
+        "line_items": [
+          {
+            "description": "Mobile app QA testing",
+            "quantity": 3.0,
+            "unit_price": 1955.0,
+            "amount": 5865.0
+          },
+          {
+            "description": "Database tuning",
+            "quantity": 10.0,
+            "unit_price": 3554.0,
+            "amount": 35540.0
+          },
+          {
+            "description": "Copywriting",
+            "quantity": 4.0,
+            "unit_price": 147279.0,
+            "amount": 589116.0
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_01",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "none",
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "vendor_name: predicted None, expected 'Vaughn, Hernandez and Cuevas'"
+      ],
+      "prediction": {
+        "vendor_name": null,
+        "invoice_date": "2026-07-05",
+        "invoice_number": "INV-45112",
+        "currency": null,
+        "subtotal": 9467.48,
+        "tax": 473.37,
+        "total": 9940.85,
+        "line_items": [
+          {
+            "description": "Website redesign phase 1",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3546.22
+          },
+          {
+            "description": "Event coordination",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3379.95
+          },
+          {
+            "description": "Brand guidelines",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2541.31
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_02",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Lopez, Davidson and Reynolds",
+        "invoice_date": "2025-02-12",
+        "invoice_number": "M456-US",
+        "currency": "USD",
+        "subtotal": 9069.94,
+        "tax": 0.0,
+        "total": 9069.94,
+        "line_items": [
+          {
+            "description": "Quarterly tax filing",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1100.66
+          },
+          {
+            "description": "Video editing",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 595.51
+          },
+          {
+            "description": "Translation (EN to ES)",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3418.35
+          },
+          {
+            "description": "Legal review of contract",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3955.42
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_03",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "vendor_name: predicted None, expected 'Mcbride, Sellers and Lawrence'"
+      ],
+      "prediction": {
+        "vendor_name": null,
+        "invoice_date": "2025-08-31",
+        "invoice_number": "746081",
+        "currency": "USD",
+        "subtotal": 6603.03,
+        "tax": 577.77,
+        "total": 7180.8,
+        "line_items": [
+          {
+            "description": "UX research interviews",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2707.47
+          },
+          {
+            "description": "Photography, half day",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3895.56
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_04",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Lee Group",
+        "invoice_date": "2025-03-02",
+        "invoice_number": "886530",
+        "currency": "USD",
+        "subtotal": 15069.24,
+        "tax": 753.46,
+        "total": 15822.7,
+        "line_items": [
+          {
+            "description": "Photography, half day",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2465.42
+          },
+          {
+            "description": "Event coordination",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2493.64
+          },
+          {
+            "description": "Photography, half day",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 4408.65
+          },
+          {
+            "description": "Legal review of contract",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1408.6
+          },
+          {
+            "description": "Legal review of contract",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 4292.93
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_05",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Fitzgerald Ltd",
+        "invoice_date": "2026-11-03",
+        "invoice_number": "898462",
+        "currency": "USD",
+        "subtotal": 4703.6,
+        "tax": 376.29,
+        "total": 5079.89,
+        "line_items": [
+          {
+            "description": "UX research interviews",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3917.44
+          },
+          {
+            "description": "Bookkeeping, October",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 786.16
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_06",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "none",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Taylor Group",
+        "invoice_date": "2026-08-15",
+        "invoice_number": "A-2026-7450",
+        "currency": null,
+        "subtotal": 4332.78,
+        "tax": 303.29,
+        "total": 4636.07,
+        "line_items": [
+          {
+            "description": "Translation (EN to ES)",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1951.88
+          },
+          {
+            "description": "Brand guidelines",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 478.5
+          },
+          {
+            "description": "Strategy session",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1902.4
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_07",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "none",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Sanders, Donaldson and Summers",
+        "invoice_date": "2025-04-06",
+        "invoice_number": "A-2025-5290",
+        "currency": null,
+        "subtotal": 12505.14,
+        "tax": 1250.51,
+        "total": 13755.65,
+        "line_items": [
+          {
+            "description": "Translation (EN to ES)",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3039.03
+          },
+          {
+            "description": "Photography, half day",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3847.96
+          },
+          {
+            "description": "Quarterly tax filing",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1880.06
+          },
+          {
+            "description": "Video editing",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3738.09
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_08",
+      "template": "minimal",
+      "degraded": true,
+      "currency": "none",
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 0.2,
+      "fully_correct": false,
+      "errors": [
+        "vendor_name: predicted None, expected 'Torres, Lyons and Young'",
+        "line missing/wrong: {'description': 'Translation (EN to ES)', 'quantity': None, 'unit_price': None, 'amount': 3465.8}",
+        "line missing/wrong: {'description': 'Monthly retainer', 'quantity': None, 'unit_price': None, 'amount': 583.15}",
+        "line missing/wrong: {'description': 'Brand guidelines', 'quantity': None, 'unit_price': None, 'amount': 220.82}",
+        "line missing/wrong: {'description': 'Website redesign phase 1', 'quantity': None, 'unit_price': None, 'amount': 2069.59}"
+      ],
+      "prediction": {
+        "vendor_name": null,
+        "invoice_date": "2025-05-14",
+        "invoice_number": "K805-NE",
+        "currency": null,
+        "subtotal": 9918.48,
+        "tax": 0.0,
+        "total": 9918.48,
+        "line_items": [
+          {
+            "description": "Brand guidelines",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3579.12
+          },
+          {
+            "description": "Brand guidelines",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3465.8
+          },
+          {
+            "description": "Translation (EN to ES)",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 583.15
+          },
+          {
+            "description": "Monthly retainer",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 220.82
+          },
+          {
+            "description": "Brand guidelines",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2069.59
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_09",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Jones PLC",
+        "invoice_date": "2026-11-12",
+        "invoice_number": "C820-US",
+        "currency": "USD",
+        "subtotal": 5182.14,
+        "tax": 323.88,
+        "total": 5506.02,
+        "line_items": [
+          {
+            "description": "Monthly retainer",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1874.09
+          },
+          {
+            "description": "Legal review of contract",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3308.05
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_10",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "vendor_name: predicted None, expected 'Griffith, Mitchell and Pugh'"
+      ],
+      "prediction": {
+        "vendor_name": null,
+        "invoice_date": "2025-05-16",
+        "invoice_number": "INV-40008",
+        "currency": "USD",
+        "subtotal": 11862.03,
+        "tax": 1186.2,
+        "total": 13048.23,
+        "line_items": [
+          {
+            "description": "Bookkeeping, October",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2409.58
+          },
+          {
+            "description": "Brand guidelines",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 190.4
+          },
+          {
+            "description": "UX research interviews",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1644.55
+          },
+          {
+            "description": "Strategy session",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 4448.47
+          },
+          {
+            "description": "Video editing",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3169.03
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_11",
+      "template": "minimal",
+      "degraded": true,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Smith Inc",
+        "invoice_date": "2025-04-15",
+        "invoice_number": "501312",
+        "currency": "USD",
+        "subtotal": 1748.89,
+        "tax": 122.42,
+        "total": 1871.31,
+        "line_items": [
+          {
+            "description": "Photography, half day",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1748.89
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_12",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Middleton Inc",
+        "invoice_date": "2026-10-06",
+        "invoice_number": "INV-28351",
+        "currency": "USD",
+        "subtotal": 6720.77,
+        "tax": 336.04,
+        "total": 7056.81,
+        "line_items": [
+          {
+            "description": "Video editing",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2829.93
+          },
+          {
+            "description": "Brand guidelines",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3890.84
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_13",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "vendor_name: predicted None, expected 'Jackson, Moore and Ayala'"
+      ],
+      "prediction": {
+        "vendor_name": null,
+        "invoice_date": "2026-03-16",
+        "invoice_number": "INV-96298",
+        "currency": "USD",
+        "subtotal": 4508.7,
+        "tax": 315.61,
+        "total": 4824.31,
+        "line_items": [
+          {
+            "description": "Website redesign phase 1",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1227.87
+          },
+          {
+            "description": "Translation (EN to ES)",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 516.48
+          },
+          {
+            "description": "Quarterly tax filing",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2764.35
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_14",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Wiley LLC",
+        "invoice_date": "2026-06-06",
+        "invoice_number": "S215-NE",
+        "currency": "USD",
+        "subtotal": 2241.5,
+        "tax": 140.09,
+        "total": 2381.59,
+        "line_items": [
+          {
+            "description": "UX research interviews",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1854.12
+          },
+          {
+            "description": "Translation (EN to ES)",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 387.38
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_15",
+      "template": "minimal",
+      "degraded": true,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Bird, Barnes and Woodward",
+        "invoice_date": "2025-01-13",
+        "invoice_number": "INV-12187",
+        "currency": "USD",
+        "subtotal": 5825.69,
+        "tax": 582.57,
+        "total": 6408.26,
+        "line_items": [
+          {
+            "description": "Photography, half day",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 724.13
+          },
+          {
+            "description": "Event coordination",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1980.76
+          },
+          {
+            "description": "Quarterly tax filing",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3120.8
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_16",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Decker, Nguyen and Chavez",
+        "invoice_date": "2026-10-06",
+        "invoice_number": "662445",
+        "currency": "USD",
+        "subtotal": 6840.63,
+        "tax": 427.54,
+        "total": 7268.17,
+        "line_items": [
+          {
+            "description": "Video editing",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1992.55
+          },
+          {
+            "description": "Video editing",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 508.56
+          },
+          {
+            "description": "Quarterly tax filing",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 2488.8
+          },
+          {
+            "description": "Website redesign phase 1",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1356.98
+          },
+          {
+            "description": "Legal review of contract",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 493.74
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_17",
+      "template": "minimal",
+      "degraded": true,
+      "currency": "USD",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Green-Ewing",
+        "invoice_date": "2026-10-28",
+        "invoice_number": "INV-42044",
+        "currency": "USD",
+        "subtotal": 3189.24,
+        "tax": 199.33,
+        "total": 3388.57,
+        "line_items": [
+          {
+            "description": "Legal review of contract",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3189.24
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_18",
+      "template": "minimal",
+      "degraded": true,
+      "currency": "none",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Williams Group",
+        "invoice_date": "2025-05-03",
+        "invoice_number": "620526",
+        "currency": null,
+        "subtotal": 746.87,
+        "tax": 0.0,
+        "total": 746.87,
+        "line_items": [
+          {
+            "description": "UX research interviews",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 746.87
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_c01",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "GBP",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Carroll LLC",
+        "invoice_date": "2026-09-26",
+        "invoice_number": "INV-71899",
+        "currency": "GBP",
+        "subtotal": 10860.16,
+        "tax": 950.26,
+        "total": 11810.42,
+        "line_items": [
+          {
+            "description": "Translation (EN to ES)",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 4253.72
+          },
+          {
+            "description": "Quarterly tax filing",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 4116.06
+          },
+          {
+            "description": "Monthly retainer",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 1875.46
+          },
+          {
+            "description": "Legal review of contract",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 614.92
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_c02",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "INR",
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "vendor_name: predicted None, expected 'Sen-Bhalla'"
+      ],
+      "prediction": {
+        "vendor_name": null,
+        "invoice_date": "2026-01-27",
+        "invoice_number": "C895-NE",
+        "currency": "INR",
+        "subtotal": 982490.9,
+        "tax": 98249.09,
+        "total": 1080739.99,
+        "line_items": [
+          {
+            "description": "Translation (EN to ES)",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 354377.06
+          },
+          {
+            "description": "UX research interviews",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 254360.09
+          },
+          {
+            "description": "Translation (EN to ES)",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 20986.32
+          },
+          {
+            "description": "Translation (EN to ES)",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 352767.43
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_c03",
+      "template": "minimal",
+      "degraded": true,
+      "currency": "JPY",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Jones Inc",
+        "invoice_date": "2026-09-17",
+        "invoice_number": "INV-36272",
+        "currency": "JPY",
+        "subtotal": 1813495.0,
+        "tax": 145080.0,
+        "total": 1958575.0,
+        "line_items": [
+          {
+            "description": "Strategy session",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 482156.0
+          },
+          {
+            "description": "Strategy session",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 417650.0
+          },
+          {
+            "description": "Website redesign phase 1",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 383438.0
+          },
+          {
+            "description": "Legal review of contract",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 530251.0
+          }
+        ],
+        "confidence": 0.0
+      }
+    },
+    {
+      "doc_id": "inv_minimal_c04",
+      "template": "minimal",
+      "degraded": false,
+      "currency": "EUR",
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Stey GmbH",
+        "invoice_date": "2025-07-07",
+        "invoice_number": "711842",
+        "currency": "EUR",
+        "subtotal": 4220.67,
+        "tax": 211.03,
+        "total": 4431.7,
+        "line_items": [
+          {
+            "description": "Legal review of contract",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 161.28
+          },
+          {
+            "description": "Bookkeeping, October",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 4059.39
+          }
+        ],
+        "confidence": 0.0
+      }
+    }
+  ]
+}

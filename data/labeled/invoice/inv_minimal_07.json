@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Sanders, Donaldson and Summers",
+  "invoice_date": "2025-04-06",
+  "invoice_number": "A-2025-5290",
+  "currency": null,
+  "subtotal": 12505.14,
+  "tax": 1250.51,
+  "total": 13755.65,
+  "line_items": [
+    {
+      "description": "Translation (EN to ES)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3039.03
+    },
+    {
+      "description": "Photography, half day",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3847.96
+    },
+    {
+      "description": "Quarterly tax filing",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1880.06
+    },
+    {
+      "description": "Video editing",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3738.09
+    }
+  ]
+}

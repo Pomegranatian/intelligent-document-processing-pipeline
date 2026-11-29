@@ -1,0 +1,17 @@
+{
+  "vendor_name": "Durham, Todd and Pham",
+  "invoice_date": "2026-03-06",
+  "invoice_number": "INV-62725",
+  "currency": "USD",
+  "subtotal": 941.02,
+  "tax": 58.81,
+  "total": 999.83,
+  "line_items": [
+    {
+      "description": "Software license",
+      "quantity": 2.0,
+      "unit_price": 470.51,
+      "amount": 941.02
+    }
+  ]
+}

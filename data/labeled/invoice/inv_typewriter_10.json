@@ -1,0 +1,47 @@
+{
+  "vendor_name": "Mills LLC",
+  "invoice_date": "2025-01-17",
+  "invoice_number": "INV-58237",
+  "currency": null,
+  "subtotal": 19545.1,
+  "tax": 1368.16,
+  "total": 20913.26,
+  "line_items": [
+    {
+      "description": "Installation labor",
+      "quantity": 1.0,
+      "unit_price": 1719.34,
+      "amount": 1719.34
+    },
+    {
+      "description": "HDMI cable 2m",
+      "quantity": 1.0,
+      "unit_price": 6.48,
+      "amount": 6.48
+    },
+    {
+      "description": "HDMI cable 2m",
+      "quantity": 2.5,
+      "unit_price": 683.19,
+      "amount": 1707.98
+    },
+    {
+      "description": "Shipping and handling",
+      "quantity": 1.0,
+      "unit_price": 20.43,
+      "amount": 20.43
+    },
+    {
+      "description": "Support plan",
+      "quantity": 2.0,
+      "unit_price": 396.3,
+      "amount": 792.6
+    },
+    {
+      "description": "Installation labor",
+      "quantity": 7.5,
+      "unit_price": 2039.77,
+      "amount": 15298.27
+    }
+  ]
+}

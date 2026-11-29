@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Hansen Ltd",
+  "invoice_date": "2025-02-27",
+  "invoice_number": "B452-QA",
+  "currency": null,
+  "subtotal": 34041.87,
+  "tax": 2978.66,
+  "total": 37020.53,
+  "line_items": [
+    {
+      "description": "Shipping and handling",
+      "quantity": 10.0,
+      "unit_price": 2324.43,
+      "amount": 23244.3
+    },
+    {
+      "description": "27in monitor",
+      "quantity": 12.0,
+      "unit_price": 288.66,
+      "amount": 3463.92
+    },
+    {
+      "description": "Office chair",
+      "quantity": 7.5,
+      "unit_price": 977.82,
+      "amount": 7333.65
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "vendor_name": "Hamilton LLC",
+  "invoice_date": "2026-11-16",
+  "invoice_number": "M885-WX",
+  "currency": "USD",
+  "subtotal": 5036.65,
+  "tax": 314.79,
+  "total": 5351.44,
+  "line_items": [
+    {
+      "description": "Cloud hosting (monthly)",
+      "quantity": 2.5,
+      "unit_price": 668.02,
+      "amount": 1670.05
+    },
+    {
+      "description": "Wireless keyboard",
+      "quantity": 4.0,
+      "unit_price": 285.42,
+      "amount": 1141.68
+    },
+    {
+      "description": "Shipping and handling",
+      "quantity": 5.0,
+      "unit_price": 148.45,
+      "amount": 742.25
+    },
+    {
+      "description": "SEO report",
+      "quantity": 3.0,
+      "unit_price": 188.9,
+      "amount": 566.7
+    },
+    {
+      "description": "Logo design",
+      "quantity": 1.0,
+      "unit_price": 314.67,
+      "amount": 314.67
+    },
+    {
+      "description": "Copywriting",
+      "quantity": 7.5,
+      "unit_price": 7.84,
+      "amount": 58.8
+    },
+    {
+      "description": "USB-C dock",
+      "quantity": 2.0,
+      "unit_price": 271.25,
+      "amount": 542.5
+    }
+  ]
+}

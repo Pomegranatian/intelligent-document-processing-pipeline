@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Singleton, Rosales and Mitchell",
+  "invoice_date": "2026-01-31",
+  "invoice_number": "B181-US",
+  "currency": null,
+  "subtotal": 3966.71,
+  "tax": 396.67,
+  "total": 4363.38,
+  "line_items": [
+    {
+      "description": "Installation labor",
+      "quantity": 3.0,
+      "unit_price": 608.07,
+      "amount": 1824.21
+    },
+    {
+      "description": "Wireless keyboard",
+      "quantity": 1.0,
+      "unit_price": 2142.5,
+      "amount": 2142.5
+    }
+  ]
+}

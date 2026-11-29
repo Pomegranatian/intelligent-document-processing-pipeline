@@ -1,0 +1,47 @@
+{
+  "vendor_name": "Gould LLC",
+  "invoice_date": "2026-03-22",
+  "invoice_number": "T734-QA",
+  "currency": "JPY",
+  "subtotal": 2336150.0,
+  "tax": 146009.0,
+  "total": 2482159.0,
+  "line_items": [
+    {
+      "description": "SSL certificate",
+      "quantity": 2.5,
+      "unit_price": 3914.0,
+      "amount": 9785.0
+    },
+    {
+      "description": "SEO report",
+      "quantity": 12.0,
+      "unit_price": 14806.0,
+      "amount": 177672.0
+    },
+    {
+      "description": "Mobile app QA testing",
+      "quantity": 1.0,
+      "unit_price": 367843.0,
+      "amount": 367843.0
+    },
+    {
+      "description": "Laptop stand",
+      "quantity": 5.0,
+      "unit_price": 1390.0,
+      "amount": 6950.0
+    },
+    {
+      "description": "Market research survey",
+      "quantity": 1.0,
+      "unit_price": 5260.0,
+      "amount": 5260.0
+    },
+    {
+      "description": "Software license",
+      "quantity": 5.0,
+      "unit_price": 353728.0,
+      "amount": 1768640.0
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Lee, Murphy and Lin",
+  "invoice_date": "2025-04-25",
+  "invoice_number": "799330",
+  "currency": null,
+  "subtotal": 5426.18,
+  "tax": 339.14,
+  "total": 5765.32,
+  "line_items": [
+    {
+      "description": "27in monitor",
+      "quantity": 2.5,
+      "unit_price": 2152.65,
+      "amount": 5381.62
+    },
+    {
+      "description": "Annual domain renewal",
+      "quantity": 4.0,
+      "unit_price": 11.14,
+      "amount": 44.56
+    }
+  ]
+}

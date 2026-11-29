@@ -1,0 +1,17 @@
+{
+  "vendor_name": "Chadha-Parekh",
+  "invoice_date": "2025-04-26",
+  "invoice_number": "S169-NE",
+  "currency": "INR",
+  "subtotal": 3152.72,
+  "tax": 157.64,
+  "total": 3310.36,
+  "line_items": [
+    {
+      "description": "Cloud hosting (monthly)",
+      "quantity": 2.0,
+      "unit_price": 1576.36,
+      "amount": 3152.72
+    }
+  ]
+}

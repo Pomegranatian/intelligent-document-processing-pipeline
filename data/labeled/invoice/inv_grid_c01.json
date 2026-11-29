@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Kranz Losekann GbR",
+  "invoice_date": "2026-10-30",
+  "invoice_number": "C371-WX",
+  "currency": "EUR",
+  "subtotal": 9603.22,
+  "tax": 768.26,
+  "total": 10371.48,
+  "line_items": [
+    {
+      "description": "Database tuning",
+      "quantity": 7.5,
+      "unit_price": 1091.26,
+      "amount": 8184.45
+    },
+    {
+      "description": "Wireless keyboard",
+      "quantity": 1.0,
+      "unit_price": 1306.5,
+      "amount": 1306.5
+    },
+    {
+      "description": "Installation labor",
+      "quantity": 2.5,
+      "unit_price": 44.91,
+      "amount": 112.27
+    }
+  ]
+}

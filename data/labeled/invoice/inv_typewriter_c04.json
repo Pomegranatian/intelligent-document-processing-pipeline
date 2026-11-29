@@ -1,0 +1,59 @@
+{
+  "vendor_name": "Peri-Chatterjee",
+  "invoice_date": "2025-11-27",
+  "invoice_number": "782149",
+  "currency": "INR",
+  "subtotal": 2933302.88,
+  "tax": 0.0,
+  "total": 2933302.88,
+  "line_items": [
+    {
+      "description": "Database tuning",
+      "quantity": 7.5,
+      "unit_price": 6919.48,
+      "amount": 51896.1
+    },
+    {
+      "description": "Data migration",
+      "quantity": 1.0,
+      "unit_price": 22189.66,
+      "amount": 22189.66
+    },
+    {
+      "description": "Laptop stand",
+      "quantity": 3.0,
+      "unit_price": 2604.13,
+      "amount": 7812.39
+    },
+    {
+      "description": "USB-C dock",
+      "quantity": 1.0,
+      "unit_price": 911.61,
+      "amount": 911.61
+    },
+    {
+      "description": "Server maintenance",
+      "quantity": 4.0,
+      "unit_price": 197746.46,
+      "amount": 790985.84
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 2.0,
+      "unit_price": 32782.14,
+      "amount": 65564.28
+    },
+    {
+      "description": "Cloud hosting (monthly)",
+      "quantity": 2.0,
+      "unit_price": 27788.02,
+      "amount": 55576.04
+    },
+    {
+      "description": "Onboarding workshop",
+      "quantity": 12.0,
+      "unit_price": 161530.58,
+      "amount": 1938366.96
+    }
+  ]
+}

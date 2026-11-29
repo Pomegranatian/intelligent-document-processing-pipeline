@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Hayden PLC",
+  "invoice_date": "2026-07-01",
+  "invoice_number": "C690-US",
+  "currency": "USD",
+  "subtotal": 326.35,
+  "tax": 28.56,
+  "total": 354.91,
+  "line_items": [
+    {
+      "description": "Market research survey",
+      "quantity": 2.0,
+      "unit_price": 6.55,
+      "amount": 13.1
+    },
+    {
+      "description": "Installation labor",
+      "quantity": 1.0,
+      "unit_price": 255.18,
+      "amount": 255.18
+    },
+    {
+      "description": "Data migration",
+      "quantity": 1.0,
+      "unit_price": 58.07,
+      "amount": 58.07
+    }
+  ]
+}

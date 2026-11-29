@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Drake and Sons",
+  "invoice_date": "2025-08-22",
+  "invoice_number": "367095",
+  "currency": "USD",
+  "subtotal": 7989.66,
+  "tax": 699.1,
+  "total": 8688.76,
+  "line_items": [
+    {
+      "description": "Server maintenance",
+      "quantity": 1.0,
+      "unit_price": 40.96,
+      "amount": 40.96
+    },
+    {
+      "description": "Installation labor",
+      "quantity": 3.0,
+      "unit_price": 2460.41,
+      "amount": 7381.23
+    },
+    {
+      "description": "Support plan",
+      "quantity": 1.0,
+      "unit_price": 389.94,
+      "amount": 389.94
+    },
+    {
+      "description": "USB-C dock",
+      "quantity": 1.0,
+      "unit_price": 177.53,
+      "amount": 177.53
+    }
+  ]
+}

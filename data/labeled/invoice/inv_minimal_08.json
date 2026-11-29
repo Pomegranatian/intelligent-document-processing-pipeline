@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Torres, Lyons and Young",
+  "invoice_date": "2025-05-14",
+  "invoice_number": "K805-NE",
+  "currency": null,
+  "subtotal": 9918.48,
+  "tax": 0.0,
+  "total": 9918.48,
+  "line_items": [
+    {
+      "description": "Brand guidelines",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3579.12
+    },
+    {
+      "description": "Translation (EN to ES)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3465.8
+    },
+    {
+      "description": "Monthly retainer",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 583.15
+    },
+    {
+      "description": "Brand guidelines",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 220.82
+    },
+    {
+      "description": "Website redesign phase 1",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 2069.59
+    }
+  ]
+}

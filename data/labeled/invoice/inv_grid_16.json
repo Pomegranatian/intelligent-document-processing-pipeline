@@ -1,0 +1,53 @@
+{
+  "vendor_name": "Santana, Stein and Spence",
+  "invoice_date": "2026-10-23",
+  "invoice_number": "641058",
+  "currency": "USD",
+  "subtotal": 7425.06,
+  "tax": 445.5,
+  "total": 7870.56,
+  "line_items": [
+    {
+      "description": "Logo design",
+      "quantity": 3.0,
+      "unit_price": 206.35,
+      "amount": 619.05
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 10.0,
+      "unit_price": 45.82,
+      "amount": 458.2
+    },
+    {
+      "description": "27in monitor",
+      "quantity": 3.0,
+      "unit_price": 1636.04,
+      "amount": 4908.12
+    },
+    {
+      "description": "USB-C dock",
+      "quantity": 3.0,
+      "unit_price": 59.87,
+      "amount": 179.61
+    },
+    {
+      "description": "Mobile app QA testing",
+      "quantity": 2.5,
+      "unit_price": 11.93,
+      "amount": 29.82
+    },
+    {
+      "description": "Data migration",
+      "quantity": 3.0,
+      "unit_price": 208.98,
+      "amount": 626.94
+    },
+    {
+      "description": "Laptop stand",
+      "quantity": 2.0,
+      "unit_price": 301.66,
+      "amount": 603.32
+    }
+  ]
+}

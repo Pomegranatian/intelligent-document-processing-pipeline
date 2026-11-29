@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Vaughn, Hernandez and Cuevas",
+  "invoice_date": "2026-07-05",
+  "invoice_number": "INV-45112",
+  "currency": null,
+  "subtotal": 9467.48,
+  "tax": 473.37,
+  "total": 9940.85,
+  "line_items": [
+    {
+      "description": "Website redesign phase 1",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3546.22
+    },
+    {
+      "description": "Event coordination",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3379.95
+    },
+    {
+      "description": "Brand guidelines",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 2541.31
+    }
+  ]
+}

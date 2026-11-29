@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Gentry and Sons",
+  "invoice_date": "2026-05-30",
+  "invoice_number": "444056",
+  "currency": "USD",
+  "subtotal": 17762.69,
+  "tax": 1065.76,
+  "total": 18828.45,
+  "line_items": [
+    {
+      "description": "Logo design",
+      "quantity": 2.5,
+      "unit_price": 1019.58,
+      "amount": 2548.95
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 2.0,
+      "unit_price": 1355.46,
+      "amount": 2710.92
+    },
+    {
+      "description": "Security audit",
+      "quantity": 4.0,
+      "unit_price": 1990.44,
+      "amount": 7961.76
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 2.0,
+      "unit_price": 2053.48,
+      "amount": 4106.96
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 10.0,
+      "unit_price": 43.41,
+      "amount": 434.1
+    }
+  ]
+}

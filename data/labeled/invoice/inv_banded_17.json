@@ -1,0 +1,47 @@
+{
+  "vendor_name": "Leblanc, Jones and Decker",
+  "invoice_date": "2025-08-30",
+  "invoice_number": "INV-27275",
+  "currency": null,
+  "subtotal": 4610.51,
+  "tax": 230.53,
+  "total": 4841.04,
+  "line_items": [
+    {
+      "description": "Annual domain renewal",
+      "quantity": 1.0,
+      "unit_price": 2293.56,
+      "amount": 2293.56
+    },
+    {
+      "description": "Onboarding workshop",
+      "quantity": 1.0,
+      "unit_price": 124.53,
+      "amount": 124.53
+    },
+    {
+      "description": "Installation labor",
+      "quantity": 7.5,
+      "unit_price": 15.88,
+      "amount": 119.1
+    },
+    {
+      "description": "Security audit",
+      "quantity": 2.0,
+      "unit_price": 830.93,
+      "amount": 1661.86
+    },
+    {
+      "description": "Consulting hours",
+      "quantity": 12.0,
+      "unit_price": 16.09,
+      "amount": 193.08
+    },
+    {
+      "description": "Office chair",
+      "quantity": 2.0,
+      "unit_price": 109.19,
+      "amount": 218.38
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Collier, Jimenez and Moran",
+  "invoice_date": "2025-09-28",
+  "invoice_number": "INV-40005",
+  "currency": "USD",
+  "subtotal": 4033.85,
+  "tax": 0.0,
+  "total": 4033.85,
+  "line_items": [
+    {
+      "description": "27in monitor",
+      "quantity": 4.0,
+      "unit_price": 136.44,
+      "amount": 545.76
+    },
+    {
+      "description": "Backup storage 1TB",
+      "quantity": 1.0,
+      "unit_price": 1649.59,
+      "amount": 1649.59
+    },
+    {
+      "description": "Market research survey",
+      "quantity": 5.0,
+      "unit_price": 294.15,
+      "amount": 1470.75
+    },
+    {
+      "description": "SEO report",
+      "quantity": 5.0,
+      "unit_price": 73.55,
+      "amount": 367.75
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Jackson, Moore and Ayala",
+  "invoice_date": "2026-03-16",
+  "invoice_number": "INV-96298",
+  "currency": "USD",
+  "subtotal": 4508.7,
+  "tax": 315.61,
+  "total": 4824.31,
+  "line_items": [
+    {
+      "description": "Website redesign phase 1",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1227.87
+    },
+    {
+      "description": "Translation (EN to ES)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 516.48
+    },
+    {
+      "description": "Quarterly tax filing",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 2764.35
+    }
+  ]
+}

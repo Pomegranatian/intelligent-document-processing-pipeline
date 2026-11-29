@@ -1,0 +1,53 @@
+{
+  "vendor_name": "Frazier Ltd",
+  "invoice_date": "2025-07-01",
+  "invoice_number": "A-2025-8797",
+  "currency": "USD",
+  "subtotal": 43289.33,
+  "tax": 0.0,
+  "total": 43289.33,
+  "line_items": [
+    {
+      "description": "Copywriting",
+      "quantity": 3.0,
+      "unit_price": 1431.12,
+      "amount": 4293.36
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 3.0,
+      "unit_price": 25.06,
+      "amount": 75.18
+    },
+    {
+      "description": "HDMI cable 2m",
+      "quantity": 12.0,
+      "unit_price": 59.85,
+      "amount": 718.2
+    },
+    {
+      "description": "Project management",
+      "quantity": 2.5,
+      "unit_price": 15.74,
+      "amount": 39.35
+    },
+    {
+      "description": "27in monitor",
+      "quantity": 7.5,
+      "unit_price": 908.24,
+      "amount": 6811.8
+    },
+    {
+      "description": "Mobile app QA testing",
+      "quantity": 2.5,
+      "unit_price": 1343.04,
+      "amount": 3357.6
+    },
+    {
+      "description": "Project management",
+      "quantity": 12.0,
+      "unit_price": 2332.82,
+      "amount": 27993.84
+    }
+  ]
+}

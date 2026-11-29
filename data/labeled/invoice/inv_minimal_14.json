@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Wiley LLC",
+  "invoice_date": "2026-06-06",
+  "invoice_number": "S215-NE",
+  "currency": "USD",
+  "subtotal": 2241.5,
+  "tax": 140.09,
+  "total": 2381.59,
+  "line_items": [
+    {
+      "description": "UX research interviews",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1854.12
+    },
+    {
+      "description": "Translation (EN to ES)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 387.38
+    }
+  ]
+}

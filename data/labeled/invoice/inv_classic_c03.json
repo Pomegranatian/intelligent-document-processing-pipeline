@@ -1,0 +1,47 @@
+{
+  "vendor_name": "Macias, Cabrera and Johnson",
+  "invoice_date": "2025-10-31",
+  "invoice_number": "INV-98017",
+  "currency": "JPY",
+  "subtotal": 3397398.0,
+  "tax": 203844.0,
+  "total": 3601242.0,
+  "line_items": [
+    {
+      "description": "Data migration",
+      "quantity": 4.0,
+      "unit_price": 19212.0,
+      "amount": 76848.0
+    },
+    {
+      "description": "Cloud hosting (monthly)",
+      "quantity": 7.5,
+      "unit_price": 302150.0,
+      "amount": 2266125.0
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 1.0,
+      "unit_price": 608.0,
+      "amount": 608.0
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 2.0,
+      "unit_price": 50775.0,
+      "amount": 101550.0
+    },
+    {
+      "description": "Data migration",
+      "quantity": 5.0,
+      "unit_price": 21290.0,
+      "amount": 106450.0
+    },
+    {
+      "description": "Security audit",
+      "quantity": 3.0,
+      "unit_price": 281939.0,
+      "amount": 845817.0
+    }
+  ]
+}

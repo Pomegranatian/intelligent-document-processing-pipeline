@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Parker, Ortiz and Powell",
+  "invoice_date": "2026-02-21",
+  "invoice_number": "956253",
+  "currency": null,
+  "subtotal": 3164.37,
+  "tax": 197.77,
+  "total": 3362.14,
+  "line_items": [
+    {
+      "description": "Cloud hosting (monthly)",
+      "quantity": 2.0,
+      "unit_price": 391.91,
+      "amount": 783.82
+    },
+    {
+      "description": "Copywriting",
+      "quantity": 1.0,
+      "unit_price": 2354.71,
+      "amount": 2354.71
+    },
+    {
+      "description": "Mobile app QA testing",
+      "quantity": 2.0,
+      "unit_price": 12.92,
+      "amount": 25.84
+    }
+  ]
+}

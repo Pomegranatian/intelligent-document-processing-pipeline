@@ -18,9 +18,23 @@ import boto3
 
 from src.config.settings import AWS_REGION, CACHE_DIR
 
-# Rough list price per page, used only for per-document cost logging.
-# Check https://aws.amazon.com/textract/pricing/ before bulk runs.
+from botocore.config import Config
+
+# List price per page (first 1M pages), checked 2026-11-29 on https://aws.amazon.com/textract/pricing/.
+# Used only for per-document cost logging. Free tier (new accounts, first 3 months): 100 pages/month.
 ANALYZE_EXPENSE_USD_PER_PAGE = 0.01
+
+_CLIENT = None
+
+
+def _client():
+    """One shared Textract client. 'adaptive' retries back off automatically on ThrottlingException."""
+    global _CLIENT
+    if _CLIENT is None:
+        _CLIENT = boto3.client(
+            "textract", region_name=AWS_REGION, config=Config(retries={"mode": "adaptive", "max_attempts": 8})
+        )
+    return _CLIENT
 
 
 def _cache_path(doc_type: str, doc_id: str) -> Path:
@@ -47,7 +61,7 @@ def analyze_expense_cached(file_path: Path, doc_type: str = "invoice", *, allow_
     if not allow_call:
         raise RuntimeError(f"No cached Textract output for {doc_type}/{doc_id} and allow_call=False")
 
-    client = boto3.client("textract", region_name=AWS_REGION)
+    client = _client()
     start = time.perf_counter()
     # Synchronous call with raw bytes: single-page PDF/PNG/JPEG up to 5 MB, no S3 needed.
     response = client.analyze_expense(Document={"Bytes": file_path.read_bytes()})

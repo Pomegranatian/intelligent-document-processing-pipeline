@@ -1,0 +1,71 @@
+{
+  "vendor_name": "Möchlichen Rosenow GbR",
+  "invoice_date": "2025-11-13",
+  "invoice_number": "D187-US",
+  "currency": "EUR",
+  "subtotal": 16643.47,
+  "tax": 832.17,
+  "total": 17475.64,
+  "line_items": [
+    {
+      "description": "Data migration",
+      "quantity": 5.0,
+      "unit_price": 1941.15,
+      "amount": 9705.75
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 2.5,
+      "unit_price": 171.9,
+      "amount": 429.75
+    },
+    {
+      "description": "Office chair",
+      "quantity": 4.0,
+      "unit_price": 286.72,
+      "amount": 1146.88
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 1.0,
+      "unit_price": 42.77,
+      "amount": 42.77
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 12.0,
+      "unit_price": 150.55,
+      "amount": 1806.6
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 1.0,
+      "unit_price": 161.51,
+      "amount": 161.51
+    },
+    {
+      "description": "Server maintenance",
+      "quantity": 1.0,
+      "unit_price": 815.4,
+      "amount": 815.4
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 1.0,
+      "unit_price": 38.81,
+      "amount": 38.81
+    },
+    {
+      "description": "Copywriting",
+      "quantity": 2.5,
+      "unit_price": 31.29,
+      "amount": 78.22
+    },
+    {
+      "description": "Laptop stand",
+      "quantity": 2.0,
+      "unit_price": 1208.89,
+      "amount": 2417.78
+    }
+  ]
+}

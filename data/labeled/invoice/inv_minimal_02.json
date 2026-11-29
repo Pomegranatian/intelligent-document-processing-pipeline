@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Lopez, Davidson and Reynolds",
+  "invoice_date": "2025-02-12",
+  "invoice_number": "M456-US",
+  "currency": "USD",
+  "subtotal": 9069.94,
+  "tax": 0.0,
+  "total": 9069.94,
+  "line_items": [
+    {
+      "description": "Quarterly tax filing",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1100.66
+    },
+    {
+      "description": "Video editing",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 595.51
+    },
+    {
+      "description": "Translation (EN to ES)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3418.35
+    },
+    {
+      "description": "Legal review of contract",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3955.42
+    }
+  ]
+}

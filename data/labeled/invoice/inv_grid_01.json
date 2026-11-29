@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Coffey-Patton",
+  "invoice_date": "2025-10-23",
+  "invoice_number": "214532",
+  "currency": "USD",
+  "subtotal": 9751.66,
+  "tax": 682.62,
+  "total": 10434.28,
+  "line_items": [
+    {
+      "description": "Server maintenance",
+      "quantity": 2.5,
+      "unit_price": 1132.49,
+      "amount": 2831.22
+    },
+    {
+      "description": "Annual domain renewal",
+      "quantity": 2.0,
+      "unit_price": 290.05,
+      "amount": 580.1
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 1.0,
+      "unit_price": 157.79,
+      "amount": 157.79
+    },
+    {
+      "description": "Server maintenance",
+      "quantity": 7.5,
+      "unit_price": 824.34,
+      "amount": 6182.55
+    }
+  ]
+}

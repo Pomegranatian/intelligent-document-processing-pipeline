@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Fitzgerald Ltd",
+  "invoice_date": "2026-11-03",
+  "invoice_number": "898462",
+  "currency": "USD",
+  "subtotal": 4703.6,
+  "tax": 376.29,
+  "total": 5079.89,
+  "line_items": [
+    {
+      "description": "UX research interviews",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3917.44
+    },
+    {
+      "description": "Bookkeeping, October",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 786.16
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "vendor_name": "Landry PLC",
+  "invoice_date": "2025-03-17",
+  "invoice_number": "M771-NE",
+  "currency": null,
+  "subtotal": 44401.26,
+  "tax": 0.0,
+  "total": 44401.26,
+  "line_items": [
+    {
+      "description": "USB-C dock",
+      "quantity": 10.0,
+      "unit_price": 2133.15,
+      "amount": 21331.5
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 1.0,
+      "unit_price": 193.93,
+      "amount": 193.93
+    },
+    {
+      "description": "Support plan",
+      "quantity": 1.0,
+      "unit_price": 15.15,
+      "amount": 15.15
+    },
+    {
+      "description": "Wireless keyboard",
+      "quantity": 1.0,
+      "unit_price": 43.96,
+      "amount": 43.96
+    },
+    {
+      "description": "Training session",
+      "quantity": 3.0,
+      "unit_price": 1225.2,
+      "amount": 3675.6
+    },
+    {
+      "description": "Training session",
+      "quantity": 12.0,
+      "unit_price": 1517.91,
+      "amount": 18214.92
+    },
+    {
+      "description": "Training session",
+      "quantity": 5.0,
+      "unit_price": 185.24,
+      "amount": 926.2
+    }
+  ]
+}

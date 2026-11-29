@@ -1,0 +1,59 @@
+{
+  "vendor_name": "Taylor, Flores and Valentine",
+  "invoice_date": "2026-03-13",
+  "invoice_number": "S710-NE",
+  "currency": "USD",
+  "subtotal": 47578.91,
+  "tax": 2854.73,
+  "total": 50433.64,
+  "line_items": [
+    {
+      "description": "Paper (case of 10 reams)",
+      "quantity": 2.0,
+      "unit_price": 791.41,
+      "amount": 1582.82
+    },
+    {
+      "description": "Paper (case of 10 reams)",
+      "quantity": 4.0,
+      "unit_price": 814.38,
+      "amount": 3257.52
+    },
+    {
+      "description": "Data migration",
+      "quantity": 4.0,
+      "unit_price": 984.52,
+      "amount": 3938.08
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 12.0,
+      "unit_price": 356.47,
+      "amount": 4277.64
+    },
+    {
+      "description": "Shipping and handling",
+      "quantity": 5.0,
+      "unit_price": 1427.92,
+      "amount": 7139.6
+    },
+    {
+      "description": "HDMI cable 2m",
+      "quantity": 12.0,
+      "unit_price": 193.46,
+      "amount": 2321.52
+    },
+    {
+      "description": "Onboarding workshop",
+      "quantity": 12.0,
+      "unit_price": 2081.29,
+      "amount": 24975.48
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 7.5,
+      "unit_price": 11.5,
+      "amount": 86.25
+    }
+  ]
+}

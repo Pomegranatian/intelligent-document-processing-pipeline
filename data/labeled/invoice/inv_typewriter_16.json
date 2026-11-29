@@ -1,0 +1,17 @@
+{
+  "vendor_name": "Gonzales Group",
+  "invoice_date": "2026-07-04",
+  "invoice_number": "B683-NE",
+  "currency": null,
+  "subtotal": 360.03,
+  "tax": 0.0,
+  "total": 360.03,
+  "line_items": [
+    {
+      "description": "SSL certificate",
+      "quantity": 1.0,
+      "unit_price": 360.03,
+      "amount": 360.03
+    }
+  ]
+}

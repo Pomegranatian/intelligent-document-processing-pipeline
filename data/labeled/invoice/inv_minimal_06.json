@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Taylor Group",
+  "invoice_date": "2026-08-15",
+  "invoice_number": "A-2026-7450",
+  "currency": null,
+  "subtotal": 4332.78,
+  "tax": 303.29,
+  "total": 4636.07,
+  "line_items": [
+    {
+      "description": "Translation (EN to ES)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1951.88
+    },
+    {
+      "description": "Brand guidelines",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 478.5
+    },
+    {
+      "description": "Strategy session",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1902.4
+    }
+  ]
+}

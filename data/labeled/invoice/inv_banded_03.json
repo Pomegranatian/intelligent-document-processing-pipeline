@@ -1,0 +1,17 @@
+{
+  "vendor_name": "Lawrence, Wolf and Carlson",
+  "invoice_date": "2026-08-03",
+  "invoice_number": "T208-QA",
+  "currency": "USD",
+  "subtotal": 1634.43,
+  "tax": 0.0,
+  "total": 1634.43,
+  "line_items": [
+    {
+      "description": "Installation labor",
+      "quantity": 3.0,
+      "unit_price": 544.81,
+      "amount": 1634.43
+    }
+  ]
+}

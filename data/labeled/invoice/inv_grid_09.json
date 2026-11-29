@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Flores, Harper and Chambers",
+  "invoice_date": "2026-08-25",
+  "invoice_number": "C922-QA",
+  "currency": "USD",
+  "subtotal": 6565.59,
+  "tax": 656.56,
+  "total": 7222.15,
+  "line_items": [
+    {
+      "description": "Security audit",
+      "quantity": 5.0,
+      "unit_price": 15.7,
+      "amount": 78.5
+    },
+    {
+      "description": "Copywriting",
+      "quantity": 2.0,
+      "unit_price": 99.89,
+      "amount": 199.78
+    },
+    {
+      "description": "Shipping and handling",
+      "quantity": 2.5,
+      "unit_price": 2321.77,
+      "amount": 5804.43
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 2.0,
+      "unit_price": 241.44,
+      "amount": 482.88
+    }
+  ]
+}

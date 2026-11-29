@@ -1,0 +1,17 @@
+{
+  "vendor_name": "Williams Group",
+  "invoice_date": "2025-05-03",
+  "invoice_number": "620526",
+  "currency": null,
+  "subtotal": 746.87,
+  "tax": 0.0,
+  "total": 746.87,
+  "line_items": [
+    {
+      "description": "UX research interviews",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 746.87
+    }
+  ]
+}

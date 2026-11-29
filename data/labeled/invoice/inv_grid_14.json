@@ -1,0 +1,59 @@
+{
+  "vendor_name": "Mcfarland LLC",
+  "invoice_date": "2026-03-18",
+  "invoice_number": "A-2026-9884",
+  "currency": "USD",
+  "subtotal": 15127.61,
+  "tax": 1058.93,
+  "total": 16186.54,
+  "line_items": [
+    {
+      "description": "Onboarding workshop",
+      "quantity": 10.0,
+      "unit_price": 198.74,
+      "amount": 1987.4
+    },
+    {
+      "description": "Project management",
+      "quantity": 12.0,
+      "unit_price": 170.31,
+      "amount": 2043.72
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 4.0,
+      "unit_price": 47.63,
+      "amount": 190.52
+    },
+    {
+      "description": "27in monitor",
+      "quantity": 7.5,
+      "unit_price": 107.21,
+      "amount": 804.07
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 1.0,
+      "unit_price": 13.36,
+      "amount": 13.36
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 2.0,
+      "unit_price": 1441.19,
+      "amount": 2882.38
+    },
+    {
+      "description": "Custom API integration",
+      "quantity": 5.0,
+      "unit_price": 163.58,
+      "amount": 817.9
+    },
+    {
+      "description": "Wireless keyboard",
+      "quantity": 3.0,
+      "unit_price": 2129.42,
+      "amount": 6388.26
+    }
+  ]
+}

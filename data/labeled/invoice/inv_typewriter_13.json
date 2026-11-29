@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Sanders-Banks",
+  "invoice_date": "2026-10-16",
+  "invoice_number": "C228-WX",
+  "currency": null,
+  "subtotal": 20804.7,
+  "tax": 1820.41,
+  "total": 22625.11,
+  "line_items": [
+    {
+      "description": "Copywriting",
+      "quantity": 3.0,
+      "unit_price": 32.49,
+      "amount": 97.47
+    },
+    {
+      "description": "Wireless keyboard",
+      "quantity": 5.0,
+      "unit_price": 1174.71,
+      "amount": 5873.55
+    },
+    {
+      "description": "Mobile app QA testing",
+      "quantity": 12.0,
+      "unit_price": 1236.14,
+      "amount": 14833.68
+    }
+  ]
+}

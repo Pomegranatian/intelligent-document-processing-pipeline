@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Williamson and Sons",
+  "invoice_date": "2026-10-26",
+  "invoice_number": "A-2026-4892",
+  "currency": "USD",
+  "subtotal": 8095.18,
+  "tax": 0.0,
+  "total": 8095.18,
+  "line_items": [
+    {
+      "description": "Mobile app QA testing",
+      "quantity": 5.0,
+      "unit_price": 159.23,
+      "amount": 796.15
+    },
+    {
+      "description": "Wireless keyboard",
+      "quantity": 5.0,
+      "unit_price": 1205.53,
+      "amount": 6027.65
+    },
+    {
+      "description": "Server maintenance",
+      "quantity": 1.0,
+      "unit_price": 1271.38,
+      "amount": 1271.38
+    }
+  ]
+}

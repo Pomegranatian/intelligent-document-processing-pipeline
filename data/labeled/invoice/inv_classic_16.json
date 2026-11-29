@@ -1,0 +1,17 @@
+{
+  "vendor_name": "Stein-Silva",
+  "invoice_date": "2025-01-26",
+  "invoice_number": "T509-NE",
+  "currency": "USD",
+  "subtotal": 535.66,
+  "tax": 33.48,
+  "total": 569.14,
+  "line_items": [
+    {
+      "description": "Project management",
+      "quantity": 2.0,
+      "unit_price": 267.83,
+      "amount": 535.66
+    }
+  ]
+}

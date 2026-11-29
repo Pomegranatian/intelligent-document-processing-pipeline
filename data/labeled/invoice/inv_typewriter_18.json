@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Mcmillan, Fischer and Gonzalez",
+  "invoice_date": "2025-06-01",
+  "invoice_number": "A-2025-9996",
+  "currency": null,
+  "subtotal": 10479.31,
+  "tax": 838.34,
+  "total": 11317.65,
+  "line_items": [
+    {
+      "description": "Shipping and handling",
+      "quantity": 1.0,
+      "unit_price": 298.18,
+      "amount": 298.18
+    },
+    {
+      "description": "Mobile app QA testing",
+      "quantity": 4.0,
+      "unit_price": 1261.79,
+      "amount": 5047.16
+    },
+    {
+      "description": "Shipping and handling",
+      "quantity": 2.5,
+      "unit_price": 1489.23,
+      "amount": 3723.07
+    },
+    {
+      "description": "Installation labor",
+      "quantity": 7.5,
+      "unit_price": 188.12,
+      "amount": 1410.9
+    }
+  ]
+}

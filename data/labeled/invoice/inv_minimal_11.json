@@ -1,0 +1,17 @@
+{
+  "vendor_name": "Smith Inc",
+  "invoice_date": "2025-04-15",
+  "invoice_number": "501312",
+  "currency": "USD",
+  "subtotal": 1748.89,
+  "tax": 122.42,
+  "total": 1871.31,
+  "line_items": [
+    {
+      "description": "Photography, half day",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1748.89
+    }
+  ]
+}

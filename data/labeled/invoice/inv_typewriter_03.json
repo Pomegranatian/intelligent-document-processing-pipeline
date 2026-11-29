@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Reese-Walker",
+  "invoice_date": "2025-12-02",
+  "invoice_number": "INV-70260",
+  "currency": null,
+  "subtotal": 3542.69,
+  "tax": 309.99,
+  "total": 3852.68,
+  "line_items": [
+    {
+      "description": "Logo design",
+      "quantity": 1.0,
+      "unit_price": 671.29,
+      "amount": 671.29
+    },
+    {
+      "description": "Support plan",
+      "quantity": 10.0,
+      "unit_price": 287.14,
+      "amount": 2871.4
+    }
+  ]
+}

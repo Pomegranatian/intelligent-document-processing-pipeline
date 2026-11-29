@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Jones Inc",
+  "invoice_date": "2026-09-17",
+  "invoice_number": "INV-36272",
+  "currency": "JPY",
+  "subtotal": 1813495.0,
+  "tax": 145080.0,
+  "total": 1958575.0,
+  "line_items": [
+    {
+      "description": "Strategy session",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 482156.0
+    },
+    {
+      "description": "Strategy session",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 417650.0
+    },
+    {
+      "description": "Website redesign phase 1",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 383438.0
+    },
+    {
+      "description": "Legal review of contract",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 530251.0
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "vendor_name": "Tyler Inc",
+  "invoice_date": "2026-10-18",
+  "invoice_number": "D878-WX",
+  "currency": null,
+  "subtotal": 24982.56,
+  "tax": 1998.6,
+  "total": 26981.16,
+  "line_items": [
+    {
+      "description": "USB-C dock",
+      "quantity": 1.0,
+      "unit_price": 47.0,
+      "amount": 47.0
+    },
+    {
+      "description": "Logo design",
+      "quantity": 10.0,
+      "unit_price": 1077.59,
+      "amount": 10775.9
+    },
+    {
+      "description": "SEO report",
+      "quantity": 3.0,
+      "unit_price": 57.06,
+      "amount": 171.18
+    },
+    {
+      "description": "Onboarding workshop",
+      "quantity": 2.0,
+      "unit_price": 247.29,
+      "amount": 494.58
+    },
+    {
+      "description": "Installation labor",
+      "quantity": 10.0,
+      "unit_price": 39.9,
+      "amount": 399.0
+    },
+    {
+      "description": "SEO report",
+      "quantity": 12.0,
+      "unit_price": 570.57,
+      "amount": 6846.84
+    },
+    {
+      "description": "Market research survey",
+      "quantity": 7.5,
+      "unit_price": 15.81,
+      "amount": 118.58
+    },
+    {
+      "description": "Database tuning",
+      "quantity": 7.5,
+      "unit_price": 34.55,
+      "amount": 259.12
+    },
+    {
+      "description": "Mobile app QA testing",
+      "quantity": 2.0,
+      "unit_price": 294.13,
+      "amount": 588.26
+    },
+    {
+      "description": "Shipping and handling",
+      "quantity": 5.0,
+      "unit_price": 1056.42,
+      "amount": 5282.1
+    }
+  ]
+}

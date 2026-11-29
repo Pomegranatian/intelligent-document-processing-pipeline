@@ -1,0 +1,47 @@
+{
+  "vendor_name": "Perez, Sutton and Abbott",
+  "invoice_date": "2026-02-03",
+  "invoice_number": "A-2026-5910",
+  "currency": "USD",
+  "subtotal": 20388.25,
+  "tax": 1783.97,
+  "total": 22172.22,
+  "line_items": [
+    {
+      "description": "Onboarding workshop",
+      "quantity": 4.0,
+      "unit_price": 2475.8,
+      "amount": 9903.2
+    },
+    {
+      "description": "Data migration",
+      "quantity": 10.0,
+      "unit_price": 45.75,
+      "amount": 457.5
+    },
+    {
+      "description": "Cloud hosting (monthly)",
+      "quantity": 3.0,
+      "unit_price": 268.71,
+      "amount": 806.13
+    },
+    {
+      "description": "Custom API integration",
+      "quantity": 7.5,
+      "unit_price": 397.48,
+      "amount": 2981.1
+    },
+    {
+      "description": "Backup storage 1TB",
+      "quantity": 4.0,
+      "unit_price": 1198.15,
+      "amount": 4792.6
+    },
+    {
+      "description": "27in monitor",
+      "quantity": 2.0,
+      "unit_price": 723.86,
+      "amount": 1447.72
+    }
+  ]
+}

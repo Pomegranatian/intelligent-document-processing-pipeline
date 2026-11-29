@@ -1,0 +1,53 @@
+{
+  "vendor_name": "Taylor-Mccoy",
+  "invoice_date": "2026-01-18",
+  "invoice_number": "INV-49226",
+  "currency": "USD",
+  "subtotal": 10993.39,
+  "tax": 961.92,
+  "total": 11955.31,
+  "line_items": [
+    {
+      "description": "Onboarding workshop",
+      "quantity": 5.0,
+      "unit_price": 874.3,
+      "amount": 4371.5
+    },
+    {
+      "description": "Custom API integration",
+      "quantity": 7.5,
+      "unit_price": 280.96,
+      "amount": 2107.2
+    },
+    {
+      "description": "Onboarding workshop",
+      "quantity": 4.0,
+      "unit_price": 34.95,
+      "amount": 139.8
+    },
+    {
+      "description": "Support plan",
+      "quantity": 5.0,
+      "unit_price": 51.34,
+      "amount": 256.7
+    },
+    {
+      "description": "Server maintenance",
+      "quantity": 2.0,
+      "unit_price": 355.16,
+      "amount": 710.32
+    },
+    {
+      "description": "Support plan",
+      "quantity": 1.0,
+      "unit_price": 988.78,
+      "amount": 988.78
+    },
+    {
+      "description": "27in monitor",
+      "quantity": 1.0,
+      "unit_price": 2419.09,
+      "amount": 2419.09
+    }
+  ]
+}

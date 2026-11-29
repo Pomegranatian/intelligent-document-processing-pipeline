@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Hayes-Wheeler",
+  "invoice_date": "2025-04-06",
+  "invoice_number": "410636",
+  "currency": null,
+  "subtotal": 7850.82,
+  "tax": 392.54,
+  "total": 8243.36,
+  "line_items": [
+    {
+      "description": "Mobile app QA testing",
+      "quantity": 2.0,
+      "unit_price": 142.72,
+      "amount": 285.44
+    },
+    {
+      "description": "Annual domain renewal",
+      "quantity": 10.0,
+      "unit_price": 204.67,
+      "amount": 2046.7
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 2.5,
+      "unit_price": 884.13,
+      "amount": 2210.32
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 3.0,
+      "unit_price": 10.7,
+      "amount": 32.1
+    },
+    {
+      "description": "Backup storage 1TB",
+      "quantity": 2.0,
+      "unit_price": 1638.13,
+      "amount": 3276.26
+    }
+  ]
+}

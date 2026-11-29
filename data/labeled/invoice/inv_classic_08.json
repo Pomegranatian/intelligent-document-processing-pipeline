@@ -1,0 +1,17 @@
+{
+  "vendor_name": "Fitzgerald, Brown and Edwards",
+  "invoice_date": "2026-10-30",
+  "invoice_number": "B268-QA",
+  "currency": "USD",
+  "subtotal": 348.56,
+  "tax": 21.79,
+  "total": 370.35,
+  "line_items": [
+    {
+      "description": "Mobile app QA testing",
+      "quantity": 1.0,
+      "unit_price": 348.56,
+      "amount": 348.56
+    }
+  ]
+}

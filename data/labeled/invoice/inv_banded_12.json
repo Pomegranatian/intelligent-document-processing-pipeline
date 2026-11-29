@@ -1,0 +1,17 @@
+{
+  "vendor_name": "Becker, Taylor and Davis",
+  "invoice_date": "2026-05-15",
+  "invoice_number": "INV-93066",
+  "currency": "USD",
+  "subtotal": 93.96,
+  "tax": 8.22,
+  "total": 102.18,
+  "line_items": [
+    {
+      "description": "Onboarding workshop",
+      "quantity": 12.0,
+      "unit_price": 7.83,
+      "amount": 93.96
+    }
+  ]
+}

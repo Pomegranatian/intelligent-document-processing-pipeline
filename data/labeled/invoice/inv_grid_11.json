@@ -1,0 +1,59 @@
+{
+  "vendor_name": "Garcia-Zavala",
+  "invoice_date": "2025-09-09",
+  "invoice_number": "INV-22624",
+  "currency": "USD",
+  "subtotal": 32524.02,
+  "tax": 1951.44,
+  "total": 34475.46,
+  "line_items": [
+    {
+      "description": "Market research survey",
+      "quantity": 10.0,
+      "unit_price": 292.85,
+      "amount": 2928.5
+    },
+    {
+      "description": "Market research survey",
+      "quantity": 5.0,
+      "unit_price": 755.46,
+      "amount": 3777.3
+    },
+    {
+      "description": "Support plan",
+      "quantity": 1.0,
+      "unit_price": 55.35,
+      "amount": 55.35
+    },
+    {
+      "description": "Wireless keyboard",
+      "quantity": 1.0,
+      "unit_price": 287.19,
+      "amount": 287.19
+    },
+    {
+      "description": "HDMI cable 2m",
+      "quantity": 7.5,
+      "unit_price": 419.2,
+      "amount": 3144.0
+    },
+    {
+      "description": "Market research survey",
+      "quantity": 3.0,
+      "unit_price": 276.83,
+      "amount": 830.49
+    },
+    {
+      "description": "Server maintenance",
+      "quantity": 1.0,
+      "unit_price": 424.89,
+      "amount": 424.89
+    },
+    {
+      "description": "Paper (case of 10 reams)",
+      "quantity": 10.0,
+      "unit_price": 2107.63,
+      "amount": 21076.3
+    }
+  ]
+}

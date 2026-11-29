@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Lee Group",
+  "invoice_date": "2025-03-02",
+  "invoice_number": "886530",
+  "currency": "USD",
+  "subtotal": 15069.24,
+  "tax": 753.46,
+  "total": 15822.7,
+  "line_items": [
+    {
+      "description": "Photography, half day",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 2465.42
+    },
+    {
+      "description": "Event coordination",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 2493.64
+    },
+    {
+      "description": "Photography, half day",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 4408.65
+    },
+    {
+      "description": "Legal review of contract",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1408.6
+    },
+    {
+      "description": "Legal review of contract",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 4292.93
+    }
+  ]
+}

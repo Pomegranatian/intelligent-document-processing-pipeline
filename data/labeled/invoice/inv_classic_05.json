@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Nguyen, Smith and Hickman",
+  "invoice_date": "2025-01-12",
+  "invoice_number": "INV-91959",
+  "currency": "USD",
+  "subtotal": 7170.77,
+  "tax": 430.25,
+  "total": 7601.02,
+  "line_items": [
+    {
+      "description": "USB-C dock",
+      "quantity": 7.5,
+      "unit_price": 315.3,
+      "amount": 2364.75
+    },
+    {
+      "description": "SEO report",
+      "quantity": 2.0,
+      "unit_price": 2403.01,
+      "amount": 4806.02
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Harrison, Gilbert and Bullock",
+  "invoice_date": "2025-10-23",
+  "invoice_number": "B750-QA",
+  "currency": null,
+  "subtotal": 3565.11,
+  "tax": 311.95,
+  "total": 3877.06,
+  "line_items": [
+    {
+      "description": "HDMI cable 2m",
+      "quantity": 2.0,
+      "unit_price": 1741.8,
+      "amount": 3483.6
+    },
+    {
+      "description": "Copywriting",
+      "quantity": 1.0,
+      "unit_price": 10.21,
+      "amount": 10.21
+    },
+    {
+      "description": "Project management",
+      "quantity": 2.5,
+      "unit_price": 12.04,
+      "amount": 30.1
+    },
+    {
+      "description": "Cloud hosting (monthly)",
+      "quantity": 1.0,
+      "unit_price": 41.2,
+      "amount": 41.2
+    }
+  ]
+}

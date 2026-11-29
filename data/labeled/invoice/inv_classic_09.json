@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Allen-Foster",
+  "invoice_date": "2026-04-11",
+  "invoice_number": "INV-64948",
+  "currency": null,
+  "subtotal": 30826.55,
+  "tax": 0.0,
+  "total": 30826.55,
+  "line_items": [
+    {
+      "description": "Market research survey",
+      "quantity": 4.0,
+      "unit_price": 2045.06,
+      "amount": 8180.24
+    },
+    {
+      "description": "Software license",
+      "quantity": 1.0,
+      "unit_price": 522.81,
+      "amount": 522.81
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 2.5,
+      "unit_price": 1401.26,
+      "amount": 3503.15
+    },
+    {
+      "description": "Data migration",
+      "quantity": 1.0,
+      "unit_price": 790.23,
+      "amount": 790.23
+    },
+    {
+      "description": "Copywriting",
+      "quantity": 7.5,
+      "unit_price": 2377.35,
+      "amount": 17830.12
+    }
+  ]
+}

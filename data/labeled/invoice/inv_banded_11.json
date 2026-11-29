@@ -1,0 +1,47 @@
+{
+  "vendor_name": "Smith, Ballard and Santana",
+  "invoice_date": "2026-05-11",
+  "invoice_number": "INV-53065",
+  "currency": "USD",
+  "subtotal": 3312.48,
+  "tax": 289.84,
+  "total": 3602.32,
+  "line_items": [
+    {
+      "description": "Network switch 24-port",
+      "quantity": 3.0,
+      "unit_price": 244.77,
+      "amount": 734.31
+    },
+    {
+      "description": "Support plan",
+      "quantity": 2.5,
+      "unit_price": 190.21,
+      "amount": 475.53
+    },
+    {
+      "description": "27in monitor",
+      "quantity": 3.0,
+      "unit_price": 299.78,
+      "amount": 899.34
+    },
+    {
+      "description": "Laptop stand",
+      "quantity": 5.0,
+      "unit_price": 102.92,
+      "amount": 514.6
+    },
+    {
+      "description": "Project management",
+      "quantity": 5.0,
+      "unit_price": 9.58,
+      "amount": 47.9
+    },
+    {
+      "description": "Installation labor",
+      "quantity": 7.5,
+      "unit_price": 85.44,
+      "amount": 640.8
+    }
+  ]
+}

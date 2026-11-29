@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Middleton Inc",
+  "invoice_date": "2026-10-06",
+  "invoice_number": "INV-28351",
+  "currency": "USD",
+  "subtotal": 6720.77,
+  "tax": 336.04,
+  "total": 7056.81,
+  "line_items": [
+    {
+      "description": "Video editing",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 2829.93
+    },
+    {
+      "description": "Brand guidelines",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3890.84
+    }
+  ]
+}

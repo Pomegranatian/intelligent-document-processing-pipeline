@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Jones PLC",
+  "invoice_date": "2026-11-12",
+  "invoice_number": "C820-US",
+  "currency": "USD",
+  "subtotal": 5182.14,
+  "tax": 323.88,
+  "total": 5506.02,
+  "line_items": [
+    {
+      "description": "Monthly retainer",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1874.09
+    },
+    {
+      "description": "Legal review of contract",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3308.05
+    }
+  ]
+}

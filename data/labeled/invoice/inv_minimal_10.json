@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Griffith, Mitchell and Pugh",
+  "invoice_date": "2025-05-16",
+  "invoice_number": "INV-40008",
+  "currency": "USD",
+  "subtotal": 11862.03,
+  "tax": 1186.2,
+  "total": 13048.23,
+  "line_items": [
+    {
+      "description": "Bookkeeping, October",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 2409.58
+    },
+    {
+      "description": "Brand guidelines",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 190.4
+    },
+    {
+      "description": "UX research interviews",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1644.55
+    },
+    {
+      "description": "Strategy session",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 4448.47
+    },
+    {
+      "description": "Video editing",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3169.03
+    }
+  ]
+}

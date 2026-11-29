@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Lindsey-Rodriguez",
+  "invoice_date": "2025-03-19",
+  "invoice_number": "594379",
+  "currency": null,
+  "subtotal": 13981.61,
+  "tax": 699.08,
+  "total": 14680.69,
+  "line_items": [
+    {
+      "description": "SSL certificate",
+      "quantity": 2.0,
+      "unit_price": 2457.88,
+      "amount": 4915.76
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 1.0,
+      "unit_price": 64.73,
+      "amount": 64.73
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 7.5,
+      "unit_price": 1200.15,
+      "amount": 9001.12
+    }
+  ]
+}

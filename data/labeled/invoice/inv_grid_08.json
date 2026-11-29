@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Good Group",
+  "invoice_date": "2026-02-23",
+  "invoice_number": "A-2026-1515",
+  "currency": "USD",
+  "subtotal": 2514.34,
+  "tax": 251.43,
+  "total": 2765.77,
+  "line_items": [
+    {
+      "description": "Training session",
+      "quantity": 2.0,
+      "unit_price": 25.08,
+      "amount": 50.16
+    },
+    {
+      "description": "Project management",
+      "quantity": 2.5,
+      "unit_price": 217.43,
+      "amount": 543.58
+    },
+    {
+      "description": "Onboarding workshop",
+      "quantity": 10.0,
+      "unit_price": 192.06,
+      "amount": 1920.6
+    }
+  ]
+}

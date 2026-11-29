@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Mcbride, Sellers and Lawrence",
+  "invoice_date": "2025-08-31",
+  "invoice_number": "746081",
+  "currency": "USD",
+  "subtotal": 6603.03,
+  "tax": 577.77,
+  "total": 7180.8,
+  "line_items": [
+    {
+      "description": "UX research interviews",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 2707.47
+    },
+    {
+      "description": "Photography, half day",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3895.56
+    }
+  ]
+}

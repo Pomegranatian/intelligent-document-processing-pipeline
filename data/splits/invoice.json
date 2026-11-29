@@ -1,0 +1,662 @@
+{
+  "inv_banded_01": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_banded_02": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_banded_03": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_banded_04": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_banded_05": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_banded_06": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_banded_07": {
+    "template": "banded",
+    "degraded": true,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_banded_08": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_banded_09": {
+    "template": "banded",
+    "degraded": true,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_banded_10": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_banded_11": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_banded_12": {
+    "template": "banded",
+    "degraded": true,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_banded_13": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_banded_14": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_banded_15": {
+    "template": "banded",
+    "degraded": true,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_banded_16": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_banded_17": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_banded_18": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_banded_c01": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "INR",
+    "split": "dev"
+  },
+  "inv_banded_c02": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "JPY",
+    "split": "dev"
+  },
+  "inv_banded_c03": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "EUR",
+    "split": "dev"
+  },
+  "inv_banded_c04": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "GBP",
+    "split": "dev"
+  },
+  "inv_classic_01": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_classic_02": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_classic_03": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_classic_04": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_classic_05": {
+    "template": "classic",
+    "degraded": true,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_classic_06": {
+    "template": "classic",
+    "degraded": true,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_classic_07": {
+    "template": "classic",
+    "degraded": true,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_classic_08": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_classic_09": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_classic_10": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_classic_11": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_classic_12": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_classic_13": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_classic_14": {
+    "template": "classic",
+    "degraded": true,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_classic_15": {
+    "template": "classic",
+    "degraded": true,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_classic_16": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_classic_17": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_classic_18": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_classic_c01": {
+    "template": "classic",
+    "degraded": true,
+    "currency": "GBP",
+    "split": "dev"
+  },
+  "inv_classic_c02": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "INR",
+    "split": "dev"
+  },
+  "inv_classic_c03": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "JPY",
+    "split": "dev"
+  },
+  "inv_classic_c04": {
+    "template": "classic",
+    "degraded": true,
+    "currency": "EUR",
+    "split": "dev"
+  },
+  "inv_grid_01": {
+    "template": "grid",
+    "degraded": true,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_02": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "none",
+    "split": "heldout"
+  },
+  "inv_grid_03": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_04": {
+    "template": "grid",
+    "degraded": true,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_05": {
+    "template": "grid",
+    "degraded": true,
+    "currency": "none",
+    "split": "heldout"
+  },
+  "inv_grid_06": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_07": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "none",
+    "split": "heldout"
+  },
+  "inv_grid_08": {
+    "template": "grid",
+    "degraded": true,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_09": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_10": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_11": {
+    "template": "grid",
+    "degraded": true,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_12": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_13": {
+    "template": "grid",
+    "degraded": true,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_14": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_15": {
+    "template": "grid",
+    "degraded": true,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_16": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_17": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_18": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_grid_c01": {
+    "template": "grid",
+    "degraded": true,
+    "currency": "EUR",
+    "split": "heldout"
+  },
+  "inv_grid_c02": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "GBP",
+    "split": "heldout"
+  },
+  "inv_grid_c03": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "INR",
+    "split": "heldout"
+  },
+  "inv_grid_c04": {
+    "template": "grid",
+    "degraded": false,
+    "currency": "JPY",
+    "split": "heldout"
+  },
+  "inv_minimal_01": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "none",
+    "split": "heldout"
+  },
+  "inv_minimal_02": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_minimal_03": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_minimal_04": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_minimal_05": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_minimal_06": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "none",
+    "split": "heldout"
+  },
+  "inv_minimal_07": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "none",
+    "split": "heldout"
+  },
+  "inv_minimal_08": {
+    "template": "minimal",
+    "degraded": true,
+    "currency": "none",
+    "split": "heldout"
+  },
+  "inv_minimal_09": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_minimal_10": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_minimal_11": {
+    "template": "minimal",
+    "degraded": true,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_minimal_12": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_minimal_13": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_minimal_14": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_minimal_15": {
+    "template": "minimal",
+    "degraded": true,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_minimal_16": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_minimal_17": {
+    "template": "minimal",
+    "degraded": true,
+    "currency": "USD",
+    "split": "heldout"
+  },
+  "inv_minimal_18": {
+    "template": "minimal",
+    "degraded": true,
+    "currency": "none",
+    "split": "heldout"
+  },
+  "inv_minimal_c01": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "GBP",
+    "split": "heldout"
+  },
+  "inv_minimal_c02": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "INR",
+    "split": "heldout"
+  },
+  "inv_minimal_c03": {
+    "template": "minimal",
+    "degraded": true,
+    "currency": "JPY",
+    "split": "heldout"
+  },
+  "inv_minimal_c04": {
+    "template": "minimal",
+    "degraded": false,
+    "currency": "EUR",
+    "split": "heldout"
+  },
+  "inv_typewriter_01": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_02": {
+    "template": "typewriter",
+    "degraded": true,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_03": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_04": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_05": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_06": {
+    "template": "typewriter",
+    "degraded": true,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_07": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_08": {
+    "template": "typewriter",
+    "degraded": true,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_09": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_10": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_11": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_12": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_13": {
+    "template": "typewriter",
+    "degraded": true,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_14": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_15": {
+    "template": "typewriter",
+    "degraded": true,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_16": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_17": {
+    "template": "typewriter",
+    "degraded": true,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_18": {
+    "template": "typewriter",
+    "degraded": true,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_c01": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "JPY",
+    "split": "dev"
+  },
+  "inv_typewriter_c02": {
+    "template": "typewriter",
+    "degraded": true,
+    "currency": "EUR",
+    "split": "dev"
+  },
+  "inv_typewriter_c03": {
+    "template": "typewriter",
+    "degraded": true,
+    "currency": "GBP",
+    "split": "dev"
+  },
+  "inv_typewriter_c04": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "INR",
+    "split": "dev"
+  }
+}

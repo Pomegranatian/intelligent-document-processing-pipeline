@@ -1,0 +1,47 @@
+{
+  "vendor_name": "Garcia-Murphy",
+  "invoice_date": "2026-01-15",
+  "invoice_number": "A-2026-4915",
+  "currency": null,
+  "subtotal": 7481.01,
+  "tax": 374.05,
+  "total": 7855.06,
+  "line_items": [
+    {
+      "description": "Shipping and handling",
+      "quantity": 5.0,
+      "unit_price": 255.13,
+      "amount": 1275.65
+    },
+    {
+      "description": "Market research survey",
+      "quantity": 7.5,
+      "unit_price": 19.61,
+      "amount": 147.07
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 10.0,
+      "unit_price": 250.97,
+      "amount": 2509.7
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 2.0,
+      "unit_price": 157.1,
+      "amount": 314.2
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 1.0,
+      "unit_price": 762.58,
+      "amount": 762.58
+    },
+    {
+      "description": "Annual domain renewal",
+      "quantity": 1.0,
+      "unit_price": 2471.81,
+      "amount": 2471.81
+    }
+  ]
+}

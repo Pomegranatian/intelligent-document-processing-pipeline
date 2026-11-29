@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Jones, Abbott and Pope",
+  "invoice_date": "2026-05-14",
+  "invoice_number": "INV-38905",
+  "currency": "USD",
+  "subtotal": 3061.55,
+  "tax": 153.08,
+  "total": 3214.63,
+  "line_items": [
+    {
+      "description": "Software license",
+      "quantity": 10.0,
+      "unit_price": 158.2,
+      "amount": 1582.0
+    },
+    {
+      "description": "Market research survey",
+      "quantity": 3.0,
+      "unit_price": 224.77,
+      "amount": 674.31
+    },
+    {
+      "description": "Printer toner cartridge",
+      "quantity": 4.0,
+      "unit_price": 201.31,
+      "amount": 805.24
+    }
+  ]
+}

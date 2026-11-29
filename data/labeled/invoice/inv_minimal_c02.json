@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Sen-Bhalla",
+  "invoice_date": "2026-01-27",
+  "invoice_number": "C895-NE",
+  "currency": "INR",
+  "subtotal": 982490.9,
+  "tax": 98249.09,
+  "total": 1080739.99,
+  "line_items": [
+    {
+      "description": "Translation (EN to ES)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 354377.06
+    },
+    {
+      "description": "UX research interviews",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 254360.09
+    },
+    {
+      "description": "Translation (EN to ES)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 20986.32
+    },
+    {
+      "description": "Translation (EN to ES)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 352767.43
+    }
+  ]
+}

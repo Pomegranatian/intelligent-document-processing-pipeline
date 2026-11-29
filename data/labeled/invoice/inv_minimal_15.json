@@ -1,0 +1,29 @@
+{
+  "vendor_name": "Bird, Barnes and Woodward",
+  "invoice_date": "2025-01-13",
+  "invoice_number": "INV-12187",
+  "currency": "USD",
+  "subtotal": 5825.69,
+  "tax": 582.57,
+  "total": 6408.26,
+  "line_items": [
+    {
+      "description": "Photography, half day",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 724.13
+    },
+    {
+      "description": "Event coordination",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1980.76
+    },
+    {
+      "description": "Quarterly tax filing",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 3120.8
+    }
+  ]
+}

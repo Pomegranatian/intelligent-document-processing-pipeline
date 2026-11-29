@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Harris PLC",
+  "invoice_date": "2026-08-05",
+  "invoice_number": "INV-71000",
+  "currency": "USD",
+  "subtotal": 1260.0,
+  "tax": 0.0,
+  "total": 1260.0,
+  "line_items": [
+    {
+      "description": "Shipping and handling",
+      "quantity": 1.0,
+      "unit_price": 277.17,
+      "amount": 277.17
+    },
+    {
+      "description": "Shipping and handling",
+      "quantity": 1.0,
+      "unit_price": 92.43,
+      "amount": 92.43
+    },
+    {
+      "description": "Installation labor",
+      "quantity": 2.0,
+      "unit_price": 190.42,
+      "amount": 380.84
+    },
+    {
+      "description": "Copywriting",
+      "quantity": 2.0,
+      "unit_price": 254.78,
+      "amount": 509.56
+    }
+  ]
+}

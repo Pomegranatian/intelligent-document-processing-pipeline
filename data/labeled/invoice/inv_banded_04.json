@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Vasquez-Ray",
+  "invoice_date": "2026-06-19",
+  "invoice_number": "824156",
+  "currency": "USD",
+  "subtotal": 11357.55,
+  "tax": 1135.75,
+  "total": 12493.3,
+  "line_items": [
+    {
+      "description": "Server maintenance",
+      "quantity": 12.0,
+      "unit_price": 242.98,
+      "amount": 2915.76
+    },
+    {
+      "description": "Copywriting",
+      "quantity": 3.0,
+      "unit_price": 342.45,
+      "amount": 1027.35
+    },
+    {
+      "description": "Shipping and handling",
+      "quantity": 5.0,
+      "unit_price": 287.18,
+      "amount": 1435.9
+    },
+    {
+      "description": "Server maintenance",
+      "quantity": 1.0,
+      "unit_price": 180.64,
+      "amount": 180.64
+    },
+    {
+      "description": "Project management",
+      "quantity": 10.0,
+      "unit_price": 579.79,
+      "amount": 5797.9
+    }
+  ]
+}

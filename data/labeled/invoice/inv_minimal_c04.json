@@ -1,0 +1,23 @@
+{
+  "vendor_name": "Stey GmbH",
+  "invoice_date": "2025-07-07",
+  "invoice_number": "711842",
+  "currency": "EUR",
+  "subtotal": 4220.67,
+  "tax": 211.03,
+  "total": 4431.7,
+  "line_items": [
+    {
+      "description": "Legal review of contract",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 161.28
+    },
+    {
+      "description": "Bookkeeping, October",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 4059.39
+    }
+  ]
+}

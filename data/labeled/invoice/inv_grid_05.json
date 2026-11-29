@@ -1,0 +1,59 @@
+{
+  "vendor_name": "Lopez and Sons",
+  "invoice_date": "2025-02-26",
+  "invoice_number": "359535",
+  "currency": null,
+  "subtotal": 15315.82,
+  "tax": 1340.13,
+  "total": 16655.95,
+  "line_items": [
+    {
+      "description": "Training session",
+      "quantity": 1.0,
+      "unit_price": 215.31,
+      "amount": 215.31
+    },
+    {
+      "description": "Data migration",
+      "quantity": 2.5,
+      "unit_price": 5.22,
+      "amount": 13.05
+    },
+    {
+      "description": "Data migration",
+      "quantity": 1.0,
+      "unit_price": 27.73,
+      "amount": 27.73
+    },
+    {
+      "description": "Project management",
+      "quantity": 5.0,
+      "unit_price": 2014.84,
+      "amount": 10074.2
+    },
+    {
+      "description": "Custom API integration",
+      "quantity": 3.0,
+      "unit_price": 190.04,
+      "amount": 570.12
+    },
+    {
+      "description": "Annual domain renewal",
+      "quantity": 1.0,
+      "unit_price": 1532.53,
+      "amount": 1532.53
+    },
+    {
+      "description": "Logo design",
+      "quantity": 1.0,
+      "unit_price": 1510.57,
+      "amount": 1510.57
+    },
+    {
+      "description": "Paper (case of 10 reams)",
+      "quantity": 1.0,
+      "unit_price": 1372.31,
+      "amount": 1372.31
+    }
+  ]
+}

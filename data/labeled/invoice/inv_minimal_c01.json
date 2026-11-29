@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Carroll LLC",
+  "invoice_date": "2026-09-26",
+  "invoice_number": "INV-71899",
+  "currency": "GBP",
+  "subtotal": 10860.16,
+  "tax": 950.26,
+  "total": 11810.42,
+  "line_items": [
+    {
+      "description": "Translation (EN to ES)",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 4253.72
+    },
+    {
+      "description": "Quarterly tax filing",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 4116.06
+    },
+    {
+      "description": "Monthly retainer",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 1875.46
+    },
+    {
+      "description": "Legal review of contract",
+      "quantity": null,
+      "unit_price": null,
+      "amount": 614.92
+    }
+  ]
+}

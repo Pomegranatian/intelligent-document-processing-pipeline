@@ -1,0 +1,65 @@
+{
+  "vendor_name": "Wise, Lamb and Martin",
+  "invoice_date": "2026-07-07",
+  "invoice_number": "INV-61964",
+  "currency": null,
+  "subtotal": 28445.6,
+  "tax": 2488.99,
+  "total": 30934.59,
+  "line_items": [
+    {
+      "description": "Custom API integration",
+      "quantity": 1.0,
+      "unit_price": 1697.87,
+      "amount": 1697.87
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 1.0,
+      "unit_price": 13.09,
+      "amount": 13.09
+    },
+    {
+      "description": "Backup storage 1TB",
+      "quantity": 1.0,
+      "unit_price": 289.96,
+      "amount": 289.96
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 2.5,
+      "unit_price": 139.56,
+      "amount": 348.9
+    },
+    {
+      "description": "Custom API integration",
+      "quantity": 3.0,
+      "unit_price": 253.94,
+      "amount": 761.82
+    },
+    {
+      "description": "Wireless keyboard",
+      "quantity": 10.0,
+      "unit_price": 2115.47,
+      "amount": 21154.7
+    },
+    {
+      "description": "USB-C dock",
+      "quantity": 2.0,
+      "unit_price": 6.92,
+      "amount": 13.84
+    },
+    {
+      "description": "27in monitor",
+      "quantity": 2.0,
+      "unit_price": 1343.57,
+      "amount": 2687.14
+    },
+    {
+      "description": "Cloud hosting (monthly)",
+      "quantity": 4.0,
+      "unit_price": 369.57,
+      "amount": 1478.28
+    }
+  ]
+}

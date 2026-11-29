@@ -1,0 +1,53 @@
+{
+  "vendor_name": "Harris-Moody",
+  "invoice_date": "2026-03-27",
+  "invoice_number": "B719-NE",
+  "currency": null,
+  "subtotal": 6715.85,
+  "tax": 537.27,
+  "total": 7253.12,
+  "line_items": [
+    {
+      "description": "Server maintenance",
+      "quantity": 3.0,
+      "unit_price": 1444.8,
+      "amount": 4334.4
+    },
+    {
+      "description": "Backup storage 1TB",
+      "quantity": 1.0,
+      "unit_price": 44.72,
+      "amount": 44.72
+    },
+    {
+      "description": "Paper (case of 10 reams)",
+      "quantity": 3.0,
+      "unit_price": 171.49,
+      "amount": 514.47
+    },
+    {
+      "description": "Paper (case of 10 reams)",
+      "quantity": 1.0,
+      "unit_price": 179.53,
+      "amount": 179.53
+    },
+    {
+      "description": "Database tuning",
+      "quantity": 2.0,
+      "unit_price": 520.45,
+      "amount": 1040.9
+    },
+    {
+      "description": "27in monitor",
+      "quantity": 3.0,
+      "unit_price": 32.73,
+      "amount": 98.19
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 12.0,
+      "unit_price": 41.97,
+      "amount": 503.64
+    }
+  ]
+}

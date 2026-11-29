@@ -1,0 +1,59 @@
+{
+  "vendor_name": "Kennedy, Mcintyre and James",
+  "invoice_date": "2025-06-29",
+  "invoice_number": "844261",
+  "currency": null,
+  "subtotal": 20251.63,
+  "tax": 0.0,
+  "total": 20251.63,
+  "line_items": [
+    {
+      "description": "Paper (case of 10 reams)",
+      "quantity": 10.0,
+      "unit_price": 781.13,
+      "amount": 7811.3
+    },
+    {
+      "description": "Installation labor",
+      "quantity": 7.5,
+      "unit_price": 389.48,
+      "amount": 2921.1
+    },
+    {
+      "description": "Market research survey",
+      "quantity": 3.0,
+      "unit_price": 1092.59,
+      "amount": 3277.77
+    },
+    {
+      "description": "HDMI cable 2m",
+      "quantity": 2.0,
+      "unit_price": 41.1,
+      "amount": 82.2
+    },
+    {
+      "description": "Consulting hours",
+      "quantity": 1.0,
+      "unit_price": 169.91,
+      "amount": 169.91
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 7.5,
+      "unit_price": 513.83,
+      "amount": 3853.73
+    },
+    {
+      "description": "Server maintenance",
+      "quantity": 12.0,
+      "unit_price": 46.36,
+      "amount": 556.32
+    },
+    {
+      "description": "USB-C dock",
+      "quantity": 10.0,
+      "unit_price": 157.93,
+      "amount": 1579.3
+    }
+  ]
+}
