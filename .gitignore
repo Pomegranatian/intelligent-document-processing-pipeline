@@ -1,0 +1,32 @@
+# Private planning doc (local only)
+CLAUDE.md
+.claude/
+
+# Secrets and AWS credentials
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Data: raw docs and full Textract cache are regenerable; only the CI subset is committed
+data/raw/
+data/textract_cache/*
+!data/textract_cache/ci/
+!data/textract_cache/.gitkeep
+
+# CDK
+cdk.out/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

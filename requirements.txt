@@ -1,0 +1,6 @@
+boto3>=1.35
+pydantic>=2.8
+python-dotenv>=1.0
+reportlab>=4.2
+faker>=30.0
+pytest>=8.0
