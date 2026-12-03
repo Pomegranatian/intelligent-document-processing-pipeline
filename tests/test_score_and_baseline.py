@@ -70,3 +70,17 @@ def test_generator_number_formats_roundtrip():
         for v in [0.0, 5.0, 999.99, 1234.56, 123456.78, 10809739.99]:
             v = round(v) if cur == "JPY" else v
             assert parse_money(format_number(v, cur)) == v, (cur, v, format_number(v, cur))
+
+
+def test_page_slope_recovers_synthetic_tilt():
+    from src.extract.bedrock_structure import page_slope
+
+    def line(x, y):
+        return {"Geometry": {"BoundingBox": {"Left": x - 0.01, "Width": 0.02, "Top": y - 0.005, "Height": 0.01}}}
+
+    true_slope = -0.03
+    rows = [0.30 + 0.022 * r for r in range(6)]
+    lines = [line(x, y + true_slope * x) for y in rows for x in (0.1, 0.57, 0.7, 0.85)]
+    assert abs(page_slope(lines) - true_slope) < 0.002
+    straight = [line(x, y) for y in rows for x in (0.1, 0.57, 0.7, 0.85)]
+    assert page_slope(straight) == 0.0

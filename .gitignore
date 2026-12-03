@@ -30,3 +30,4 @@ cdk.out/
 .DS_Store
 .vscode/
 .idea/
+data/llm_cache/

@@ -15,101 +15,9 @@
     },
     "approach": "textract",
     "split": "dev",
-    "missing_cache": 0,
+    "missing": 0,
     "cost_per_doc_usd": 0.01,
-    "p95_latency_s": 2.747,
-    "by_currency": {
-      "EUR": {
-        "docs": 3,
-        "field_accuracy": 0.9523809523809524,
-        "line_accuracy": 1.0,
-        "fully_correct_rate": 0.6666666666666666,
-        "per_field": {
-          "vendor_name": 0.6666666666666666,
-          "invoice_date": 1.0,
-          "invoice_number": 1.0,
-          "currency": 1.0,
-          "subtotal": 1.0,
-          "tax": 1.0,
-          "total": 1.0
-        }
-      },
-      "GBP": {
-        "docs": 3,
-        "field_accuracy": 1.0,
-        "line_accuracy": 1.0,
-        "fully_correct_rate": 1.0,
-        "per_field": {
-          "vendor_name": 1.0,
-          "invoice_date": 1.0,
-          "invoice_number": 1.0,
-          "currency": 1.0,
-          "subtotal": 1.0,
-          "tax": 1.0,
-          "total": 1.0
-        }
-      },
-      "INR": {
-        "docs": 3,
-        "field_accuracy": 1.0,
-        "line_accuracy": 1.0,
-        "fully_correct_rate": 1.0,
-        "per_field": {
-          "vendor_name": 1.0,
-          "invoice_date": 1.0,
-          "invoice_number": 1.0,
-          "currency": 1.0,
-          "subtotal": 1.0,
-          "tax": 1.0,
-          "total": 1.0
-        }
-      },
-      "JPY": {
-        "docs": 3,
-        "field_accuracy": 1.0,
-        "line_accuracy": 1.0,
-        "fully_correct_rate": 1.0,
-        "per_field": {
-          "vendor_name": 1.0,
-          "invoice_date": 1.0,
-          "invoice_number": 1.0,
-          "currency": 1.0,
-          "subtotal": 1.0,
-          "tax": 1.0,
-          "total": 1.0
-        }
-      },
-      "USD": {
-        "docs": 21,
-        "field_accuracy": 0.9863945578231293,
-        "line_accuracy": 0.8928571428571429,
-        "fully_correct_rate": 0.7619047619047619,
-        "per_field": {
-          "vendor_name": 0.9047619047619048,
-          "invoice_date": 1.0,
-          "invoice_number": 1.0,
-          "currency": 1.0,
-          "subtotal": 1.0,
-          "tax": 1.0,
-          "total": 1.0
-        }
-      },
-      "none": {
-        "docs": 33,
-        "field_accuracy": 0.9870129870129869,
-        "line_accuracy": 0.9494949494949495,
-        "fully_correct_rate": 0.8787878787878788,
-        "per_field": {
-          "vendor_name": 0.9090909090909091,
-          "invoice_date": 1.0,
-          "invoice_number": 1.0,
-          "currency": 1.0,
-          "subtotal": 1.0,
-          "tax": 1.0,
-          "total": 1.0
-        }
-      }
-    }
+    "p95_latency_s": 2.747
   },
   "docs": [
     {
@@ -177,6 +85,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -206,6 +118,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -235,6 +151,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -288,6 +208,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -343,6 +267,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -384,6 +312,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -431,6 +363,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -478,6 +414,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -549,6 +489,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -590,6 +534,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -649,6 +597,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -678,6 +630,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -743,6 +699,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -790,6 +750,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -831,6 +795,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -872,6 +840,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -931,6 +903,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -974,6 +950,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1045,6 +1025,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1080,6 +1064,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1127,6 +1115,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1180,6 +1172,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1215,6 +1211,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1268,6 +1268,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1303,6 +1307,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1350,6 +1358,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1387,6 +1399,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1453,6 +1469,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1504,6 +1524,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1533,6 +1557,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1586,6 +1614,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1645,6 +1677,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1674,6 +1710,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1709,6 +1749,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1750,6 +1794,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1797,6 +1845,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1858,6 +1910,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1887,6 +1943,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1952,6 +2012,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -1981,6 +2045,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2022,6 +2090,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2087,6 +2159,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2146,6 +2222,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2199,6 +2279,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2270,6 +2354,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2353,6 +2441,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2388,6 +2480,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2453,6 +2549,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2536,6 +2636,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2574,6 +2678,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2651,6 +2759,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2688,6 +2800,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2735,6 +2851,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2794,6 +2914,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2859,6 +2983,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2918,6 +3046,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -2959,6 +3091,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -3042,6 +3178,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -3089,6 +3229,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -3118,6 +3262,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -3183,6 +3331,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -3230,6 +3382,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -3289,6 +3445,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -3374,6 +3534,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -3421,6 +3585,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     },
     {
@@ -3492,6 +3660,10 @@
           }
         ],
         "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.0,
+        "latency_s": 0.0
       }
     }
   ]
