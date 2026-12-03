@@ -84,3 +84,43 @@ def test_page_slope_recovers_synthetic_tilt():
     assert abs(page_slope(lines) - true_slope) < 0.002
     straight = [line(x, y) for y in rows for x in (0.1, 0.57, 0.7, 0.85)]
     assert page_slope(straight) == 0.0
+
+
+def test_image_check_compare():
+    from src.agent.vision_check import compare
+
+    inv = Invoice(vendor_name="Dodson and Vance", invoice_number="INV-1", invoice_date="2026-09-06",
+                  line_items=[LineItem(description="Desk lamp", amount=1.0)])
+    agree = {"vendor_name": "DODSON AND VANCE", "invoice_number": "INV-1", "invoice_date": "2026-06-09",
+             "line_descriptions": ["Desk lamp"], "unclear_fields": []}
+    assert compare(inv, agree) == []  # case differences and day/month order are not disputes
+    dispute = dict(agree, vendor_name="Larson, Dodson and Vance", line_descriptions=["Desk lamp", "Extra"])
+    fields = [f["field"] for f in compare(inv, dispute)]
+    assert fields == ["vendor_name", "line_items"]
+
+
+def test_scoped_merge_blocks_out_of_scope_and_invented_columns():
+    from src.agent.loop import allowed_fields, scoped_merge
+    from src.agent.validators_invoice import Failure
+
+    prev = Invoice(vendor_name="Acme", currency="USD", subtotal=10.0, tax=0.0, total=10.0,
+                   line_items=[LineItem(description="Fee", amount=10.0)])
+    proposed = Invoice(vendor_name="Acme Corp", currency=None, subtotal=10.0, tax=0.0, total=10.0,
+                       line_items=[LineItem(description="Fee", quantity=1, unit_price=10.0, amount=10.0)])
+    allowed = allowed_fields([Failure("currency_marker", "currency", "no USD marker")])
+    merged, discarded = scoped_merge(prev, proposed, allowed)
+    assert merged.currency is None                     # the requested fix is applied
+    assert merged.vendor_name == "Acme"                # out-of-scope change discarded
+    assert merged.line_items[0].quantity is None       # invented quantity discarded
+    assert len(discarded) == 2
+
+
+def test_values_on_page_guard():
+    from src.agent.validators_invoice import check_values_on_page
+
+    page = "Acme LLC\nInvoice # INV-7\nWidget 2 $5.00 $10.00\nSubtotal $10.00\nTax $0.50\nTotal $10.50"
+    ok = Invoice(vendor_name="Acme LLC", invoice_number="INV-7", subtotal=10.0, tax=0.5, total=10.5,
+                 line_items=[LineItem(description="Widget", quantity=2, unit_price=5.0, amount=10.0)])
+    assert check_values_on_page(ok, page) == []
+    made_up = ok.model_copy(update={"total": 11.5, "vendor_name": "Acme Holdings"})
+    assert {f.field for f in check_values_on_page(made_up, page)} == {"total", "vendor_name"}

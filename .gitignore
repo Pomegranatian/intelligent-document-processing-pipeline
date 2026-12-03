@@ -31,3 +31,4 @@ cdk.out/
 .vscode/
 .idea/
 data/llm_cache/
+data/agent_cache/

@@ -35,7 +35,43 @@ def _haiku(doc_id: str, resp: dict, allow_llm: bool):
                  "parse_error": rec.get("parse_error")}
 
 
-APPROACHES = {"textract": _textract, "haiku": _haiku}
+def _agent(doc_id: str, resp: dict, allow_llm: bool, version: str = "v1"):
+    from src.agent.loop import process_invoice  # local import: avoids a cycle at module load
+
+    r = process_invoice(doc_id, resp, allow_call=allow_llm, version=version)
+    meta = resp.get("_idp_meta", {})
+    return r.invoice, {
+        "cost_usd": r.cost_usd - meta.get("est_cost_usd", 0.0),
+        "latency_s": r.latency_s - meta.get("latency_s", 0.0),
+        "route": r.route, "confidence": r.confidence, "attempts": r.attempts,
+        "escalated": r.escalated, "failures": r.failures, "review_fields": r.review_fields,
+        "trace": r.trace,
+    }
+
+
+def _agent_v2(doc_id: str, resp: dict, allow_llm: bool):
+    return _agent(doc_id, resp, allow_llm, version="v2")
+
+
+APPROACHES = {"textract": _textract, "haiku": _haiku, "agent": _agent, "agent_v2": _agent_v2}
+
+SWEEP = [0.0, 0.5, 0.8, 0.85, 0.88, 0.9, 0.92, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99, 0.995]
+
+
+def routing_table(details: list[dict]) -> list[dict]:
+    """For each threshold: share auto-filed, and accuracy on the auto-filed docs only."""
+    rows = []
+    for t in SWEEP:
+        auto = [d for d in details if d["call"]["confidence"] >= t]
+        rows.append({
+            "threshold": t,
+            "auto_file_rate": len(auto) / len(details),
+            "auto_filed": len(auto),
+            "auto_field_accuracy": statistics.mean(d["field_accuracy"] for d in auto) if auto else None,
+            "auto_fully_correct": statistics.mean(d["fully_correct"] for d in auto) if auto else None,
+            "wrong_docs_auto_filed": sum(1 for d in auto if not d["fully_correct"]),
+        })
+    return rows
 
 
 def p95(xs: list[float]) -> float | None:
@@ -93,6 +129,23 @@ def run(approach: str, split: str, doc_type: str = "invoice", by: str | None = N
     if approach == "haiku" and details:
         summary["llm_cost_total_usd"] = round(sum(d["call"]["cost_usd"] for d in details), 4)
         summary["llm_parse_errors"] = sum(1 for d in details if d["call"].get("parse_error"))
+    if approach.startswith("agent") and details:
+        auto = [d for d in details if d["call"]["route"] == "auto_file"]
+        summary.update({
+            "auto_file_rate": len(auto) / len(details),
+            "auto_field_accuracy": statistics.mean(d["field_accuracy"] for d in auto) if auto else None,
+            "auto_fully_correct": statistics.mean(d["fully_correct"] for d in auto) if auto else None,
+            "wrong_docs_auto_filed": sum(1 for d in auto if not d["fully_correct"]),
+            "docs_with_corrections": sum(1 for d in details if d["call"]["attempts"] > 0),
+            "escalated": sum(1 for d in details if d["call"]["escalated"]),
+            "review_docs": len(details) - len(auto),
+            "review_fields_total": sum(len(d["call"]["review_fields"]) + len(d["call"]["failures"])
+                                       for d in details if d["call"]["route"] == "review"),
+            "review_unflagged": sum(1 for d in details if d["call"]["route"] == "review"
+                                    and not d["call"]["review_fields"] and not d["call"]["failures"]
+                                    and not d["call"]["escalated"]),
+            "routing_sweep": routing_table(details),
+        })
     if by:
         summary[f"by_{by}"] = {k: aggregate(v) for k, v in sorted(groups.items())}
     out = REPO_ROOT / "results" / f"{approach}_{split}.json"
@@ -123,7 +176,18 @@ def main() -> None:
     print(f"  line accuracy      {_fmt(s['line_accuracy'])}")
     print(f"  fully correct      {_fmt(s['fully_correct_rate'])}")
     print(f"  cost/doc (USD)     {s['cost_per_doc_usd']:.4f}")
-    print(f"  p95 latency (s)    {s['p95_latency_s']:.2f}  (Textract call" + (" + Haiku call)" if s["approach"] == "haiku" else " only)"))
+    print(f"  p95 latency (s)    {s['p95_latency_s']:.2f}  (Textract call" + (" only)" if s["approach"] == "textract" else " + Haiku calls)"))
+    if s["approach"].startswith("agent"):
+        print(f"  auto-filed         {_fmt(s['auto_file_rate'])}  -> on those: field {_fmt(s['auto_field_accuracy'])}, "
+              f"fully correct {_fmt(s['auto_fully_correct'])}, wrong docs auto-filed: {s['wrong_docs_auto_filed']}")
+        print(f"  corrections tried  {s['docs_with_corrections']} docs, escalated by the model: {s['escalated']}")
+        print(f"  review queue       {s['review_docs']} docs, {s['review_fields_total']} flagged fields/checks; "
+              f"{s['review_unflagged']} docs sent only for low OCR confidence")
+        print("\n  threshold sweep (confidence >= t is auto-filed):")
+        print("    t       auto%   field(auto)  fully(auto)  wrong auto-filed")
+        for r in s["routing_sweep"]:
+            print(f"    {r['threshold']:<7} {_fmt(r['auto_file_rate']):>6}  {_fmt(r['auto_field_accuracy']):>10}  "
+                  f"{_fmt(r['auto_fully_correct']):>10}  {r['wrong_docs_auto_filed']:>6}")
     if "llm_cost_total_usd" in s:
         print(f"  Haiku cost total   ${s['llm_cost_total_usd']:.4f}   parse errors: {s['llm_parse_errors']}")
     print("  per field: " + ", ".join(f"{k} {_fmt(v)}" for k, v in s["per_field"].items()))

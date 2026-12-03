@@ -1,0 +1,126 @@
+"""Second, independent reading of a scanned invoice: Haiku looks at the page IMAGE.
+
+Why: on scans, Textract sometimes misreads text with high confidence ("Dodson and Vance" for
+"Larson, Dodson and Vance"), and the text-only Haiku step repeats the misread because it only
+sees Textract's text. Arithmetic checks cannot catch a misread name.
+
+Design choices (to avoid the vision read over-reaching):
+- Blind: the model never sees the OCR-based answer, so it cannot simply agree with it.
+- Whole page: it reads the full invoice for context, not a cropped field.
+- It does not decide anything. Code compares the two readings field by field. Agreement confirms
+  a field; disagreement sends only that field to a human, showing both readings. The image
+  reading never silently replaces a value.
+- Numbers are not compared here: the arithmetic checks already verify them, and a misread digit
+  in the image would only create false alarms.
+"""
+from __future__ import annotations
+
+import json
+import re
+import time
+from pathlib import Path
+
+from src.config.settings import BEDROCK_MODEL_ID, DATA_DIR
+from src.eval.score import norm_text
+from src.extract.bedrock_structure import USD_PER_M_INPUT, USD_PER_M_OUTPUT, _client
+from src.extract.pdf_utils import render_png
+from src.schema.invoice import Invoice
+
+VISION_VERSION = "vision-v1"
+VISION_CACHE = DATA_DIR / "agent_cache" / "vision"
+
+VISION_PROMPT = """This is a scanned invoice. Read the following exactly as printed on the page, letter by letter, including accents and punctuation:
+- vendor_name: the business that issued the invoice (the seller), not the bill-to customer
+- invoice_number: the identifier of this invoice
+- invoice_date: the issue date, as YYYY-MM-DD
+- line_descriptions: the item description of every line item row, top to bottom
+If something is not legible, give your best reading and list the field name in unclear_fields. Do not add words that are not printed. Call record_reading once."""
+
+READING_SPEC = {
+    "toolSpec": {
+        "name": "record_reading",
+        "description": "Record what is printed on the invoice image.",
+        "inputSchema": {"json": {
+            "type": "object",
+            "properties": {
+                "vendor_name": {"type": ["string", "null"]},
+                "invoice_number": {"type": ["string", "null"]},
+                "invoice_date": {"type": ["string", "null"]},
+                "line_descriptions": {"type": "array", "items": {"type": "string"}},
+                "unclear_fields": {"type": "array", "items": {"type": "string"}},
+            },
+            "required": ["vendor_name", "invoice_number", "invoice_date", "line_descriptions", "unclear_fields"],
+        }},
+    }
+}
+
+
+def read_image(doc_id: str, pdf_path: Path, *, allow_call: bool = False) -> dict:
+    model_slug = re.sub(r"[^A-Za-z0-9._-]", "_", BEDROCK_MODEL_ID)
+    path = VISION_CACHE / f"{VISION_VERSION}__{model_slug}" / f"{doc_id}.json"
+    if path.exists():
+        return json.loads(path.read_text())
+    if not allow_call:
+        raise RuntimeError(f"No cached image reading for {doc_id} and allow_call=False")
+    png = render_png(pdf_path)
+    start = time.perf_counter()
+    resp = _client().converse(
+        modelId=BEDROCK_MODEL_ID,
+        messages=[{"role": "user", "content": [
+            {"image": {"format": "png", "source": {"bytes": png}}},
+            {"text": VISION_PROMPT},
+        ]}],
+        toolConfig={"tools": [READING_SPEC], "toolChoice": {"tool": {"name": "record_reading"}}},
+        inferenceConfig={"maxTokens": 2000, "temperature": 0},
+    )
+    latency = time.perf_counter() - start
+    usage = resp.get("usage", {})
+    reading = next((c["toolUse"]["input"] for c in resp["output"]["message"]["content"] if "toolUse" in c), None)
+    record = {
+        "doc_id": doc_id, "vision_version": VISION_VERSION, "model_id": BEDROCK_MODEL_ID,
+        "reading": reading,
+        "input_tokens": usage.get("inputTokens", 0), "output_tokens": usage.get("outputTokens", 0),
+        "latency_s": round(latency, 3),
+        "cost_usd": round(usage.get("inputTokens", 0) / 1e6 * USD_PER_M_INPUT
+                          + usage.get("outputTokens", 0) / 1e6 * USD_PER_M_OUTPUT, 6),
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+    print(f"[vision] {doc_id}: {record['input_tokens']} in / {record['output_tokens']} out, "
+          f"{latency:.2f}s, ${record['cost_usd']:.5f}")
+    return record
+
+
+def _same_date_digits(a: str | None, b: str | None) -> bool:
+    """Same year and the same {month, day} pair, in either order."""
+    try:
+        ya, ma, da = (a or "").split("-")
+        yb, mb, db = (b or "").split("-")
+    except ValueError:
+        return False
+    return ya == yb and sorted([ma, da]) == sorted([mb, db])
+
+
+def compare(inv: Invoice, reading: dict) -> list[dict]:
+    """Fields where the OCR-based extraction and the blind image reading disagree."""
+    flags = []
+    for f in ("vendor_name", "invoice_number", "invoice_date"):
+        ocr, img = getattr(inv, f), (reading or {}).get(f)
+        if f == "invoice_date" and _same_date_digits(ocr, img):
+            continue  # e.g. 06.09.2026 read day-first vs month-first: a format question, not a misread
+        if norm_text(ocr) != norm_text(img):
+            flags.append({"field": f, "ocr_value": ocr, "image_value": img})
+    ocr_desc = [li.description for li in inv.line_items]
+    img_desc = (reading or {}).get("line_descriptions") or []
+    if len(ocr_desc) != len(img_desc):
+        flags.append({"field": "line_items", "ocr_value": f"{len(ocr_desc)} lines",
+                      "image_value": f"{len(img_desc)} lines"})
+    else:
+        for i, (a, b) in enumerate(zip(ocr_desc, img_desc), start=1):
+            if norm_text(a) != norm_text(b):
+                flags.append({"field": f"line_items[{i}].description", "ocr_value": a, "image_value": b})
+    for f in (reading or {}).get("unclear_fields") or []:
+        if not any(x["field"].startswith(f) for x in flags):
+            flags.append({"field": f, "ocr_value": getattr(inv, f, None) if hasattr(inv, f) else None,
+                          "image_value": "(marked unclear by the image reader)"})
+    return flags
