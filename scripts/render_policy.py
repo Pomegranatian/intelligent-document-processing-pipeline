@@ -25,6 +25,7 @@ values = {
     "BUCKET": os.environ["IDP_BUCKET"],
     "TABLE": os.environ.get("IDP_TABLE", "idp-documents"),
     "FUNCTION": os.environ.get("IDP_FUNCTION", "idp-process-document"),
+    "DLQ": os.environ.get("IDP_DLQ", "idp-failed-documents"),
     "MODEL_PROFILE_ID": profile_id,
     "FOUNDATION_MODEL_ID": profile_id.split(".", 1)[1],             # anthropic.claude-haiku-4-5-...
 }

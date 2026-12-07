@@ -6,3 +6,5 @@ faker>=30.0
 pillow>=10.4
 pypdfium2>=4.30
 pytest>=8.0
+streamlit>=1.40
+pandas>=2.2

@@ -1,0 +1,231 @@
+{
+  "start": "-P7D",
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 4,
+      "properties": {
+        "title": "Documents (total over the selected time range)",
+        "view": "singleValue",
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 300,
+        "setPeriodToTimeRange": true,
+        "metrics": [
+          [
+            "IDP",
+            "DocumentsProcessed",
+            "DocType",
+            "invoice",
+            {
+              "label": "Processed"
+            }
+          ],
+          [
+            "IDP",
+            "AutoFiled",
+            "DocType",
+            "invoice",
+            {
+              "label": "Auto-filed"
+            }
+          ],
+          [
+            "IDP",
+            "NeedsReview",
+            "DocType",
+            "invoice",
+            {
+              "label": "Sent to review"
+            }
+          ],
+          [
+            "IDP",
+            "Failed",
+            "DocType",
+            "invoice",
+            {
+              "label": "Failed (error recorded)"
+            }
+          ],
+          [
+            "IDP",
+            "AttemptCapReached",
+            "DocType",
+            "invoice",
+            {
+              "label": "Gave up after retries"
+            }
+          ],
+          [
+            "IDP",
+            "TextractReused",
+            "DocType",
+            "invoice",
+            {
+              "label": "Textract reused on retry"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 4,
+      "properties": {
+        "title": "Auto-file rate, cost per document, p95 latency",
+        "view": "singleValue",
+        "region": "us-east-1",
+        "period": 300,
+        "setPeriodToTimeRange": true,
+        "metrics": [
+          [
+            {
+              "expression": "100 * auto / processed",
+              "label": "Auto-file rate (%)",
+              "id": "rate"
+            }
+          ],
+          [
+            {
+              "expression": "cost / processed",
+              "label": "Avg cost per document (USD)",
+              "id": "cpd"
+            }
+          ],
+          [
+            "IDP",
+            "AutoFiled",
+            "DocType",
+            "invoice",
+            {
+              "id": "auto",
+              "stat": "Sum",
+              "visible": false
+            }
+          ],
+          [
+            "IDP",
+            "DocumentsProcessed",
+            "DocType",
+            "invoice",
+            {
+              "id": "processed",
+              "stat": "Sum",
+              "visible": false
+            }
+          ],
+          [
+            "IDP",
+            "CostUSD",
+            "DocType",
+            "invoice",
+            {
+              "id": "cost",
+              "stat": "Sum",
+              "visible": false
+            }
+          ],
+          [
+            "IDP",
+            "LatencySeconds",
+            "DocType",
+            "invoice",
+            {
+              "id": "p95",
+              "stat": "p95",
+              "label": "p95 latency (s)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 4,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Documents per hour",
+        "view": "timeSeries",
+        "stacked": true,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 3600,
+        "metrics": [
+          [
+            "IDP",
+            "AutoFiled",
+            "DocType",
+            "invoice",
+            {
+              "label": "Auto-filed"
+            }
+          ],
+          [
+            "IDP",
+            "NeedsReview",
+            "DocType",
+            "invoice",
+            {
+              "label": "Sent to review"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 4,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Failures: Lambda errors and documents waiting in the dead-letter queue",
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "period": 300,
+        "metrics": [
+          [
+            "AWS/Lambda",
+            "Errors",
+            "FunctionName",
+            "idp-process-document",
+            {
+              "stat": "Sum",
+              "label": "Lambda errors"
+            }
+          ],
+          [
+            "AWS/Lambda",
+            "DestinationDeliveryFailures",
+            "FunctionName",
+            "idp-process-document",
+            {
+              "stat": "Sum",
+              "label": "Could not reach the queue"
+            }
+          ],
+          [
+            "AWS/SQS",
+            "ApproximateNumberOfMessagesVisible",
+            "QueueName",
+            "idp-failed-documents",
+            {
+              "stat": "Maximum",
+              "label": "Messages in dead-letter queue",
+              "yAxis": "right"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

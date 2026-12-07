@@ -97,20 +97,45 @@ s3://<bucket>/<customer_id>/<doc_type>/<doc_id>.pdf   (upload)
    -> Lambda idp-process-document (Python 3.12, 1 GB, 120 s timeout, 1 async retry, events expire after 1 h)
         Textract AnalyzeExpense -> raw output saved as <doc_id>.textract.json next to the upload
         Haiku structuring -> checks -> scoped corrections -> blind image check on scans -> route
-   -> DynamoDB idp-documents (partition key customer_id, sort key doc_id): status auto_filed | needs_review,
-      extracted fields, failed checks, disputed fields with both readings, cost, latency, versions, full trace
+   -> DynamoDB idp-documents (partition key customer_id, sort key doc_id): status auto_filed | needs_review
+      | failed, extracted fields, failed checks, disputed fields with both readings, cost, latency, versions, trace
+   -> failures after the retry: SQS dead-letter queue idp-failed-documents (event + error, kept 14 days)
+
+Review app (Streamlit, local, your own AWS credentials)
+   -> needs_review documents: page image, disputed fields, failed checks, editable fields, live re-check
+   -> approve / reject: one DynamoDB transaction updates the document AND writes an audit entry
+      to idp-audit (who, when, AWS identity, before, after, changed fields, note)
 ```
 
-- **Least privilege:** the Lambda's role can read `.pdf` and write `.textract.json` in one bucket, call `AnalyzeExpense`, invoke one Haiku inference profile, and get/put items in one table. Nothing else. See `infra/manual/lambda-permissions.template.json`; the account id is filled in at deploy time and never committed.
+- **Least privilege:** the Lambda's role can read `.pdf` and read/write `.textract.json` in one bucket, call `AnalyzeExpense`, invoke one Haiku inference profile, get/put/update items in one table, and send messages to one queue. Nothing else, and it cannot read or write the audit table. See `infra/manual/lambda-permissions.template.json`; the account id is filled in at deploy time and never committed.
 - **Idempotency:** a document is identified by customer, doc id and the S3 ETag (content hash). A repeated event for a finished document is skipped before any paid call, and the DynamoDB write is conditional.
 - **Data separation:** the customer id is the first part of every S3 key and the DynamoDB partition key.
 - **Bucket:** public access blocked, default encryption (SSE-S3), tagged `project=idp`. Logs are kept 14 days.
 
 **First end-to-end run (2026-12-03):** a scanned invoice (`inv_classic_15`) uploaded to S3 was processed in 8.6 s (Lambda duration; 148 MB memory used) for $0.0187 (Textract $0.010, Haiku structuring $0.0055, image check $0.0033). It was saved as `needs_review` with the disputed field `vendor_name`: OCR "Dodson and Vance", image "Larson, Dodson and Vance" (correct). The record also had 5 of 6 line descriptions on the wrong rows (the tilted-scan problem; the local run of the same file had 2), so Textract's output for the same file varies between calls. Routing was right here only because the vendor dispute sent the document to review: row shifts on tilted scans are still a blind spot, since the image check compares descriptions in order but not which numbers they are paired with.
 
+### Failure handling and human review (Day 6)
+
+- **Bounded retries.** Each attempt is counted on the document's record before any paid call. Lambda retries a failed run once; Textract output saved by the first attempt is reused on the retry, so Textract is paid for once. After 2 attempts the document goes to human review without further paid calls, so re-deliveries cannot loop.
+- **Failed documents are visible, not lost.** If an attempt crashes, the record is set to `failed` with the error type and message, and the review app lists it. Errors that cannot succeed on a retry (Textract rejecting the file as unsupported, corrupt or too large) stop there. Anything else (throttling, timeouts, bugs) is retried once and then sent to the SQS dead-letter queue with the original event and the error.
+- **Human edits are never overwritten.** Every pipeline write to DynamoDB is conditional, so a late retry cannot replace a record a person has approved or rejected.
+- **Audit log.** Approve and reject are one DynamoDB transaction: the document update and the audit entry both happen or neither does. The reviewer name is required; the AWS identity is recorded alongside it.
+- **Metrics.** The Lambda writes one CloudWatch metric line per document (processed, auto-filed, needs review, failed, cost, latency, Textract reused, attempt cap reached), shown with Lambda errors and dead-letter queue depth on the `idp-pipeline` dashboard (`infra/manual/dashboard.json`).
+- **Per-document cost cap.** The agent stops correcting once a document's Bedrock + Textract cost passes $0.05 and sends it to review.
+
+**Cloud tests (2026-12-07):**
+
+| Test | Before the fix | After the fix |
+|---|---|---|
+| Text file uploaded as `.pdf` | 2 Lambda runs, record stuck at `processing`, event in the dead-letter queue about 90 s later | 1 run, record `failed` with `UnsupportedDocumentException` 11 s after upload, no retry, nothing in the queue |
+| Human review of `inv_classic_15` (vendor disputed) | | Reviewer corrected the vendor to "Larson, Dodson and Vance" (matches the label); record `human_approved`; audit entry `approve_with_edits`, changed fields `vendor_name`, before and after stored, same timestamp as the document update |
+
+The first version left failed documents stuck in `processing`, where no reviewer would ever see them; the table shows that run and the fixed one.
+
 ```bash
 ./scripts/build_lambda.sh                    # build/lambda.zip (Linux wheels, no AWS calls)
 aws s3 cp invoice.pdf s3://$IDP_BUCKET/demo-customer/invoice/invoice.pdf   # triggers the pipeline
+streamlit run src/ui/app.py                  # local review app (upload, review queue, all documents, audit log)
 ./scripts/teardown.sh                        # deletes every resource above (asks for confirmation)
 ```
 
