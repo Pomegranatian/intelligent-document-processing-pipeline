@@ -39,6 +39,7 @@ Upload (S3) -> Lambda -> Textract -> Bedrock (Claude Haiku) structuring
 | v1: blanket scan penalty, t = 0.99 (+ guards) | dev | 66.7% | 100% | 0 | 22 docs (3) |
 | v1, before guards | **held-out** | 65.9% | 96.6% | 1 | 15 docs (1) |
 | v2: blind image cross-check on scans, t = 0.80 (+ guards) | dev | 95.5% | 100% | 0 | 3 docs (3) |
+| v2 + guards + row-pairing check (vision-v2) | dev | 92.4% | 100% | 0 | 5 docs (3) |
 | v2, before guards | **held-out** | **97.7%** | **97.7%** | 1 | 1 doc (1) |
 | v2 + guards (post-hoc) | held-out | 97.7% | 100% | 0 | 1 doc (1) |
 
@@ -66,6 +67,10 @@ These are the targets for the validation agent: a sum check, and a rule that a c
 3. **Scan cross-check** (v2): a PDF without a text layer is treated as a scan. Haiku then reads the page image blind (it never sees the OCR-based answer), and code compares the two readings field by field. Agreement confirms a field; disagreement sends only that field to a human with both readings. The image reading never overwrites a value. On the 20 dev scans it flagged all 3 OCR misreads ("Larson, Dodson and Vance", "MÖCHLICHEN", a missing line) with its own reading correct each time, and raised 1 false alarm (06.09.2026 read month-first), after which dates are only disputed when the digits differ. On held-out it caught "1TB" misread as "ITB".
 4. **Confidence and routing**: 0 if a check still fails or the model escalated; 0.5 if the image reading disputes a field; otherwise Textract's mean word confidence.
 
+**Row-pairing check (vision-v2):** the image reading also reports the amount printed on each row, and a row is disputed when OCR pairs the same description with a different amount. On the 17 correct dev scans, shifting every description down one row in the extraction (the tilted-scan failure) was caught 15 of 15 times (1 scan excluded: all its descriptions are identical, so a shift changes nothing). Cost: 2 false alarms on 17 correct scans, both on the borderless typewriter layout, where the image reader itself paired descriptions with the next row's amount. Kept anyway, because without it a scan whose only error is shifted rows is auto-filed with wrong data.
+
+**Known limit (tilted scans):** on a strongly tilted page (`inv_classic_15`, about 3 degrees) the image reader shifts the rows the same way OCR does, so the two readings agree on the wrong pairing and the pairing check cannot see it. In the cloud run that document still went to review, but only because the two readings disagreed on the number of rows. The real fix is to straighten (deskew) the scan before either reader sees it.
+
 **Why v2:** v1 had no way to tell a good scan from a bad one, so its only safe policy was to send nearly every scan to a person (on dev, 23 reviews to catch 4 errors). The blind second reading gives a per-field signal, so v2 sends only the disputed field.
 
 **The held-out miss, and the guards added because of it:** on `inv_minimal_07` the correction step fixed the currency as asked, but also filled in quantity 1 and unit price = amount on every line, values that layout never prints. All checks passed (1 x price = amount), so it was auto-filed with made-up values. Two guards were added, both enforced in code:
@@ -83,6 +88,31 @@ The correction prompt also now says to leave other fields untouched. In the re-r
 - **OCR character errors:** for example, "1TB" read as "ITB", "Larson, Dodson and Vance" cut to "Dodson and Vance", and the umlaut dropped from "Möchlichen" on a scan.
 - **Scanned vs. clean:** line accuracy is 82.6% on scanned copies vs. 100% on clean ones. Totals are 100% correct on both.
 - **Currencies are not a failure source:** Textract identified the currency on all 20 non-USD invoices, and every subtotal, tax and total parsed correctly. Per-currency samples are small (4 docs each), so treat this as a sanity check, not a benchmark.
+
+## Running on AWS (week 1: manual deployment; week 2 moves this to CDK)
+
+```
+s3://<bucket>/<customer_id>/<doc_type>/<doc_id>.pdf   (upload)
+   -> S3 event (only keys ending in .pdf)
+   -> Lambda idp-process-document (Python 3.12, 1 GB, 120 s timeout, 1 async retry, events expire after 1 h)
+        Textract AnalyzeExpense -> raw output saved as <doc_id>.textract.json next to the upload
+        Haiku structuring -> checks -> scoped corrections -> blind image check on scans -> route
+   -> DynamoDB idp-documents (partition key customer_id, sort key doc_id): status auto_filed | needs_review,
+      extracted fields, failed checks, disputed fields with both readings, cost, latency, versions, full trace
+```
+
+- **Least privilege:** the Lambda's role can read `.pdf` and write `.textract.json` in one bucket, call `AnalyzeExpense`, invoke one Haiku inference profile, and get/put items in one table. Nothing else. See `infra/manual/lambda-permissions.template.json`; the account id is filled in at deploy time and never committed.
+- **Idempotency:** a document is identified by customer, doc id and the S3 ETag (content hash). A repeated event for a finished document is skipped before any paid call, and the DynamoDB write is conditional.
+- **Data separation:** the customer id is the first part of every S3 key and the DynamoDB partition key.
+- **Bucket:** public access blocked, default encryption (SSE-S3), tagged `project=idp`. Logs are kept 14 days.
+
+**First end-to-end run (2026-12-03):** a scanned invoice (`inv_classic_15`) uploaded to S3 was processed in 8.6 s (Lambda duration; 148 MB memory used) for $0.0187 (Textract $0.010, Haiku structuring $0.0055, image check $0.0033). It was saved as `needs_review` with the disputed field `vendor_name`: OCR "Dodson and Vance", image "Larson, Dodson and Vance" (correct). The record also had 5 of 6 line descriptions on the wrong rows (the tilted-scan problem; the local run of the same file had 2), so Textract's output for the same file varies between calls. Routing was right here only because the vendor dispute sent the document to review: row shifts on tilted scans are still a blind spot, since the image check compares descriptions in order but not which numbers they are paired with.
+
+```bash
+./scripts/build_lambda.sh                    # build/lambda.zip (Linux wheels, no AWS calls)
+aws s3 cp invoice.pdf s3://$IDP_BUCKET/demo-customer/invoice/invoice.pdf   # triggers the pipeline
+./scripts/teardown.sh                        # deletes every resource above (asks for confirmation)
+```
 
 ## Data
 

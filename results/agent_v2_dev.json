@@ -16,16 +16,16 @@
     "approach": "agent_v2",
     "split": "dev",
     "missing": 0,
-    "cost_per_doc_usd": 0.016187939393939393,
-    "p95_latency_s": 6.781,
-    "auto_file_rate": 0.9545454545454546,
+    "cost_per_doc_usd": 0.016351969696969698,
+    "p95_latency_s": 7.353,
+    "auto_file_rate": 0.9242424242424242,
     "auto_field_accuracy": 1.0,
     "auto_fully_correct": 1,
     "wrong_docs_auto_filed": 0,
     "docs_with_corrections": 4,
     "escalated": 1,
-    "review_docs": 3,
-    "review_fields_total": 3,
+    "review_docs": 5,
+    "review_fields_total": 19,
     "review_unflagged": 0,
     "routing_sweep": [
       {
@@ -46,96 +46,96 @@
       },
       {
         "threshold": 0.8,
-        "auto_file_rate": 0.9545454545454546,
-        "auto_filed": 63,
+        "auto_file_rate": 0.9242424242424242,
+        "auto_filed": 61,
         "auto_field_accuracy": 1.0,
         "auto_fully_correct": 1,
         "wrong_docs_auto_filed": 0
       },
       {
         "threshold": 0.85,
-        "auto_file_rate": 0.9545454545454546,
-        "auto_filed": 63,
+        "auto_file_rate": 0.9242424242424242,
+        "auto_filed": 61,
         "auto_field_accuracy": 1.0,
         "auto_fully_correct": 1,
         "wrong_docs_auto_filed": 0
       },
       {
         "threshold": 0.88,
-        "auto_file_rate": 0.9545454545454546,
-        "auto_filed": 63,
+        "auto_file_rate": 0.9242424242424242,
+        "auto_filed": 61,
         "auto_field_accuracy": 1.0,
         "auto_fully_correct": 1,
         "wrong_docs_auto_filed": 0
       },
       {
         "threshold": 0.9,
-        "auto_file_rate": 0.9545454545454546,
-        "auto_filed": 63,
+        "auto_file_rate": 0.9242424242424242,
+        "auto_filed": 61,
         "auto_field_accuracy": 1.0,
         "auto_fully_correct": 1,
         "wrong_docs_auto_filed": 0
       },
       {
         "threshold": 0.92,
-        "auto_file_rate": 0.9545454545454546,
-        "auto_filed": 63,
+        "auto_file_rate": 0.9242424242424242,
+        "auto_filed": 61,
         "auto_field_accuracy": 1.0,
         "auto_fully_correct": 1,
         "wrong_docs_auto_filed": 0
       },
       {
         "threshold": 0.94,
-        "auto_file_rate": 0.9242424242424242,
-        "auto_filed": 61,
+        "auto_file_rate": 0.8939393939393939,
+        "auto_filed": 59,
         "auto_field_accuracy": 1.0,
         "auto_fully_correct": 1,
         "wrong_docs_auto_filed": 0
       },
       {
         "threshold": 0.95,
-        "auto_file_rate": 0.9242424242424242,
-        "auto_filed": 61,
+        "auto_file_rate": 0.8939393939393939,
+        "auto_filed": 59,
         "auto_field_accuracy": 1.0,
         "auto_fully_correct": 1,
         "wrong_docs_auto_filed": 0
       },
       {
         "threshold": 0.96,
-        "auto_file_rate": 0.9242424242424242,
-        "auto_filed": 61,
+        "auto_file_rate": 0.8939393939393939,
+        "auto_filed": 59,
         "auto_field_accuracy": 1.0,
         "auto_fully_correct": 1,
         "wrong_docs_auto_filed": 0
       },
       {
         "threshold": 0.97,
-        "auto_file_rate": 0.9242424242424242,
-        "auto_filed": 61,
+        "auto_file_rate": 0.8939393939393939,
+        "auto_filed": 59,
         "auto_field_accuracy": 1.0,
         "auto_fully_correct": 1,
         "wrong_docs_auto_filed": 0
       },
       {
         "threshold": 0.98,
-        "auto_file_rate": 0.9242424242424242,
-        "auto_filed": 61,
+        "auto_file_rate": 0.8939393939393939,
+        "auto_filed": 59,
         "auto_field_accuracy": 1.0,
         "auto_fully_correct": 1,
         "wrong_docs_auto_filed": 0
       },
       {
         "threshold": 0.99,
-        "auto_file_rate": 0.8787878787878788,
-        "auto_filed": 58,
+        "auto_file_rate": 0.8484848484848485,
+        "auto_filed": 56,
         "auto_field_accuracy": 1.0,
         "auto_fully_correct": 1,
         "wrong_docs_auto_filed": 0
       },
       {
         "threshold": 0.995,
-        "auto_file_rate": 0.6666666666666666,
-        "auto_filed": 44,
+        "auto_file_rate": 0.6363636363636364,
+        "auto_filed": 42,
         "auto_field_accuracy": 1.0,
         "auto_fully_correct": 1,
         "wrong_docs_auto_filed": 0
@@ -916,8 +916,8 @@
         "confidence": 0.9957
       },
       "call": {
-        "cost_usd": 0.007862,
-        "latency_s": 3.279,
+        "cost_usd": 0.008381000000000001,
+        "latency_s": 3.654,
         "route": "auto_file",
         "confidence": 0.9957,
         "attempts": 0,
@@ -977,8 +977,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.00316,
-            "latency_s": 1.724,
+            "cost_usd": 0.003679,
+            "latency_s": 2.099,
             "disputed_fields": []
           },
           {
@@ -995,7 +995,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.017862
+            "total_cost_usd": 0.018381
           }
         ]
       }
@@ -1196,8 +1196,8 @@
         "confidence": 0.9923
       },
       "call": {
-        "cost_usd": 0.009304999999999999,
-        "latency_s": 4.0120000000000005,
+        "cost_usd": 0.009959,
+        "latency_s": 4.598000000000001,
         "route": "auto_file",
         "confidence": 0.9923,
         "attempts": 0,
@@ -1281,8 +1281,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.00328,
-            "latency_s": 1.864,
+            "cost_usd": 0.003934,
+            "latency_s": 2.45,
             "disputed_fields": []
           },
           {
@@ -1299,7 +1299,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.019305
+            "total_cost_usd": 0.019959
           }
         ]
       }
@@ -1595,8 +1595,8 @@
         "confidence": 0.9961
       },
       "call": {
-        "cost_usd": 0.006562,
-        "latency_s": 2.7640000000000002,
+        "cost_usd": 0.0067209999999999995,
+        "latency_s": 2.8100000000000005,
         "route": "auto_file",
         "confidence": 0.9961,
         "attempts": 0,
@@ -1638,8 +1638,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.003085,
-            "latency_s": 1.57,
+            "cost_usd": 0.003244,
+            "latency_s": 1.616,
             "disputed_fields": []
           },
           {
@@ -1656,7 +1656,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.016562
+            "total_cost_usd": 0.016721
           }
         ]
       }
@@ -1988,8 +1988,8 @@
         "confidence": 0.9953
       },
       "call": {
-        "cost_usd": 0.007259,
-        "latency_s": 2.7800000000000002,
+        "cost_usd": 0.007677999999999999,
+        "latency_s": 3.1049999999999995,
         "route": "auto_file",
         "confidence": 0.9953,
         "attempts": 0,
@@ -2043,8 +2043,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.003085,
-            "latency_s": 1.488,
+            "cost_usd": 0.003504,
+            "latency_s": 1.813,
             "disputed_fields": []
           },
           {
@@ -2061,7 +2061,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.017259
+            "total_cost_usd": 0.017678
           }
         ]
       }
@@ -3476,8 +3476,8 @@
         "confidence": 0.9969
       },
       "call": {
-        "cost_usd": 0.007302999999999999,
-        "latency_s": 2.6600000000000006,
+        "cost_usd": 0.007621999999999999,
+        "latency_s": 3.0669999999999997,
         "route": "auto_file",
         "confidence": 0.9969,
         "attempts": 0,
@@ -3525,8 +3525,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.003115,
-            "latency_s": 1.351,
+            "cost_usd": 0.003434,
+            "latency_s": 1.758,
             "disputed_fields": []
           },
           {
@@ -3543,7 +3543,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.017303
+            "total_cost_usd": 0.017622
           }
         ]
       }
@@ -3607,8 +3607,8 @@
         "confidence": 0.9968
       },
       "call": {
-        "cost_usd": 0.008787999999999999,
-        "latency_s": 3.379,
+        "cost_usd": 0.009501999999999998,
+        "latency_s": 3.6590000000000003,
         "route": "auto_file",
         "confidence": 0.9968,
         "attempts": 0,
@@ -3680,8 +3680,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.00321,
-            "latency_s": 1.503,
+            "cost_usd": 0.003924,
+            "latency_s": 1.783,
             "disputed_fields": []
           },
           {
@@ -3698,7 +3698,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.018788
+            "total_cost_usd": 0.019502
           }
         ]
       }
@@ -4593,8 +4593,8 @@
         "confidence": 0.9975
       },
       "call": {
-        "cost_usd": 0.007840999999999999,
-        "latency_s": 3.5690000000000004,
+        "cost_usd": 0.008355,
+        "latency_s": 3.214,
         "route": "auto_file",
         "confidence": 0.9975,
         "attempts": 0,
@@ -4654,8 +4654,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.003105,
-            "latency_s": 2.137,
+            "cost_usd": 0.003619,
+            "latency_s": 1.782,
             "disputed_fields": []
           },
           {
@@ -4672,7 +4672,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.017841
+            "total_cost_usd": 0.018355
           }
         ]
       }
@@ -4743,8 +4743,8 @@
         "confidence": 0.5
       },
       "call": {
-        "cost_usd": 0.00871,
-        "latency_s": 3.4090000000000003,
+        "cost_usd": 0.009553999999999998,
+        "latency_s": 4.093,
         "route": "review",
         "confidence": 0.5,
         "attempts": 0,
@@ -4755,6 +4755,11 @@
             "field": "vendor_name",
             "ocr_value": "Dodson and Vance",
             "image_value": "Larson, Dodson and Vance"
+          },
+          {
+            "field": "line_items",
+            "ocr_value": "6 lines",
+            "image_value": "7 lines"
           }
         ],
         "trace": [
@@ -4822,13 +4827,18 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.00326,
-            "latency_s": 1.549,
+            "cost_usd": 0.004104,
+            "latency_s": 2.233,
             "disputed_fields": [
               {
                 "field": "vendor_name",
                 "ocr_value": "Dodson and Vance",
                 "image_value": "Larson, Dodson and Vance"
+              },
+              {
+                "field": "line_items",
+                "ocr_value": "6 lines",
+                "image_value": "7 lines"
               }
             ]
           },
@@ -4850,9 +4860,14 @@
                 "field": "vendor_name",
                 "ocr_value": "Dodson and Vance",
                 "image_value": "Larson, Dodson and Vance"
+              },
+              {
+                "field": "line_items",
+                "ocr_value": "6 lines",
+                "image_value": "7 lines"
               }
             ],
-            "total_cost_usd": 0.01871
+            "total_cost_usd": 0.019554
           }
         ]
       }
@@ -5237,8 +5252,8 @@
         "confidence": 0.9935
       },
       "call": {
-        "cost_usd": 0.007479000000000001,
-        "latency_s": 2.9400000000000004,
+        "cost_usd": 0.007892999999999999,
+        "latency_s": 3.149,
         "route": "auto_file",
         "confidence": 0.9935,
         "attempts": 0,
@@ -5292,8 +5307,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.003125,
-            "latency_s": 1.531,
+            "cost_usd": 0.003539,
+            "latency_s": 1.74,
             "disputed_fields": []
           },
           {
@@ -5310,7 +5325,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.017479
+            "total_cost_usd": 0.017893
           }
         ]
       }
@@ -5760,8 +5775,8 @@
         "confidence": 0.9289
       },
       "call": {
-        "cost_usd": 0.008414,
-        "latency_s": 3.2790000000000004,
+        "cost_usd": 0.009033000000000001,
+        "latency_s": 3.5480000000000005,
         "route": "auto_file",
         "confidence": 0.9289,
         "attempts": 0,
@@ -5827,8 +5842,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.003195,
-            "latency_s": 1.612,
+            "cost_usd": 0.003814,
+            "latency_s": 1.881,
             "disputed_fields": []
           },
           {
@@ -5845,7 +5860,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.018414
+            "total_cost_usd": 0.019033
           }
         ]
       }
@@ -6103,17 +6118,68 @@
             "amount": 468.9
           }
         ],
-        "confidence": 0.9963
+        "confidence": 0.5
       },
       "call": {
-        "cost_usd": 0.010031,
-        "latency_s": 4.18,
-        "route": "auto_file",
-        "confidence": 0.9963,
+        "cost_usd": 0.011175,
+        "latency_s": 4.781,
+        "route": "review",
+        "confidence": 0.5,
         "attempts": 0,
         "escalated": false,
         "failures": [],
-        "review_fields": [],
+        "review_fields": [
+          {
+            "field": "line_items[2].amount",
+            "ocr_value": "CLOUD HOSTING (MONTHLY): 3,192.90",
+            "image_value": "CLOUD HOSTING (MONTHLY): 159.10"
+          },
+          {
+            "field": "line_items[3].amount",
+            "ocr_value": "SERVER MAINTENANCE: 672.36",
+            "image_value": "SERVER MAINTENANCE: 3,192.90"
+          },
+          {
+            "field": "line_items[4].amount",
+            "ocr_value": "27IN MONITOR: 116.72",
+            "image_value": "27IN MONITOR: 672.36"
+          },
+          {
+            "field": "line_items[5].amount",
+            "ocr_value": "ONBOARDING WORKSHOP: 489.72",
+            "image_value": "ONBOARDING WORKSHOP: 116.72"
+          },
+          {
+            "field": "line_items[6].amount",
+            "ocr_value": "SSL CERTIFICATE: 84.28",
+            "image_value": "SSL CERTIFICATE: 489.72"
+          },
+          {
+            "field": "line_items[7].amount",
+            "ocr_value": "SOFTWARE LICENSE: 88.82",
+            "image_value": "SOFTWARE LICENSE: 84.28"
+          },
+          {
+            "field": "line_items[8].amount",
+            "ocr_value": "DESK LAMP: 270.06",
+            "image_value": "DESK LAMP: 88.82"
+          },
+          {
+            "field": "line_items[9].amount",
+            "ocr_value": "USB-C DOCK: 208.05",
+            "image_value": "USB-C DOCK: 270.06"
+          },
+          {
+            "field": "line_items[10].amount",
+            "ocr_value": "TRAINING SESSION: 468.90",
+            "image_value": "TRAINING SESSION: 208.05"
+          },
+          {
+            "field": "ANNUAL DOMAIN RENEWAL total amount",
+            "ocr_value": null,
+            "image_value": "(marked unclear by the image reader)"
+          }
+        ],
         "trace": [
           {
             "step": "textract",
@@ -6203,14 +6269,65 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.00334,
-            "latency_s": 1.733,
-            "disputed_fields": []
+            "cost_usd": 0.004484,
+            "latency_s": 2.334,
+            "disputed_fields": [
+              {
+                "field": "line_items[2].amount",
+                "ocr_value": "CLOUD HOSTING (MONTHLY): 3,192.90",
+                "image_value": "CLOUD HOSTING (MONTHLY): 159.10"
+              },
+              {
+                "field": "line_items[3].amount",
+                "ocr_value": "SERVER MAINTENANCE: 672.36",
+                "image_value": "SERVER MAINTENANCE: 3,192.90"
+              },
+              {
+                "field": "line_items[4].amount",
+                "ocr_value": "27IN MONITOR: 116.72",
+                "image_value": "27IN MONITOR: 672.36"
+              },
+              {
+                "field": "line_items[5].amount",
+                "ocr_value": "ONBOARDING WORKSHOP: 489.72",
+                "image_value": "ONBOARDING WORKSHOP: 116.72"
+              },
+              {
+                "field": "line_items[6].amount",
+                "ocr_value": "SSL CERTIFICATE: 84.28",
+                "image_value": "SSL CERTIFICATE: 489.72"
+              },
+              {
+                "field": "line_items[7].amount",
+                "ocr_value": "SOFTWARE LICENSE: 88.82",
+                "image_value": "SOFTWARE LICENSE: 84.28"
+              },
+              {
+                "field": "line_items[8].amount",
+                "ocr_value": "DESK LAMP: 270.06",
+                "image_value": "DESK LAMP: 88.82"
+              },
+              {
+                "field": "line_items[9].amount",
+                "ocr_value": "USB-C DOCK: 208.05",
+                "image_value": "USB-C DOCK: 270.06"
+              },
+              {
+                "field": "line_items[10].amount",
+                "ocr_value": "TRAINING SESSION: 468.90",
+                "image_value": "TRAINING SESSION: 208.05"
+              },
+              {
+                "field": "ANNUAL DOMAIN RENEWAL total amount",
+                "ocr_value": null,
+                "image_value": "(marked unclear by the image reader)"
+              }
+            ]
           },
           {
             "step": "route",
             "version": "v2",
-            "confidence": 0.9963,
+            "confidence": 0.5,
             "signals": {
               "ocr_mean_word_conf": 0.9963,
               "page_slope": 0.024,
@@ -6218,10 +6335,61 @@
               "scanned": true
             },
             "threshold": 0.8,
-            "route": "auto_file",
+            "route": "review",
             "failures": [],
-            "review_fields": [],
-            "total_cost_usd": 0.020031
+            "review_fields": [
+              {
+                "field": "line_items[2].amount",
+                "ocr_value": "CLOUD HOSTING (MONTHLY): 3,192.90",
+                "image_value": "CLOUD HOSTING (MONTHLY): 159.10"
+              },
+              {
+                "field": "line_items[3].amount",
+                "ocr_value": "SERVER MAINTENANCE: 672.36",
+                "image_value": "SERVER MAINTENANCE: 3,192.90"
+              },
+              {
+                "field": "line_items[4].amount",
+                "ocr_value": "27IN MONITOR: 116.72",
+                "image_value": "27IN MONITOR: 672.36"
+              },
+              {
+                "field": "line_items[5].amount",
+                "ocr_value": "ONBOARDING WORKSHOP: 489.72",
+                "image_value": "ONBOARDING WORKSHOP: 116.72"
+              },
+              {
+                "field": "line_items[6].amount",
+                "ocr_value": "SSL CERTIFICATE: 84.28",
+                "image_value": "SSL CERTIFICATE: 489.72"
+              },
+              {
+                "field": "line_items[7].amount",
+                "ocr_value": "SOFTWARE LICENSE: 88.82",
+                "image_value": "SOFTWARE LICENSE: 84.28"
+              },
+              {
+                "field": "line_items[8].amount",
+                "ocr_value": "DESK LAMP: 270.06",
+                "image_value": "DESK LAMP: 88.82"
+              },
+              {
+                "field": "line_items[9].amount",
+                "ocr_value": "USB-C DOCK: 208.05",
+                "image_value": "USB-C DOCK: 270.06"
+              },
+              {
+                "field": "line_items[10].amount",
+                "ocr_value": "TRAINING SESSION: 468.90",
+                "image_value": "TRAINING SESSION: 208.05"
+              },
+              {
+                "field": "ANNUAL DOMAIN RENEWAL total amount",
+                "ocr_value": null,
+                "image_value": "(marked unclear by the image reader)"
+              }
+            ],
+            "total_cost_usd": 0.021175
           }
         ]
       }
@@ -6815,8 +6983,8 @@
         "confidence": 0.9975
       },
       "call": {
-        "cost_usd": 0.007479999999999999,
-        "latency_s": 7.397,
+        "cost_usd": 0.007894,
+        "latency_s": 7.545,
         "route": "auto_file",
         "confidence": 0.9975,
         "attempts": 0,
@@ -6870,8 +7038,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.00318,
-            "latency_s": 1.464,
+            "cost_usd": 0.003594,
+            "latency_s": 1.612,
             "disputed_fields": []
           },
           {
@@ -6888,7 +7056,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.01748
+            "total_cost_usd": 0.017894
           }
         ]
       }
@@ -7113,8 +7281,8 @@
         "confidence": 0.9929
       },
       "call": {
-        "cost_usd": 0.007037,
-        "latency_s": 2.6729999999999996,
+        "cost_usd": 0.007356,
+        "latency_s": 2.757,
         "route": "auto_file",
         "confidence": 0.9929,
         "attempts": 0,
@@ -7162,8 +7330,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.003115,
-            "latency_s": 1.473,
+            "cost_usd": 0.003434,
+            "latency_s": 1.557,
             "disputed_fields": []
           },
           {
@@ -7180,7 +7348,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.017037
+            "total_cost_usd": 0.017356
           }
         ]
       }
@@ -7875,8 +8043,8 @@
         "confidence": 0.9955
       },
       "call": {
-        "cost_usd": 0.007403999999999999,
-        "latency_s": 2.73,
+        "cost_usd": 0.007822999999999998,
+        "latency_s": 2.948,
         "route": "auto_file",
         "confidence": 0.9955,
         "attempts": 0,
@@ -7930,8 +8098,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.00314,
-            "latency_s": 1.395,
+            "cost_usd": 0.003559,
+            "latency_s": 1.613,
             "disputed_fields": []
           },
           {
@@ -7948,7 +8116,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.017404
+            "total_cost_usd": 0.017823
           }
         ]
       }
@@ -8194,17 +8362,43 @@
             "amount": 1145.55
           }
         ],
-        "confidence": 0.9973
+        "confidence": 0.5
       },
       "call": {
-        "cost_usd": 0.007884,
-        "latency_s": 3.1420000000000003,
-        "route": "auto_file",
-        "confidence": 0.9973,
+        "cost_usd": 0.008592999999999998,
+        "latency_s": 3.4779999999999998,
+        "route": "review",
+        "confidence": 0.5,
         "attempts": 0,
         "escalated": false,
         "failures": [],
-        "review_fields": [],
+        "review_fields": [
+          {
+            "field": "line_items",
+            "ocr_value": "4 lines",
+            "image_value": "5 lines"
+          },
+          {
+            "field": "line_items[2].amount",
+            "ocr_value": "SHIPPING AND HANDLING: 209.56",
+            "image_value": "SHIPPING AND HANDLING: 54.30"
+          },
+          {
+            "field": "line_items[3].amount",
+            "ocr_value": "HDMI CABLE 2M: 8,815.44",
+            "image_value": "HDMI CABLE 2M: 209.56"
+          },
+          {
+            "field": "line_items[4].amount",
+            "ocr_value": "HDMI CABLE 2M: 1,145.55",
+            "image_value": "HDMI CABLE 2M: 8,815.44"
+          },
+          {
+            "field": "BACKUP STORAGE 1TB line total amount",
+            "ocr_value": null,
+            "image_value": "(marked unclear by the image reader)"
+          }
+        ],
         "trace": [
           {
             "step": "textract",
@@ -8258,14 +8452,40 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.003205,
-            "latency_s": 1.542,
-            "disputed_fields": []
+            "cost_usd": 0.003914,
+            "latency_s": 1.878,
+            "disputed_fields": [
+              {
+                "field": "line_items",
+                "ocr_value": "4 lines",
+                "image_value": "5 lines"
+              },
+              {
+                "field": "line_items[2].amount",
+                "ocr_value": "SHIPPING AND HANDLING: 209.56",
+                "image_value": "SHIPPING AND HANDLING: 54.30"
+              },
+              {
+                "field": "line_items[3].amount",
+                "ocr_value": "HDMI CABLE 2M: 8,815.44",
+                "image_value": "HDMI CABLE 2M: 209.56"
+              },
+              {
+                "field": "line_items[4].amount",
+                "ocr_value": "HDMI CABLE 2M: 1,145.55",
+                "image_value": "HDMI CABLE 2M: 8,815.44"
+              },
+              {
+                "field": "BACKUP STORAGE 1TB line total amount",
+                "ocr_value": null,
+                "image_value": "(marked unclear by the image reader)"
+              }
+            ]
           },
           {
             "step": "route",
             "version": "v2",
-            "confidence": 0.9973,
+            "confidence": 0.5,
             "signals": {
               "ocr_mean_word_conf": 0.9973,
               "page_slope": 0.0175,
@@ -8273,10 +8493,36 @@
               "scanned": true
             },
             "threshold": 0.8,
-            "route": "auto_file",
+            "route": "review",
             "failures": [],
-            "review_fields": [],
-            "total_cost_usd": 0.017884
+            "review_fields": [
+              {
+                "field": "line_items",
+                "ocr_value": "4 lines",
+                "image_value": "5 lines"
+              },
+              {
+                "field": "line_items[2].amount",
+                "ocr_value": "SHIPPING AND HANDLING: 209.56",
+                "image_value": "SHIPPING AND HANDLING: 54.30"
+              },
+              {
+                "field": "line_items[3].amount",
+                "ocr_value": "HDMI CABLE 2M: 8,815.44",
+                "image_value": "HDMI CABLE 2M: 209.56"
+              },
+              {
+                "field": "line_items[4].amount",
+                "ocr_value": "HDMI CABLE 2M: 1,145.55",
+                "image_value": "HDMI CABLE 2M: 8,815.44"
+              },
+              {
+                "field": "BACKUP STORAGE 1TB line total amount",
+                "ocr_value": null,
+                "image_value": "(marked unclear by the image reader)"
+              }
+            ],
+            "total_cost_usd": 0.018593
           }
         ]
       }
@@ -8435,8 +8681,8 @@
         "confidence": 0.9977
       },
       "call": {
-        "cost_usd": 0.008876,
-        "latency_s": 3.617,
+        "cost_usd": 0.009699999999999999,
+        "latency_s": 4.15,
         "route": "auto_file",
         "confidence": 0.9977,
         "attempts": 0,
@@ -8514,8 +8760,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.003235,
-            "latency_s": 1.657,
+            "cost_usd": 0.004059,
+            "latency_s": 2.19,
             "disputed_fields": []
           },
           {
@@ -8532,7 +8778,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.018876
+            "total_cost_usd": 0.0197
           }
         ]
       }
@@ -8584,8 +8830,8 @@
         "confidence": 0.9972
       },
       "call": {
-        "cost_usd": 0.00804,
-        "latency_s": 3.0109999999999997,
+        "cost_usd": 0.008564,
+        "latency_s": 3.381,
         "route": "auto_file",
         "confidence": 0.9972,
         "attempts": 0,
@@ -8645,8 +8891,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.003235,
-            "latency_s": 1.413,
+            "cost_usd": 0.003759,
+            "latency_s": 1.783,
             "disputed_fields": []
           },
           {
@@ -8663,7 +8909,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.01804
+            "total_cost_usd": 0.018564
           }
         ]
       }
@@ -8902,8 +9148,8 @@
         "confidence": 0.5
       },
       "call": {
-        "cost_usd": 0.010251000000000001,
-        "latency_s": 4.592,
+        "cost_usd": 0.01103,
+        "latency_s": 5.172,
         "route": "review",
         "confidence": 0.5,
         "attempts": 0,
@@ -9005,8 +9251,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.00338,
-            "latency_s": 2.036,
+            "cost_usd": 0.004159,
+            "latency_s": 2.616,
             "disputed_fields": [
               {
                 "field": "vendor_name",
@@ -9035,7 +9281,7 @@
                 "image_value": "M\u00d6CHLICHEN ROSENOW GBR"
               }
             ],
-            "total_cost_usd": 0.020251
+            "total_cost_usd": 0.02103
           }
         ]
       }
@@ -9087,8 +9333,8 @@
         "confidence": 0.9972
       },
       "call": {
-        "cost_usd": 0.007829000000000001,
-        "latency_s": 3.235,
+        "cost_usd": 0.008348,
+        "latency_s": 3.4889999999999994,
         "route": "auto_file",
         "confidence": 0.9972,
         "attempts": 0,
@@ -9148,8 +9394,8 @@
           },
           {
             "step": "image_check",
-            "cost_usd": 0.00316,
-            "latency_s": 1.771,
+            "cost_usd": 0.003679,
+            "latency_s": 2.025,
             "disputed_fields": []
           },
           {
@@ -9166,7 +9412,7 @@
             "route": "auto_file",
             "failures": [],
             "review_fields": [],
-            "total_cost_usd": 0.017829
+            "total_cost_usd": 0.018348
           }
         ]
       }

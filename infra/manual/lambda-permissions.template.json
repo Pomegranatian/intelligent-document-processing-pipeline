@@ -1,0 +1,46 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "WriteOwnLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:${REGION}:${ACCOUNT_ID}:log-group:/aws/lambda/${FUNCTION}:*"
+    },
+    {
+      "Sid": "ReadUploadedPdfs",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::${BUCKET}/*.pdf"
+    },
+    {
+      "Sid": "WriteTextractOutputNextToUpload",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::${BUCKET}/*.textract.json"
+    },
+    {
+      "Sid": "TextractExpense",
+      "Effect": "Allow",
+      "Action": "textract:AnalyzeExpense",
+      "Resource": "*"
+    },
+    {
+      "Sid": "HaikuViaUsInferenceProfile",
+      "Effect": "Allow",
+      "Action": "bedrock:InvokeModel",
+      "Resource": [
+        "arn:aws:bedrock:${REGION}:${ACCOUNT_ID}:inference-profile/${MODEL_PROFILE_ID}",
+        "arn:aws:bedrock:us-east-1::foundation-model/${FOUNDATION_MODEL_ID}",
+        "arn:aws:bedrock:us-east-2::foundation-model/${FOUNDATION_MODEL_ID}",
+        "arn:aws:bedrock:us-west-2::foundation-model/${FOUNDATION_MODEL_ID}"
+      ]
+    },
+    {
+      "Sid": "OwnTableOnly",
+      "Effect": "Allow",
+      "Action": ["dynamodb:GetItem", "dynamodb:PutItem"],
+      "Resource": "arn:aws:dynamodb:${REGION}:${ACCOUNT_ID}:table/${TABLE}"
+    }
+  ]
+}

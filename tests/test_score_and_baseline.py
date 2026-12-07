@@ -92,9 +92,10 @@ def test_image_check_compare():
     inv = Invoice(vendor_name="Dodson and Vance", invoice_number="INV-1", invoice_date="2026-09-06",
                   line_items=[LineItem(description="Desk lamp", amount=1.0)])
     agree = {"vendor_name": "DODSON AND VANCE", "invoice_number": "INV-1", "invoice_date": "2026-06-09",
-             "line_descriptions": ["Desk lamp"], "unclear_fields": []}
+             "line_items": [{"description": "Desk lamp", "amount": 1.0}], "unclear_fields": []}
     assert compare(inv, agree) == []  # case differences and day/month order are not disputes
-    dispute = dict(agree, vendor_name="Larson, Dodson and Vance", line_descriptions=["Desk lamp", "Extra"])
+    dispute = dict(agree, vendor_name="Larson, Dodson and Vance",
+                   line_items=[{"description": "Desk lamp", "amount": 1.0}, {"description": "Extra", "amount": 2.0}])
     fields = [f["field"] for f in compare(inv, dispute)]
     assert fields == ["vendor_name", "line_items"]
 
@@ -124,3 +125,18 @@ def test_values_on_page_guard():
     assert check_values_on_page(ok, page) == []
     made_up = ok.model_copy(update={"total": 11.5, "vendor_name": "Acme Holdings"})
     assert {f.field for f in check_values_on_page(made_up, page)} == {"total", "vendor_name"}
+
+
+def test_image_check_catches_shifted_rows():
+    from src.agent.vision_check import compare
+
+    image = {"vendor_name": "Acme", "invoice_number": "1", "invoice_date": "2026-01-01", "unclear_fields": [],
+             "line_items": [{"description": "Copywriting", "amount": 1879.45},
+                            {"description": "Market research survey", "amount": 565.39}]}
+    shifted = Invoice(vendor_name="Acme", invoice_number="1", invoice_date="2026-01-01", line_items=[
+        LineItem(description="Copywriting", amount=565.39),            # description paired with the next row
+        LineItem(description="Market research survey", amount=1879.45)])
+    assert [f["field"] for f in compare(shifted, image)] == ["line_items[1].amount", "line_items[2].amount"]
+    right = shifted.model_copy(update={"line_items": [
+        LineItem(description="Copywriting", amount=1879.45), LineItem(description="Market research survey", amount=565.39)]})
+    assert compare(right, image) == []
