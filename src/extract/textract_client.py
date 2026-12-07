@@ -48,6 +48,16 @@ def load_cached(doc_type: str, doc_id: str) -> dict | None:
     return None
 
 
+def analyze_cached(file_path: Path, doc_type: str, *, allow_call: bool = False) -> dict:
+    """Textract output for one file, using the Textract method configured for its document type."""
+    from src.config.doc_types import get
+
+    method = get(doc_type).textract_method
+    if method == "analyze_expense":
+        return analyze_expense_cached(file_path, doc_type, allow_call=allow_call)
+    raise NotImplementedError(f"Textract method {method!r} for {doc_type} is not built yet")
+
+
 def analyze_expense_cached(file_path: Path, doc_type: str = "invoice", *, allow_call: bool = False) -> dict:
     """Return the AnalyzeExpense response for one file, using the cache when possible.
 

@@ -6,7 +6,7 @@
 
 Never calls Textract. Calls Bedrock only with --allow-llm-calls.
 Cost and latency per doc = Textract call + (for haiku) the Bedrock call.
-Writes per-doc details to results/<approach>_<split>.json.
+Writes per-doc details to results/<doc_type>/<approach>_<split>.json.
 """
 from __future__ import annotations
 
@@ -16,31 +16,27 @@ import statistics
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
+from src.config import doc_types
 from src.config.settings import DATA_DIR, REPO_ROOT
-from src.eval.score import aggregate, score_invoice
-from src.extract.bedrock_structure import structure_invoice
-from src.extract.textract_baseline import textract_to_invoice
+from src.eval.score import aggregate
 from src.extract.textract_client import load_cached
-from src.schema.invoice import Invoice
 
 
-def _textract(doc_id: str, resp: dict, allow_llm: bool):
-    return textract_to_invoice(resp), {"cost_usd": 0.0, "latency_s": 0.0}
+def _textract(dt, doc_id: str, resp: dict, allow_llm: bool):
+    return dt.baseline(resp), {"cost_usd": 0.0, "latency_s": 0.0}
 
 
-def _haiku(doc_id: str, resp: dict, allow_llm: bool):
-    inv, rec = structure_invoice(doc_id, resp, allow_call=allow_llm)
+def _haiku(dt, doc_id: str, resp: dict, allow_llm: bool):
+    inv, rec = dt.structure(doc_id, resp, allow_call=allow_llm)
     return inv, {"cost_usd": rec["cost_usd"], "latency_s": rec["latency_s"],
                  "input_tokens": rec["input_tokens"], "output_tokens": rec["output_tokens"],
                  "parse_error": rec.get("parse_error")}
 
 
-def _agent(doc_id: str, resp: dict, allow_llm: bool, version: str = "v1"):
-    from src.agent.loop import process_invoice  # local import: avoids a cycle at module load
-
-    r = process_invoice(doc_id, resp, allow_call=allow_llm, version=version)
+def _agent(dt, doc_id: str, resp: dict, allow_llm: bool, version: str = "v1"):
+    r = dt.agent(doc_id, resp, allow_call=allow_llm, version=version)
     meta = resp.get("_idp_meta", {})
-    return r.invoice, {
+    return r.document, {
         "cost_usd": r.cost_usd - meta.get("est_cost_usd", 0.0),
         "latency_s": r.latency_s - meta.get("latency_s", 0.0),
         "route": r.route, "confidence": r.confidence, "attempts": r.attempts,
@@ -49,8 +45,8 @@ def _agent(doc_id: str, resp: dict, allow_llm: bool, version: str = "v1"):
     }
 
 
-def _agent_v2(doc_id: str, resp: dict, allow_llm: bool):
-    return _agent(doc_id, resp, allow_llm, version="v2")
+def _agent_v2(dt, doc_id: str, resp: dict, allow_llm: bool):
+    return _agent(dt, doc_id, resp, allow_llm, version="v2")
 
 
 APPROACHES = {"textract": _textract, "haiku": _haiku, "agent": _agent, "agent_v2": _agent_v2}
@@ -86,13 +82,14 @@ def run(approach: str, split: str, doc_type: str = "invoice", by: str | None = N
     splits = json.loads((DATA_DIR / "splits" / f"{doc_type}.json").read_text())
     ids = sorted(d for d, meta in splits.items() if split == "all" or meta["split"] == split)
     fn = APPROACHES[approach]
+    dt = doc_types.get(doc_type)
 
     def one(doc_id):
         resp = load_cached(doc_type, doc_id)
         if resp is None:
             return doc_id, None, None, "no Textract cache"
         try:
-            pred, extra = fn(doc_id, resp, allow_llm)
+            pred, extra = fn(dt, doc_id, resp, allow_llm)
         except RuntimeError as e:  # e.g. no cached LLM output and calls not allowed
             return doc_id, None, None, str(e)
         return doc_id, resp, (pred, extra), None
@@ -107,8 +104,8 @@ def run(approach: str, split: str, doc_type: str = "invoice", by: str | None = N
             missing.append((doc_id, err))
             continue
         pred, extra = result
-        truth = Invoice.model_validate_json((DATA_DIR / "labeled" / doc_type / f"{doc_id}.json").read_text())
-        s = score_invoice(doc_id, pred, truth)
+        truth = dt.schema.model_validate_json((DATA_DIR / "labeled" / doc_type / f"{doc_id}.json").read_text())
+        s = dt.score(doc_id, pred, truth)
         scores.append(s)
         meta = resp.get("_idp_meta", {})
         costs.append(meta.get("est_cost_usd", 0.0) + extra["cost_usd"])
@@ -148,7 +145,7 @@ def run(approach: str, split: str, doc_type: str = "invoice", by: str | None = N
         })
     if by:
         summary[f"by_{by}"] = {k: aggregate(v) for k, v in sorted(groups.items())}
-    out = (results_dir or REPO_ROOT / "results") / f"{approach}_{split}.json"
+    out = (results_dir or REPO_ROOT / "results" / doc_type) / f"{approach}_{split}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"summary": summary, "docs": details}, indent=2) + "\n")
     if missing:
@@ -162,12 +159,13 @@ def _fmt(x) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--doc-type", default="invoice", choices=doc_types.DOC_TYPE_NAMES)
     ap.add_argument("--approach", default="textract", choices=list(APPROACHES))
     ap.add_argument("--split", default="dev", choices=["dev", "heldout", "all"])
     ap.add_argument("--by", choices=["template", "degraded", "currency"])
     ap.add_argument("--allow-llm-calls", action="store_true", help="Call Bedrock for uncached docs (costs money)")
     args = ap.parse_args()
-    s = run(args.approach, args.split, by=args.by, allow_llm=args.allow_llm_calls)
+    s = run(args.approach, args.split, doc_type=args.doc_type, by=args.by, allow_llm=args.allow_llm_calls)
     if not s.get("docs"):
         print("No scored docs.")
         return

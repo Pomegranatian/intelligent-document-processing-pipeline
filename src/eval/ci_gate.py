@@ -28,6 +28,7 @@ import argparse  # noqa: E402
 import json  # noqa: E402
 import tempfile  # noqa: E402
 
+from src.config.doc_types import DOC_TYPE_NAMES  # noqa: E402
 from src.config.settings import DATA_DIR  # noqa: E402
 
 BASELINE = CI_DIR / "baseline.json"
@@ -36,27 +37,38 @@ METRICS = ["field_accuracy", "line_accuracy", "fully_correct_rate"]
 AGENT_METRICS = ["auto_file_rate", "auto_field_accuracy"]
 
 
+def _is_agent(key: str) -> bool:
+    return key.rsplit("/", 1)[-1].startswith("agent")
+
+
 def measure() -> dict:
+    """Metrics per '<doc_type>/<approach>' for every document type that has a CI subset."""
     from src.eval.run_eval import run
 
     assert DATA_DIR == CI_DIR, f"gate must run on {CI_DIR}, got {DATA_DIR}"
+    types = [t for t in DOC_TYPE_NAMES if (CI_DIR / "splits" / f"{t}.json").exists()]
+    assert types, "no CI subset found in data/ci/splits/"
     out = {}
     with tempfile.TemporaryDirectory() as tmp:  # never overwrite results/ (the reported numbers)
-        for a in APPROACHES:
-            s = run(a, "dev", allow_llm=False, results_dir=Path(tmp))
-            docs = json.loads((Path(tmp) / f"{a}_dev.json").read_text())["docs"]
-            m = {k: s.get(k) for k in METRICS + (AGENT_METRICS + ["wrong_docs_auto_filed"]
-                                                  if a.startswith("agent") else [])}
-            m["docs"], m["missing"] = s.get("docs", 0), s["missing"]
-            m["fully_correct_docs"] = sorted(d["doc_id"] for d in docs if d["fully_correct"])
-            out[a] = m
+        for t in types:
+            for a in APPROACHES:
+                s = run(a, "dev", doc_type=t, allow_llm=False, results_dir=Path(tmp))
+                docs = json.loads((Path(tmp) / f"{a}_dev.json").read_text())["docs"]
+                m = {k: s.get(k) for k in METRICS + (AGENT_METRICS + ["wrong_docs_auto_filed"]
+                                                      if _is_agent(a) else [])}
+                m["docs"], m["missing"] = s.get("docs", 0), s["missing"]
+                m["fully_correct_docs"] = sorted(d["doc_id"] for d in docs if d["fully_correct"])
+                out[f"{t}/{a}"] = m
     return out
 
 
 def compare(current: dict, baseline: dict) -> list[str]:
     problems = []
     for a, cur in current.items():
-        base = baseline.get(a, {})
+        if a not in baseline:
+            problems.append(f"{a}: no entry in data/ci/baseline.json (add one with --update-baseline)")
+            continue
+        base = baseline[a]
         if cur["missing"]:
             problems.append(f"{a}: {cur['missing']} docs have no cached output. If you changed a prompt "
                             f"or model, rerun the eval locally and then scripts/make_ci_subset.py")
@@ -78,8 +90,8 @@ def main() -> int:
     current = measure()
     for a, m in current.items():
         extra = (f"  auto-filed {m['auto_file_rate']:.1%}, wrong auto-filed {m['wrong_docs_auto_filed']}"
-                 if a.startswith("agent") else "")
-        print(f"{a:<9} docs {m['docs']:>2}  field {m['field_accuracy']:.1%}  line {m['line_accuracy']:.1%}  "
+                 if _is_agent(a) else "")
+        print(f"{a:<18} docs {m['docs']:>2}  field {m['field_accuracy']:.1%}  line {m['line_accuracy']:.1%}  "
               f"fully correct {m['fully_correct_rate']:.1%}{extra}")
     if args.update_baseline:
         BASELINE.write_text(json.dumps(current, indent=2) + "\n")

@@ -40,12 +40,11 @@ os.environ.setdefault("IDP_DATA_DIR", "/tmp/idp")  # must be set before src.conf
 import boto3  # noqa: E402
 from botocore.exceptions import ClientError  # noqa: E402
 
-from src.agent.loop import AGENT_VERSION, AUTO_FILE_THRESHOLD_V2, process_invoice  # noqa: E402
+from src.config import doc_types  # noqa: E402
 from src.config.settings import AWS_REGION, BEDROCK_MODEL_ID, DATA_DIR, IDP_TABLE  # noqa: E402
-from src.extract.bedrock_structure import PROMPT_VERSION  # noqa: E402
-from src.extract.textract_client import analyze_expense_cached  # noqa: E402
+from src.extract.textract_client import analyze_cached  # noqa: E402
 
-SUPPORTED_DOC_TYPES = {"invoice"}
+SUPPORTED_DOC_TYPES = set(doc_types.DOC_TYPE_NAMES)  # the S3 key's <doc_type> segment picks the config
 FINAL_STATUSES = {"auto_filed", "needs_review", "human_approved", "rejected"}
 MAX_ATTEMPTS = 2
 # Textract errors where retrying the same bytes cannot help: the file itself is the problem.
@@ -179,11 +178,12 @@ def _run_attempt(bucket, key, etag, customer_id, doc_type, doc_id, attempt, s3_c
         cached.write_text(json.dumps(textract, default=str))
         _log("textract_reused", key=key, etag=etag)
     else:
-        textract = analyze_expense_cached(local, doc_type, allow_call=True)
+        textract = analyze_cached(local, doc_type, allow_call=True)
         textract["_idp_meta"]["etag"] = etag
         s3_client.put_object(Bucket=bucket, Key=textract_key, ContentType="application/json",
                              Body=json.dumps(textract, default=str).encode())
-    result = process_invoice(local_id, textract, allow_call=True, version="v2")
+    dt = doc_types.get(doc_type)
+    result = dt.agent(local_id, textract, allow_call=True, version="v2")
     status = "auto_filed" if result.route == "auto_file" else "needs_review"
 
     item = {
@@ -194,7 +194,7 @@ def _run_attempt(bucket, key, etag, customer_id, doc_type, doc_id, attempt, s3_c
         "s3_key": key,
         "status": status,
         "confidence": result.confidence,
-        "extracted": result.invoice.model_dump(),
+        "extracted": result.document.model_dump(),
         "failed_checks": result.failures,
         "review_fields": result.review_fields,
         "escalated": result.escalated,
@@ -204,8 +204,8 @@ def _run_attempt(bucket, key, etag, customer_id, doc_type, doc_id, attempt, s3_c
         "cost_usd": result.cost_usd,
         "pipeline_latency_s": result.latency_s,
         "handler_latency_s": round(time.perf_counter() - start, 3),
-        "versions": {"prompt": PROMPT_VERSION, "agent": AGENT_VERSION, "model": BEDROCK_MODEL_ID,
-                     "auto_file_threshold": AUTO_FILE_THRESHOLD_V2},
+        "versions": {"prompt": dt.prompt_version, "agent": dt.agent_version, "model": BEDROCK_MODEL_ID,
+                     "auto_file_threshold": dt.auto_file_threshold},
         "trace": result.trace,
         "processed_at": datetime.now(timezone.utc).isoformat(),
     }

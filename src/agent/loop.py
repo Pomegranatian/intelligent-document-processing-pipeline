@@ -81,6 +81,11 @@ class AgentResult:
     latency_s: float
     trace: list[dict] = field(default_factory=list)
 
+    @property
+    def document(self) -> Invoice:
+        """Type-neutral name used by the pipeline and eval (every doc type's agent returns `.document`)."""
+        return self.invoice
+
 
 def _correction_call(doc_id: str, attempt: int, user_text: str, current: Invoice,
                      failures: list[Failure], allow_call: bool) -> dict:

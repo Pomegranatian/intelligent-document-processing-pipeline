@@ -20,14 +20,14 @@ import pypdfium2 as pdfium  # noqa: E402
 import streamlit as st  # noqa: E402
 from boto3.dynamodb.conditions import Key  # noqa: E402
 from botocore.exceptions import ClientError  # noqa: E402
+from pydantic import ValidationError  # noqa: E402
 
-from src.agent.validators_invoice import page_text_from_textract, validate_invoice  # noqa: E402
+from src.config import doc_types  # noqa: E402
 from src.config.settings import AWS_REGION, IDP_BUCKET, IDP_CUSTOMER_ID, IDP_TABLE  # noqa: E402
-from src.schema.invoice import SCALAR_FIELDS, Invoice, LineItem  # noqa: E402
 from src.ui.review import decision_transaction, to_plain  # noqa: E402
 
 AUDIT_TABLE = "idp-audit"
-DOC_TYPES = {"invoice": "Invoice (accounts payable)"}  # week 2: read from src/config/doc_types.py
+DOC_TYPES = {t.name: t.label for t in doc_types.all_types()}  # from the registry
 
 st.set_page_config(page_title="IDP review", layout="wide")
 
@@ -75,6 +75,7 @@ def saved_textract(item: dict) -> dict | None:
 st.sidebar.title("IDP pipeline")
 customer = st.sidebar.text_input("Customer id", IDP_CUSTOMER_ID)
 doc_type = st.sidebar.selectbox("Document type", list(DOC_TYPES), format_func=DOC_TYPES.get)
+dt = doc_types.get(doc_type)
 reviewer = st.sidebar.text_input("Your name (recorded in the audit log)")
 st.sidebar.caption(f"AWS identity: {aws()['identity'].split(':')[-1]}")
 st.sidebar.caption(f"Bucket {IDP_BUCKET} · table {IDP_TABLE} · {AWS_REGION}")
@@ -141,29 +142,33 @@ with queue_tab:
             before = item.get("extracted") or {}
             st.markdown("**Fields** (edit, then approve)")
             edited = {}
-            for fld in SCALAR_FIELDS:
+            for fld in dt.scalar_fields:
                 val = before.get(fld)
                 text = st.text_input(fld, "" if val is None else str(val), key=f"{pick}-{fld}")
                 edited[fld] = None if text.strip() == "" else text.strip()
-            for fld in ("subtotal", "tax", "total"):
+            for fld in dt.number_fields:
                 if edited[fld] is not None:
                     try:
                         edited[fld] = float(edited[fld].replace(",", ""))
                     except ValueError:
                         st.error(f"{fld} must be a number")
-            lines = pd.DataFrame(before.get("line_items") or [],
-                                 columns=["description", "quantity", "unit_price", "amount"])
+            lines = pd.DataFrame(before.get(dt.table_field) or [], columns=dt.table_columns)
             lines = st.data_editor(lines, num_rows="dynamic", key=f"{pick}-lines", use_container_width=True)
-            edited["line_items"] = [
+            edited[dt.table_field] = [  # keep rows where any cell is filled in
                 {k: (None if pd.isna(v) else v) for k, v in row.items()}
-                for row in lines.to_dict("records") if str(row.get("description") or "").strip()
+                for row in lines.to_dict("records")
+                if any(not pd.isna(v) and str(v).strip() for v in row.values())
             ]
 
-            after_inv = Invoice(**{**edited, "line_items": [LineItem(**li) for li in edited["line_items"]]},
-                                confidence=1.0)
+            try:
+                after_inv = dt.build({**edited, "confidence": 1.0})
+            except ValidationError as e:  # e.g. a row without a description, a non-number amount
+                st.error("Fix these before approving: " + "; ".join(
+                    f"{'.'.join(map(str, err['loc']))}: {err['msg']}" for err in e.errors()))
+                st.stop()
             tx = saved_textract(item)
             if tx:
-                problems = validate_invoice(after_inv, page_text_from_textract(tx))
+                problems = dt.validate(after_inv, dt.page_text(tx))
                 if problems:
                     st.markdown("**Checks on your edited values** (you can still approve)")
                     for p in problems:

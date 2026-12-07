@@ -1,5 +1,6 @@
 """Handler wiring tests with fake S3 / DynamoDB / pipeline. No AWS calls."""
 import shutil
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -51,6 +52,17 @@ class FakeTable:
                 item[name] = v[attr]
 
 
+def use_agent(fn):
+    """Swap the invoice agent in the registry (the fixture restores the original afterwards)."""
+    from src.config import doc_types
+    doc_types._LOADED["invoice"] = replace(doc_types.get("invoice"), agent=fn)
+
+
+def _current_agent():
+    from src.config import doc_types
+    return doc_types.get("invoice").agent
+
+
 @pytest.fixture
 def handler(monkeypatch, tmp_path):
     monkeypatch.setenv("IDP_DATA_DIR", str(tmp_path))
@@ -64,12 +76,13 @@ def handler(monkeypatch, tmp_path):
 
     def fake_agent(doc_id, tx, allow_call, version):
         from src.schema.invoice import Invoice
-        return SimpleNamespace(route="auto_file", confidence=0.99, invoice=Invoice(total=10.5),
+        return SimpleNamespace(route="auto_file", confidence=0.99, document=Invoice(total=10.5),
                                failures=[], review_fields=[], escalated=False, attempts=0,
                                cost_usd=0.015, latency_s=4.2, trace=[{"step": "x"}])
 
-    monkeypatch.setattr(h, "analyze_expense_cached", fake_textract)
-    monkeypatch.setattr(h, "process_invoice", fake_agent)
+    monkeypatch.setattr(h, "analyze_cached", fake_textract)
+    from src.config import doc_types
+    monkeypatch.setitem(doc_types._LOADED, "invoice", replace(doc_types.get("invoice"), agent=fake_agent))
     return h, calls
 
 
@@ -107,23 +120,23 @@ def test_retry_reuses_saved_textract_and_attempts_are_capped(handler):
     h, calls = handler
     s3, table = FakeS3(SAMPLE_PDF), FakeTable()
     boom = {"n": 0}
-    real_agent = h.process_invoice
+    real_agent = _current_agent()
 
     def crashing_agent(*a, **k):
         boom["n"] += 1
         raise RuntimeError("Bedrock throttled")
 
-    h.process_invoice = crashing_agent
+    use_agent(crashing_agent)
     with pytest.raises(RuntimeError):
         h.process_object("bkt", "acme/invoice/inv-9.pdf", "e9", s3_client=s3, table=table)
     assert calls["textract"] == 1 and table.items[("acme", "inv-9")]["status"] == "failed"
     # Lambda's retry: Textract output is reused from S3, not paid for again
-    h.process_invoice = real_agent
+    use_agent(real_agent)
     out = h.process_object("bkt", "acme/invoice/inv-9.pdf", "e9", s3_client=s3, table=table)
     assert out["status"] == "auto_filed" and calls["textract"] == 1
     assert table.items[("acme", "inv-9")]["textract_reused"] is True
     # A document that keeps failing stops after MAX_ATTEMPTS and goes to review without paid calls
-    h.process_invoice = crashing_agent
+    use_agent(crashing_agent)
     for _ in range(2):
         with pytest.raises(RuntimeError):
             h.process_object("bkt", "acme/invoice/inv-10.pdf", "e10", s3_client=s3, table=table)
@@ -145,7 +158,7 @@ def test_permanent_textract_error_is_recorded_and_not_retried(handler):
         calls["textract"] += 1
         raise _textract_error("UnsupportedDocumentException")
 
-    h.analyze_expense_cached = rejecting_textract
+    h.analyze_cached = rejecting_textract
     out = h.process_object("bkt", "acme/invoice/junk.pdf", "ej", s3_client=s3, table=table)
     assert out == {"key": "acme/invoice/junk.pdf", "status": "failed",
                    "error_type": "UnsupportedDocumentException"}  # returned, not raised: no Lambda retry
@@ -156,7 +169,7 @@ def test_permanent_textract_error_is_recorded_and_not_retried(handler):
     again = h.process_object("bkt", "acme/invoice/junk.pdf", "ej", s3_client=s3, table=table)
     assert again["status"] == "duplicate_skipped" and calls["textract"] == 1
     # A fixed file uploaded under the same name (new ETag) is processed normally
-    h.analyze_expense_cached = lambda *a, **k: {"_idp_meta": {}, "ExpenseDocuments": []}
+    h.analyze_cached = lambda *a, **k: {"_idp_meta": {}, "ExpenseDocuments": []}
     fixed = h.process_object("bkt", "acme/invoice/junk.pdf", "ej2", s3_client=s3, table=table)
     assert fixed["status"] == "auto_filed"
 
@@ -168,7 +181,7 @@ def test_transient_error_is_recorded_then_reraised(handler):
     def throttled(*a, **k):
         raise _textract_error("ProvisionedThroughputExceededException")
 
-    h.analyze_expense_cached = throttled
+    h.analyze_cached = throttled
     with pytest.raises(Exception):  # re-raised so Lambda retries and then uses the dead-letter queue
         h.process_object("bkt", "acme/invoice/t1.pdf", "et", s3_client=s3, table=table)
     item = table.items[("acme", "t1")]

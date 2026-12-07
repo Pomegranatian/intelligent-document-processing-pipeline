@@ -1,5 +1,5 @@
 {
-  "textract": {
+  "invoice/textract": {
     "field_accuracy": 0.9761904761904762,
     "line_accuracy": 0.8541666666666666,
     "fully_correct_rate": 0.75,
@@ -17,7 +17,7 @@
       "inv_typewriter_c03"
     ]
   },
-  "haiku": {
+  "invoice/haiku": {
     "field_accuracy": 0.9642857142857143,
     "line_accuracy": 0.8853174603174603,
     "fully_correct_rate": 0.5833333333333334,
@@ -33,7 +33,7 @@
       "inv_typewriter_c03"
     ]
   },
-  "agent_v2": {
+  "invoice/agent_v2": {
     "field_accuracy": 0.9761904761904762,
     "line_accuracy": 0.8972222222222223,
     "fully_correct_rate": 0.75,

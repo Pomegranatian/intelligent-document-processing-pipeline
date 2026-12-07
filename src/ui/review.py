@@ -15,8 +15,6 @@ from decimal import Decimal
 
 from boto3.dynamodb.types import TypeSerializer
 
-from src.schema.invoice import SCALAR_FIELDS
-
 _ser = TypeSerializer()
 
 
@@ -29,13 +27,21 @@ def to_dynamo(obj):
     return json.loads(json.dumps(obj, default=str), parse_float=Decimal)
 
 
+NOT_COMPARED = {"confidence"}  # set by the pipeline, not a field a reviewer edits
+
+
 def changed_fields(before: dict, after: dict) -> list[str]:
-    out = [f for f in SCALAR_FIELDS if before.get(f) != after.get(f)]
-    b_lines, a_lines = before.get("line_items") or [], after.get("line_items") or []
-    if len(b_lines) != len(a_lines):
-        out.append("line_items")
-    else:
-        out += [f"line_items[{i}]" for i, (x, y) in enumerate(zip(b_lines, a_lines), start=1) if x != y]
+    """Fields a reviewer changed, for any document type. Tables of rows are compared row by row
+    (`line_items[2]`); if the number of rows changed, the whole table is reported."""
+    keys = [k for k in dict.fromkeys([*before, *after]) if k not in NOT_COMPARED]
+    out = []
+    for k in keys:
+        b, a = before.get(k), after.get(k)
+        rows = isinstance(b, list) and isinstance(a, list) and all(isinstance(r, dict) for r in b + a)
+        if rows and len(b) == len(a):
+            out += [f"{k}[{i}]" for i, (x, y) in enumerate(zip(b, a), start=1) if x != y]
+        elif b != a and not (b in (None, []) and a in (None, [])):
+            out.append(k)
     return out
 
 

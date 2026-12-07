@@ -22,6 +22,12 @@ Upload (S3) -> Lambda -> Textract -> Bedrock (Claude Haiku) structuring
    failures -> idempotent retry -> SQS dead-letter queue
 ```
 
+### Document types are configuration
+
+Each document type is one entry in `src/config/doc_types.py`: its schema, Textract method, frozen structuring prompt, validators, agent, scorer and auto-file threshold. The eval harness, CI gate, Lambda and review app look the type up there; none of them import invoice code directly, and a unit test fails if one starts to. The S3 key (`<customer_id>/<doc_type>/<doc_id>.pdf`) selects the type in the cloud, and the review app's type picker lists the registry. Adding CMS-1500 claims means adding an entry plus its schema, prompt, validators and labeled set.
+
+The refactor was checked by running the code before and after it on every approach and both splits from cached outputs: all 8 runs gave identical results for every document.
+
 ## Approaches compared
 
 1. Textract only (baseline)
