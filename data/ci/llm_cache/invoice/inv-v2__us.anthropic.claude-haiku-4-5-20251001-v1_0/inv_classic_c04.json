@@ -1,0 +1,52 @@
+{
+ "doc_id": "inv_classic_c04",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "inv-v2",
+ "input_text": "## Textract summary fields (type | label on page | value | confidence %)\n- ADDRESS | 'Bill To:' | 'Klemt GbR\\nKl\u00e4re-Haering-Platz 11-62\\n81259 Aue' | 100\n- STREET | '' | 'Kl\u00e4re-Haering-Platz 11-62' | 100\n- ZIP_CODE | '' | '81259' | 100\n- COUNTRY | '' | 'Aue' | 75\n- NAME | '' | 'Klemt GbR' | 100\n- ADDRESS_BLOCK | '' | 'Kl\u00e4re-Haering-Platz 11-62\\n81259 Aue' | 91\n- ADDRESS | '' | 'Fiebig GmbH\\nNiemeierstra\u00dfe 3/8\\n25287 Aschaffenburg' | 100\n- STREET | '' | 'Niemeierstra\u00dfe 3/8' | 100\n- CITY | '' | 'Aschaffenburg' | 100\n- ZIP_CODE | '' | '25287' | 100\n- NAME | '' | 'Fiebig GmbH' | 100\n- ADDRESS_BLOCK | '' | 'Niemeierstra\u00dfe 3/8\\n25287 Aschaffenburg' | 100\n- INVOICE_RECEIPT_DATE | 'Invoice Date:' | '11/03/2025' | 100\n- INVOICE_RECEIPT_ID | 'Invoice #:' | 'D274-WX' | 100\n- RECEIVER_ADDRESS | 'Bill To:' | 'Klemt GbR\\nKl\u00e4re-Haering-Platz 11-62\\n81259 Aue' | 100\n- RECEIVER_NAME | '' | 'Klemt GbR' | 100\n- SUBTOTAL | 'Subtotal' | '5.684,67 \u20ac' | 100 | currency=EUR\n- TAX | 'Tax (7%)' | '397,93 \u20ac' | 100 | currency=EUR\n- TOTAL | 'Total' | '6.082,60 \u20ac' | 100 | currency=EUR\n- VENDOR_ADDRESS | '' | 'Fiebig GmbH\\nNiemeierstra\u00dfe 3/8\\n25287 Aschaffenburg' | 100\n- VENDOR_NAME | '' | 'Fiebig GmbH' | 100\n\n## Textract table rows\nrow 1: ITEM='Shipping and handling' | QUANTITY='3' | UNIT_PRICE='138,84 \u20ac' | PRICE='416,52 \u20ac' | raw row text: 'Shipping and handling 3 138,84 \u20ac 416,52 \u20ac'\nrow 2: ITEM='Desk lamp' | QUANTITY='12' | UNIT_PRICE='31,13 \u20ac' | PRICE='373,56 \u20ac' | raw row text: 'Desk lamp 12 31,13 \u20ac 373,56 \u20ac'\nrow 3: ITEM='Shipping and handling' | QUANTITY='1' | UNIT_PRICE='36,89 \u20ac' | PRICE='36,89 \u20ac' | raw row text: 'Shipping and handling 1 36,89 \u20ac 36,89 \u20ac'\nrow 4: ITEM='Market research survey' | QUANTITY='2' | UNIT_PRICE='797,75 \u20ac' | PRICE='1.595,50 \u20ac' | raw row text: 'Market research survey 2 797,75 \u20ac 1.595,50 \u20ac'\nrow 5: ITEM='Mobile app QA testing' | QUANTITY='3' | UNIT_PRICE='1.087,40 \u20ac' | PRICE='3.262,20\u20ac' | raw row text: 'Mobile app QA testing 3 1.087,40 \u20ac 3.262,20\u20ac'\n\n## Page text, top to bottom (y, x, text). y is corrected for page tilt (measured slope +0.0090), so text in the same table row has nearly the same y.\n0.066, 0.865: INVOICE\n0.067, 0.186: Fiebig GmbH\n0.089, 0.157: Niemeierstra\u00dfe 3/8\n0.092, 0.846: Invoice #: D274-WX\n0.106, 0.164: 25287 Aschaffenburg\n0.110, 0.827: Invoice Date: 11/03/2025\n0.157, 0.121: Bill To:\n0.174, 0.133: Klemt GbR\n0.192, 0.188: Kl\u00e4re-Haering-Platz 11-62\n0.208, 0.132: 81259 Aue\n0.259, 0.717: Unit Price\n0.259, 0.884: Amount\n0.259, 0.137: Description\n0.260, 0.578: Qty\n0.281, 0.587: 3\n0.282, 0.172: Shipping and handling\n0.282, 0.724: 138,84 \u20ac\n0.282, 0.882: 416,52 \u20ac\n0.304, 0.583: 12\n0.305, 0.130: Desk lamp\n0.305, 0.727: 31,13 \u20ac\n0.305, 0.883: 373,56 \u20ac\n0.327, 0.586: 1\n0.328, 0.172: Shipping and handling\n0.328, 0.727: 36,89 \u20ac\n0.328, 0.886: 36,89 \u20ac\n0.349, 0.586: 2\n0.350, 0.722: 797,75 \u20ac\n0.350, 0.176: Market research survey\n0.350, 0.876: 1.595,50 \u20ac\n0.372, 0.585: 3\n0.373, 0.715: 1.087,40 \u20ac\n0.373, 0.170: Mobile app QA testing\n0.373, 0.875: 3.262,20\u20ac\n0.418, 0.684: Subtotal\n0.419, 0.873: 5.684,67 \u20ac\n0.439, 0.880: 397,93 \u20ac\n0.439, 0.687: Tax (7%)\n0.458, 0.673: Total\n0.459, 0.873: 6.082,60 \u20ac",
+ "output": {
+  "vendor_name": "Fiebig GmbH",
+  "invoice_number": "D274-WX",
+  "invoice_date": "2025-11-03",
+  "currency": "EUR",
+  "subtotal": 5684.67,
+  "tax": 397.93,
+  "total": 6082.6,
+  "line_items": [
+   {
+    "description": "Shipping and handling",
+    "quantity": 3,
+    "unit_price": 138.84,
+    "amount": 416.52
+   },
+   {
+    "description": "Desk lamp",
+    "quantity": 12,
+    "unit_price": 31.13,
+    "amount": 373.56
+   },
+   {
+    "description": "Shipping and handling",
+    "quantity": 1,
+    "unit_price": 36.89,
+    "amount": 36.89
+   },
+   {
+    "description": "Market research survey",
+    "quantity": 2,
+    "unit_price": 797.75,
+    "amount": 1595.5
+   },
+   {
+    "description": "Mobile app QA testing",
+    "quantity": 3,
+    "unit_price": 1087.4,
+    "amount": 3262.2
+   }
+  ]
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 3129,
+ "output_tokens": 418,
+ "latency_s": 1.667,
+ "cost_usd": 0.005219
+}

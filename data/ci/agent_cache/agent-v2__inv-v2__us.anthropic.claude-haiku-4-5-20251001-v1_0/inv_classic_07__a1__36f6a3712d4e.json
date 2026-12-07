@@ -1,0 +1,20 @@
+{
+ "doc_id": "inv_classic_07",
+ "attempt": 1,
+ "agent_version": "agent-v2",
+ "failures_in": [
+  {
+   "check": "lines_sum_subtotal",
+   "field": "line_items",
+   "message": "line item amounts sum to 6,512.54, but subtotal is 6,485.99 (difference 26.55)"
+  }
+ ],
+ "action": "escalate_to_human",
+ "tool_input": {
+  "reason": "The line items sum to 6,512.54 but the subtotal on the page is 6,485.99. The difference of 26.55 exactly matches the \"Laptop stand\" amount. The page text shows both \"Laptop stand\" and \"Network switch 24-port\" as separate line items, but it's unclear which item(s) should be included in the subtotal. The OCR table extraction is ambiguous about whether these are two separate items or if one should be excluded."
+ },
+ "input_tokens": 3078,
+ "output_tokens": 147,
+ "latency_s": 1.787,
+ "cost_usd": 0.003813
+}

@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Lee PLC",
+  "invoice_date": "2026-05-13",
+  "invoice_number": "D532-NE",
+  "currency": "USD",
+  "subtotal": 6485.99,
+  "tax": 405.37,
+  "total": 6891.36,
+  "line_items": [
+    {
+      "description": "Copywriting",
+      "quantity": 10.0,
+      "unit_price": 378.07,
+      "amount": 3780.7
+    },
+    {
+      "description": "Annual domain renewal",
+      "quantity": 5.0,
+      "unit_price": 124.74,
+      "amount": 623.7
+    },
+    {
+      "description": "Laptop stand",
+      "quantity": 4.0,
+      "unit_price": 513.76,
+      "amount": 2055.04
+    },
+    {
+      "description": "Network switch 24-port",
+      "quantity": 1.0,
+      "unit_price": 26.55,
+      "amount": 26.55
+    }
+  ]
+}

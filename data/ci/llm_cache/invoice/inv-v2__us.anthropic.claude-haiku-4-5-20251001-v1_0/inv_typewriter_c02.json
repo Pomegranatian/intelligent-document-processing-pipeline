@@ -1,0 +1,82 @@
+{
+ "doc_id": "inv_typewriter_c02",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "inv-v2",
+ "input_text": "## Textract summary fields (type | label on page | value | confidence %)\n- ADDRESS | '' | 'MOCHLICHEN ROSENOW GBR\\nKALLERTSTRASSE 3730\\n51365 PARSBERG' | 98\n- STREET | '' | 'KALLERTSTRASSE 3730' | 100\n- CITY | '' | 'PARSBERG' | 100\n- ZIP_CODE | '' | '51365' | 100\n- NAME | '' | 'MOCHLICHEN ROSENOW GBR' | 89\n- ADDRESS_BLOCK | '' | 'KALLERTSTRASSE 3730\\n51365 PARSBERG' | 100\n- NAME | 'SOLD TO:' | 'BAUER' | 96\n- INVOICE_RECEIPT_DATE | 'DATE:' | '13 November 2025' | 100\n- INVOICE_RECEIPT_ID | 'BILL NO.' | 'D187-US' | 100\n- RECEIVER_NAME | 'SOLD TO:' | 'BAUER' | 96\n- SUBTOTAL | 'NET AMOUNT' | 'EUR 16.643,47' | 100 | currency=EUR\n- TAX | 'TAX 5%' | 'EUR 832,17' | 100 | currency=EUR\n- TOTAL | 'AMOUNT DUE' | 'EUR 17.475,64' | 100 | currency=EUR\n- AMOUNT_DUE | 'AMOUNT DUE' | 'EUR 17.475,64' | 100 | currency=EUR\n- VENDOR_ADDRESS | '' | 'MOCHLICHEN ROSENOW GBR\\nKALLERTSTRASSE 3730\\n51365 PARSBERG' | 98\n- VENDOR_NAME | '' | 'MOCHLICHEN ROSENOW GBR' | 89\n\n## Textract table rows\nrow 1: QUANTITY='5' | ITEM='DATA MIGRATION' | UNIT_PRICE='EUR 1.941,15' | PRICE='EUR 9.705,75' | raw row text: '5 DATA MIGRATION EUR 1.941,15 EUR 9.705,75'\nrow 2: QUANTITY='2.5' | ITEM='PRINTER TONER CARTRIDGE' | UNIT_PRICE='EUR 171,90' | PRICE='EUR 429,75' | raw row text: '2.5 PRINTER TONER CARTRIDGE EUR 171,90 EUR 429,75'\nrow 3: QUANTITY='4' | ITEM='OFFICE CHAIR' | UNIT_PRICE='EUR 286,72' | PRICE='EUR 1.146,88' | raw row text: '4 OFFICE CHAIR EUR 286,72 EUR 1.146,88'\nrow 4: QUANTITY='1' | ITEM='NETWORK SWITCH 24-PORT' | UNIT_PRICE='EUR 42,77' | PRICE='EUR 42,77' | raw row text: '1 NETWORK SWITCH 24-PORT EUR 42,77 EUR 42,77'\nrow 5: QUANTITY='12' | ITEM='SSL CERTIFICATE' | UNIT_PRICE='EUR 150,55' | PRICE='EUR 1.806,60' | raw row text: '12 SSL CERTIFICATE EUR 150,55 EUR 1.806,60'\nrow 6: QUANTITY='1' | ITEM='DESK LAMP' | UNIT_PRICE='EUR 161,51' | PRICE='EUR 161,51' | raw row text: '1 DESK LAMP EUR 161,51 EUR 161,51'\nrow 7: QUANTITY='1' | ITEM='SERVER MAINTENANCE' | UNIT_PRICE='EUR 815,40' | PRICE='EUR 815,40' | raw row text: '1 SERVER MAINTENANCE EUR 815,40 EUR 815,40'\nrow 8: QUANTITY='1' | ITEM='SSL CERTIFICATE' | UNIT_PRICE='EUR 38,81' | PRICE='EUR 38,81' | raw row text: '1 SSL CERTIFICATE EUR 38,81 EUR 38,81'\nrow 9: QUANTITY='2.5' | ITEM='COPYWRITING' | UNIT_PRICE='EUR 31,29' | PRICE='EUR 78,22' | raw row text: '2.5 COPYWRITING EUR 31,29 EUR 78,22'\nrow 10: QUANTITY='2' | ITEM='LAPTOP STAND' | UNIT_PRICE='EUR 1.208,89' | PRICE='EUR 2.417,78' | raw row text: '2 LAPTOP STAND EUR 1.208,89 EUR 2.417,78'\n\n## Page text, top to bottom (y, x, text). y is corrected for page tilt (measured slope +0.0025), so text in the same table row has nearly the same y.\n0.059, 0.501: MOCHLICHEN ROSENOW GBR\n0.081, 0.501: KALLERTSTRASSE 3730\n0.096, 0.501: 51365 PARSBERG\n0.141, 0.805: DATE: 13 November 2025\n0.142, 0.167: BILL NO. D187-US\n0.162, 0.158: SOLD TO: BAUER\n0.219, 0.888: TOTAL\n0.219, 0.744: PRICE\n0.220, 0.218: DESCRIPTION\n0.220, 0.123: QTY\n0.250, 0.133: 5\n0.250, 0.853: EUR 9.705,75\n0.250, 0.233: DATA MIGRATION\n0.250, 0.709: EUR 1.941,15\n0.270, 0.863: EUR 429,75\n0.270, 0.719: EUR 171,90\n0.270, 0.123: 2.5\n0.270, 0.277: PRINTER TONER CARTRIDGE\n0.290, 0.719: EUR 286,72\n0.290, 0.132: 4\n0.290, 0.853: EUR 1.146,88\n0.291, 0.223: OFFICE CHAIR\n0.310, 0.724: EUR 42,77\n0.310, 0.868: EUR 42,77\n0.311, 0.132: 1\n0.311, 0.271: NETWORK SWITCH 24-PORT\n0.331, 0.719: EUR 150,55\n0.331, 0.852: EUR 1.806,60\n0.331, 0.128: 12\n0.331, 0.237: SSL CERTIFICATE\n0.351, 0.719: EUR 161,51\n0.351, 0.862: EUR 161,51\n0.351, 0.132: 1\n0.351, 0.208: DESK LAMP\n0.371, 0.862: EUR 815,40\n0.371, 0.719: EUR 815,40\n0.371, 0.252: SERVER MAINTENANCE\n0.371, 0.132: 1\n0.391, 0.867: EUR 38,81\n0.391, 0.723: EUR 38,81\n0.392, 0.132: 1\n0.392, 0.237: SSL CERTIFICATE\n0.411, 0.868: EUR 78,22\n0.411, 0.724: EUR 31,29\n0.412, 0.217: COPYWRITING\n0.412, 0.122: 2.5\n0.432, 0.709: EUR 1.208,89\n0.432, 0.853: EUR 2.417,78\n0.432, 0.132: 2\n0.432, 0.223: LAPTOP STAND\n0.472, 0.636: NET AMOUNT\n0.472, 0.847: EUR 16.643,47\n0.491, 0.617: TAX 5%\n0.491, 0.862: EUR 832,17\n0.510, 0.637: AMOUNT DUE\n0.510, 0.847: EUR 17.475,64",
+ "output": {
+  "vendor_name": "MOCHLICHEN ROSENOW GBR",
+  "invoice_number": "D187-US",
+  "invoice_date": "2025-11-13",
+  "currency": "EUR",
+  "subtotal": 16643.47,
+  "tax": 832.17,
+  "total": 17475.64,
+  "line_items": [
+   {
+    "description": "DATA MIGRATION",
+    "quantity": 5,
+    "unit_price": 1941.15,
+    "amount": 9705.75
+   },
+   {
+    "description": "PRINTER TONER CARTRIDGE",
+    "quantity": 2.5,
+    "unit_price": 171.9,
+    "amount": 429.75
+   },
+   {
+    "description": "OFFICE CHAIR",
+    "quantity": 4,
+    "unit_price": 286.72,
+    "amount": 1146.88
+   },
+   {
+    "description": "NETWORK SWITCH 24-PORT",
+    "quantity": 1,
+    "unit_price": 42.77,
+    "amount": 42.77
+   },
+   {
+    "description": "SSL CERTIFICATE",
+    "quantity": 12,
+    "unit_price": 150.55,
+    "amount": 1806.6
+   },
+   {
+    "description": "DESK LAMP",
+    "quantity": 1,
+    "unit_price": 161.51,
+    "amount": 161.51
+   },
+   {
+    "description": "SERVER MAINTENANCE",
+    "quantity": 1,
+    "unit_price": 815.4,
+    "amount": 815.4
+   },
+   {
+    "description": "SSL CERTIFICATE",
+    "quantity": 1,
+    "unit_price": 38.81,
+    "amount": 38.81
+   },
+   {
+    "description": "COPYWRITING",
+    "quantity": 2.5,
+    "unit_price": 31.29,
+    "amount": 78.22
+   },
+   {
+    "description": "LAPTOP STAND",
+    "quantity": 2,
+    "unit_price": 1208.89,
+    "amount": 2417.78
+   }
+  ]
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 3561,
+ "output_tokens": 662,
+ "latency_s": 2.556,
+ "cost_usd": 0.006871
+}

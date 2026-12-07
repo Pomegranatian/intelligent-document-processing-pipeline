@@ -1,0 +1,45 @@
+{
+ "doc_id": "inv_classic_15",
+ "vision_version": "vision-v2",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "reading": {
+  "vendor_name": "Larson, Dodson and Vance",
+  "invoice_number": "A-2025-8446",
+  "invoice_date": "2025-07-21",
+  "line_items": [
+   {
+    "description": "USB-C dock",
+    "amount": 1143.36
+   },
+   {
+    "description": "USB-C dock",
+    "amount": 581.05
+   },
+   {
+    "description": "Database tuning",
+    "amount": 258.2
+   },
+   {
+    "description": "Office chair",
+    "amount": 2376.84
+   },
+   {
+    "description": "Backup storage 1TB",
+    "amount": 514.38
+   },
+   {
+    "description": "Desk lamp",
+    "amount": 10334.2
+   },
+   {
+    "description": "Printer toner cartridge",
+    "amount": 0
+   }
+  ],
+  "unclear_fields": []
+ },
+ "input_tokens": 2519,
+ "output_tokens": 317,
+ "latency_s": 2.233,
+ "cost_usd": 0.004104
+}

@@ -1,0 +1,57 @@
+{
+  "textract": {
+    "field_accuracy": 0.9761904761904762,
+    "line_accuracy": 0.8541666666666666,
+    "fully_correct_rate": 0.75,
+    "docs": 12,
+    "missing": 0,
+    "fully_correct_docs": [
+      "inv_banded_02",
+      "inv_banded_07",
+      "inv_banded_c02",
+      "inv_classic_02",
+      "inv_classic_c02",
+      "inv_classic_c04",
+      "inv_typewriter_02",
+      "inv_typewriter_05",
+      "inv_typewriter_c03"
+    ]
+  },
+  "haiku": {
+    "field_accuracy": 0.9642857142857143,
+    "line_accuracy": 0.8853174603174603,
+    "fully_correct_rate": 0.5833333333333334,
+    "docs": 12,
+    "missing": 0,
+    "fully_correct_docs": [
+      "inv_banded_02",
+      "inv_banded_07",
+      "inv_banded_c02",
+      "inv_classic_02",
+      "inv_classic_c04",
+      "inv_typewriter_02",
+      "inv_typewriter_c03"
+    ]
+  },
+  "agent_v2": {
+    "field_accuracy": 0.9761904761904762,
+    "line_accuracy": 0.8972222222222223,
+    "fully_correct_rate": 0.75,
+    "auto_file_rate": 0.6666666666666666,
+    "auto_field_accuracy": 1.0,
+    "wrong_docs_auto_filed": 0,
+    "docs": 12,
+    "missing": 0,
+    "fully_correct_docs": [
+      "inv_banded_02",
+      "inv_banded_07",
+      "inv_banded_c02",
+      "inv_classic_02",
+      "inv_classic_c02",
+      "inv_classic_c04",
+      "inv_typewriter_02",
+      "inv_typewriter_05",
+      "inv_typewriter_c03"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+ "doc_id": "inv_classic_c02",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "inv-v2",
+ "input_text": "## Textract summary fields (type | label on page | value | confidence %)\n- ADDRESS | 'Bill To:' | 'Wagle LLC\\n339, Kumar Ganj, Panipat-353588' | 100\n- STREET | '' | '339, Kumar Ganj,' | 100\n- CITY | '' | '' | 100\n- ZIP_CODE | '' | '' | 100\n- ZIP_CODE | '' | 'Panipat-353588' | 86\n- NAME | '' | 'Wagle LLC' | 100\n- ADDRESS_BLOCK | '' | '339, Kumar Ganj, Panipat-353588' | 94\n- ADDRESS | '' | 'Parikh Group\\n228, Tailor Ganj, Vadodara-082464' | 100\n- STREET | '' | '228, Tailor Ganj,' | 100\n- CITY | '' | 'Vadodara-082464' | 100\n- ZIP_CODE | '' | '' | 100\n- NAME | '' | 'Parikh Group' | 100\n- ADDRESS_BLOCK | '' | '228, Tailor Ganj, Vadodara-082464' | 100\n- INVOICE_RECEIPT_DATE | 'Invoice Date:' | '04.08.2026' | 100\n- INVOICE_RECEIPT_ID | 'Invoice #:' | '760009' | 100\n- RECEIVER_ADDRESS | 'Bill To:' | 'Wagle LLC\\n339, Kumar Ganj, Panipat-353588' | 100\n- RECEIVER_NAME | '' | 'Wagle LLC' | 100\n- SUBTOTAL | 'Subtotal' | 'Rs. 33,94,396.43' | 100 | currency=INR\n- TAX | 'Tax (10%)' | 'Rs. 3,39,439.64' | 100 | currency=INR\n- TOTAL | 'Total' | 'Rs. 37,33,836.07' | 100 | currency=INR\n- VENDOR_ADDRESS | '' | 'Parikh Group\\n228, Tailor Ganj, Vadodara-082464' | 100\n- VENDOR_NAME | '' | 'Parikh Group' | 100\n\n## Textract table rows\nrow 1: ITEM='Network switch 24-port' | QUANTITY='1' | UNIT_PRICE='Rs. 19,797.66' | PRICE='Rs. 19,797.66' | raw row text: 'Network switch 24-port 1 Rs. 19,797.66 Rs. 19,797.66'\nrow 2: ITEM='Software license' | QUANTITY='1' | UNIT_PRICE='Rs. 3,682.67' | PRICE='Rs. 3,682.67' | raw row text: 'Software license 1 Rs. 3,682.67 Rs. 3,682.67'\nrow 3: ITEM='Backup storage 1TB' | QUANTITY='10' | UNIT_PRICE='Rs. 1,47,256.09' | PRICE='Rs. 14,72,560.90' | raw row text: 'Backup storage 1TB 10 Rs. 1,47,256.09 Rs. 14,72,560.90'\nrow 4: ITEM='Copywriting' | QUANTITY='1' | UNIT_PRICE='Rs. 1,08,358.42' | PRICE='Rs. 1,08,358.42' | raw row text: 'Copywriting 1 Rs. 1,08,358.42 Rs. 1,08,358.42'\nrow 5: ITEM='Laptop stand' | QUANTITY='1' | UNIT_PRICE='Rs. 30,013.88' | PRICE='Rs. 30,013.88' | raw row text: 'Laptop stand 1 Rs. 30,013.88 Rs. 30,013.88'\nrow 6: ITEM='Backup storage 1TB' | QUANTITY='10' | UNIT_PRICE='Rs. 1,38,168.92' | PRICE='Rs. 13,81,689.20' | raw row text: 'Backup storage 1TB 10 Rs. 1,38,168.92 Rs. 13,81,689.20'\nrow 7: ITEM='Annual domain renewal' | QUANTITY='3' | UNIT_PRICE='Rs. 1,26,097.90' | PRICE='Rs. 3,78,293.70' | raw row text: 'Annual domain renewal 3 Rs. 1,26,097.90 Rs. 3,78,293.70'\n\n## Page text, top to bottom (y, x, text). y is corrected for page tilt (measured slope -0.0005), so text in the same table row has nearly the same y.\n0.071, 0.857: INVOICE\n0.072, 0.182: Parikh Group\n0.095, 0.203: 228, Tailor Ganj, Vadodara-082464\n0.097, 0.847: Invoice #: 760009\n0.114, 0.821: Invoice Date: 04.08.2026\n0.162, 0.115: Bill To:\n0.181, 0.128: Wagle LLC\n0.197, 0.212: 339, Kumar Ganj, Panipat-353588\n0.263, 0.713: Unit Price\n0.263, 0.880: Amount\n0.264, 0.133: Description\n0.264, 0.574: Qty\n0.286, 0.583: 1\n0.287, 0.700: Rs. 19,797.66\n0.287, 0.861: Rs. 19,797.66\n0.287, 0.171: Network switch 24-port\n0.308, 0.148: Software license\n0.309, 0.583: 1\n0.309, 0.705: Rs. 3,682.67\n0.309, 0.865: Rs. 3,682.67\n0.331, 0.579: 10\n0.332, 0.694: Rs. 1,47,256.09\n0.332, 0.849: Rs. 14,72,560.90\n0.332, 0.162: Backup storage 1TB\n0.354, 0.583: 1\n0.355, 0.694: Rs. 1,08,358.42\n0.355, 0.854: Rs. 1,08,358.42\n0.355, 0.130: Copywriting\n0.377, 0.583: 1\n0.378, 0.700: Rs. 30,013.88\n0.378, 0.861: Rs. 30,013.88\n0.378, 0.135: Laptop stand\n0.399, 0.579: 10\n0.400, 0.849: Rs. 13,81,689.20\n0.400, 0.694: Rs. 1,38,168.92\n0.401, 0.162: Backup storage 1TB\n0.422, 0.173: Annual domain renewal\n0.422, 0.583: 3\n0.423, 0.693: Rs. 1,26,097.90\n0.423, 0.854: Rs. 3,78,293.70\n0.468, 0.683: Subtotal\n0.468, 0.849: Rs. 33,94,396.43\n0.489, 0.854: Rs. 3,39,439.64\n0.489, 0.690: Tax (10%)\n0.508, 0.672: Total\n0.509, 0.848: Rs. 37,33,836.07",
+ "output": {
+  "vendor_name": "Parikh Group",
+  "invoice_number": "760009",
+  "invoice_date": "2026-08-04",
+  "currency": "INR",
+  "subtotal": 3394396.43,
+  "tax": 339439.64,
+  "total": 3733836.07,
+  "line_items": [
+   {
+    "description": "Network switch 24-port",
+    "quantity": 1,
+    "unit_price": 19797.66,
+    "amount": 19797.66
+   },
+   {
+    "description": "Software license",
+    "quantity": 1,
+    "unit_price": 3682.67,
+    "amount": 3682.67
+   },
+   {
+    "description": "Backup storage 1TB",
+    "quantity": 10,
+    "unit_price": 147256.09,
+    "amount": 1472560.9
+   },
+   {
+    "description": "Copywriting",
+    "quantity": 1,
+    "unit_price": 1083584.42,
+    "amount": 1083584.42
+   },
+   {
+    "description": "Laptop stand",
+    "quantity": 1,
+    "unit_price": 30013.88,
+    "amount": 30013.88
+   },
+   {
+    "description": "Backup storage 1TB",
+    "quantity": 10,
+    "unit_price": 138168.92,
+    "amount": 1381689.2
+   },
+   {
+    "description": "Annual domain renewal",
+    "quantity": 3,
+    "unit_price": 126097.9,
+    "amount": 378293.7
+   }
+  ]
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 3452,
+ "output_tokens": 525,
+ "latency_s": 2.175,
+ "cost_usd": 0.006077
+}

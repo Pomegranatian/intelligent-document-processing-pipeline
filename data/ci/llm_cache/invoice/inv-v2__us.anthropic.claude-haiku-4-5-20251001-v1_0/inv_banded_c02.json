@@ -1,0 +1,34 @@
+{
+ "doc_id": "inv_banded_c02",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "inv-v2",
+ "input_text": "## Textract summary fields (type | label on page | value | confidence %)\n- ADDRESS | '' | 'Cruz-Watts\\n0576 Rebecca Squares | Jessicamouth, KS 68032' | 93\n- STREET | '' | '0576 Rebecca Squares' | 100\n- CITY | '' | 'Jessicamouth,' | 100\n- STATE | '' | 'KS' | 100\n- ZIP_CODE | '' | '68032' | 100\n- NAME | '' | 'Cruz-Watts' | 87\n- ADDRESS_BLOCK | '' | '0576 Rebecca Squares | Jessicamouth, KS 68032' | 92\n- NAME | 'Billed To' | 'Roberts, Arroyo and Torres' | 100\n- INVOICE_RECEIPT_DATE | 'Date:' | 'Jul 26, 2025' | 100\n- INVOICE_RECEIPT_ID | 'Invoice Number:' | 'INV-14717' | 100\n- RECEIVER_NAME | 'Billed To' | 'Roberts, Arroyo and Torres' | 100\n- SUBTOTAL | 'Sub Total' | '\u00a5280,162' | 100 | currency=JPY\n- TAX | 'Sales Tax (8%)' | '\u00a522,413' | 100 | currency=JPY\n- TOTAL | 'Total Due' | '\u00a5302,575' | 100 | currency=JPY\n- AMOUNT_DUE | 'Total Due' | '\u00a5302,575' | 100 | currency=JPY\n- VENDOR_ADDRESS | '' | 'Cruz-Watts\\n0576 Rebecca Squares | Jessicamouth, KS 68032' | 93\n- VENDOR_NAME | '' | 'Cruz-Watts' | 87\n- OTHER | 'Sales Tax' | '(8%)' | 100\n\n## Textract table rows\nrow 1: ITEM='Printer toner cartridge' | QUANTITY='7.5' | UNIT_PRICE='\u00a58,091' | PRICE='\u00a560,682' | raw row text: 'Printer toner cartridge 7.5 \u00a58,091 \u00a560,682'\nrow 2: ITEM='Server maintenance' | QUANTITY='12' | UNIT_PRICE='\u00a518,290' | PRICE='\u00a5219,480' | raw row text: 'Server maintenance 12 \u00a518,290 \u00a5219,480'\n\n## Page text, top to bottom (y, x, text). y is corrected for page tilt (measured slope +0.0000), so text in the same table row has nearly the same y.\n0.046, 0.152: Cruz-Watts\n0.054, 0.867: Invoice\n0.072, 0.320: Jessicamouth, KS 68032\n0.072, 0.142: 0576 Rebecca Squares\n0.073, 0.228: |\n0.149, 0.834: Invoice Number: INV-14717\n0.149, 0.097: Billed To\n0.168, 0.868: Date: Jul 26, 2025\n0.168, 0.172: Roberts, Arroyo and Torres\n0.225, 0.886: Line Total\n0.225, 0.734: Rate\n0.225, 0.091: Item\n0.226, 0.571: Quantity\n0.253, 0.593: 7.5\n0.254, 0.894: \u00a560,682\n0.254, 0.725: \u00a58,091\n0.254, 0.154: Printer toner cartridge\n0.281, 0.148: Server maintenance\n0.281, 0.595: 12\n0.281, 0.721: \u00a518,290\n0.281, 0.890: \u00a5219,480\n0.331, 0.672: Sub Total\n0.332, 0.890: \u00a5280,162\n0.352, 0.894: \u00a522,413\n0.352, 0.692: Sales Tax (8%)\n0.371, 0.677: Total Due\n0.372, 0.886: \u00a5302,575",
+ "output": {
+  "vendor_name": "Cruz-Watts",
+  "invoice_number": "INV-14717",
+  "invoice_date": "2025-07-26",
+  "currency": "JPY",
+  "subtotal": 280162,
+  "tax": 22413,
+  "total": 302575,
+  "line_items": [
+   {
+    "description": "Printer toner cartridge",
+    "quantity": 7.5,
+    "unit_price": 8091,
+    "amount": 60682
+   },
+   {
+    "description": "Server maintenance",
+    "quantity": 12,
+    "unit_price": 18290,
+    "amount": 219480
+   }
+  ]
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 2569,
+ "output_tokens": 269,
+ "latency_s": 1.207,
+ "cost_usd": 0.003914
+}

@@ -82,7 +82,7 @@ def p95(xs: list[float]) -> float | None:
 
 
 def run(approach: str, split: str, doc_type: str = "invoice", by: str | None = None,
-        allow_llm: bool = False, workers: int = 4) -> dict:
+        allow_llm: bool = False, workers: int = 4, results_dir=None) -> dict:
     splits = json.loads((DATA_DIR / "splits" / f"{doc_type}.json").read_text())
     ids = sorted(d for d, meta in splits.items() if split == "all" or meta["split"] == split)
     fn = APPROACHES[approach]
@@ -148,8 +148,8 @@ def run(approach: str, split: str, doc_type: str = "invoice", by: str | None = N
         })
     if by:
         summary[f"by_{by}"] = {k: aggregate(v) for k, v in sorted(groups.items())}
-    out = REPO_ROOT / "results" / f"{approach}_{split}.json"
-    out.parent.mkdir(exist_ok=True)
+    out = (results_dir or REPO_ROOT / "results") / f"{approach}_{split}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"summary": summary, "docs": details}, indent=2) + "\n")
     if missing:
         print(f"WARNING: {len(missing)} docs skipped, e.g. {missing[0][0]}: {missing[0][1]}")

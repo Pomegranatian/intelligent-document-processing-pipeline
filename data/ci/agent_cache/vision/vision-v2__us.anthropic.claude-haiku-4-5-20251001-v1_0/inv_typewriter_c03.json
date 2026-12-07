@@ -1,0 +1,33 @@
+{
+ "doc_id": "inv_typewriter_c03",
+ "vision_version": "vision-v2",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "reading": {
+  "vendor_name": "BRYANT PLC",
+  "invoice_number": "215834",
+  "invoice_date": "2025-06-30",
+  "line_items": [
+   {
+    "description": "ONBOARDING WORKSHOP",
+    "amount": 4905.02
+   },
+   {
+    "description": "USB-C DOCK",
+    "amount": 233.32
+   },
+   {
+    "description": "CUSTOM API INTEGRATION",
+    "amount": 2836.92
+   },
+   {
+    "description": "INSTALLATION LABOR",
+    "amount": 139.17
+   }
+  ],
+  "unclear_fields": []
+ },
+ "input_tokens": 2519,
+ "output_tokens": 232,
+ "latency_s": 2.025,
+ "cost_usd": 0.003679
+}

@@ -1,0 +1,37 @@
+{
+ "doc_id": "inv_classic_c04",
+ "vision_version": "vision-v2",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "reading": {
+  "vendor_name": "Fiebig GmbH",
+  "invoice_number": "D274-WX",
+  "invoice_date": "2025-11-03",
+  "line_items": [
+   {
+    "description": "Shipping and handling",
+    "amount": 416.52
+   },
+   {
+    "description": "Desk lamp",
+    "amount": 373.56
+   },
+   {
+    "description": "Shipping and handling",
+    "amount": 36.89
+   },
+   {
+    "description": "Market research survey",
+    "amount": 1595.5
+   },
+   {
+    "description": "Mobile app QA testing",
+    "amount": 3262.2
+   }
+  ],
+  "unclear_fields": []
+ },
+ "input_tokens": 2519,
+ "output_tokens": 259,
+ "latency_s": 1.881,
+ "cost_usd": 0.003814
+}

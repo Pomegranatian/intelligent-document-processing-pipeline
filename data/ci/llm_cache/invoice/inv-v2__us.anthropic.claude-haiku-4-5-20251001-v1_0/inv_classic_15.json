@@ -1,0 +1,58 @@
+{
+ "doc_id": "inv_classic_15",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "inv-v2",
+ "input_text": "## Textract summary fields (type | label on page | value | confidence %)\n- ADDRESS | 'Bill To:' | 'Flores-Fernandez\\n36231 Russell Plains\\nMP 55570\\nPerryborough,' | 100\n- STREET | '' | '36231 Russell Plains' | 100\n- CITY | '' | 'Perryborough,' | 100\n- STATE | '' | 'MP' | 100\n- ZIP_CODE | '' | '55570' | 100\n- NAME | '' | 'Flores-Fernandez' | 100\n- ADDRESS_BLOCK | '' | '36231 Russell Plains\\nMP 55570\\nPerryborough,' | 100\n- ADDRESS | '' | 'Dodson and Vance\\nLarson,\\n727 Green Gateway Suite 873\\nScottport, IA 36115' | 100\n- STREET | '' | '727 Green Gateway Suite 873' | 100\n- CITY | '' | 'Scottport,' | 100\n- STATE | '' | 'IA' | 100\n- ZIP_CODE | '' | '36115' | 100\n- ADDRESS_BLOCK | '' | '727 Green Gateway Suite 873\\nScottport, IA 36115' | 100\n- NAME | '' | 'Dodson and Vance' | 99\n- INVOICE_RECEIPT_DATE | 'Invoice Date:' | '21.07.2025' | 100\n- INVOICE_RECEIPT_ID | 'Invoice #:' | 'A-2025-8446' | 100\n- RECEIVER_ADDRESS | 'Bill To:' | 'Flores-Fernandez\\n36231 Russell Plains\\nMP 55570\\nPerryborough,' | 100\n- RECEIVER_NAME | '' | 'Flores-Fernandez' | 100\n- SUBTOTAL | 'Subtotal' | '15,208.03' | 100\n- TAX | 'Tax (5%)' | '760.40' | 100\n- TOTAL | 'Total' | '15,968.43' | 100\n- VENDOR_ADDRESS | '' | 'Dodson and Vance\\nLarson,\\n727 Green Gateway Suite 873\\nScottport, IA 36115' | 100\n- VENDOR_NAME | '' | 'Dodson and Vance' | 99\n\n## Textract table rows\nrow 1: ITEM='USB-C dock' | QUANTITY='2.5' | UNIT_PRICE='232.42' | PRICE='581.05' | raw row text: 'USB-C dock 581.05\\n232.42\\n2.5'\nrow 2: ITEM='Database tuning' | QUANTITY='2.5' | UNIT_PRICE='103.28' | PRICE='258.20' | raw row text: 'Database tuning 258.20\\n103.28\\n2.5'\nrow 3: ITEM='Office chair' | QUANTITY='12' | UNIT_PRICE='198.07' | PRICE='2,376.84' | raw row text: 'Office chair 2,376.84\\n198.07\\n12\\n1TB'\nrow 4: ITEM='1TB\\nBackup storage' | QUANTITY='2' | UNIT_PRICE='257.19' | PRICE='514.38' | raw row text: '1TB\\nBackup storage 514.38\\n257.19\\n2'\nrow 5: ITEM='Desk lamp\\nPrinter toner cartridge' | QUANTITY='5' | UNIT_PRICE='2,066.84' | PRICE='10,334.20' | raw row text: 'Desk lamp 10,334.20\\n2,066.84\\n5\\nPrinter toner cartridge'\n\n## Page text, top to bottom (y, x, text). y is corrected for page tilt (measured slope -0.0365), so text in the same table row has nearly the same y.\n0.088, 0.831: INVOICE\n0.089, 0.251: Larson, Dodson and Vance\n0.112, 0.162: 727 Green Gateway Suite 873\n0.114, 0.802: Invoice #: A-2025-8446\n0.128, 0.127: Scottport, IA 36115\n0.132, 0.797: Invoice Date: 21.07.2025\n0.180, 0.095: Bill To:\n0.197, 0.134: Flores-Fernandez\n0.214, 0.146: 36231 Russell Plains\n0.232, 0.162: Perryborough, MP 55570\n0.281, 0.698: Unit Price\n0.281, 0.865: Amount\n0.282, 0.119: Description\n0.282, 0.560: Qty\n0.303, 0.570: 4\n0.303, 0.712: 285.84\n0.303, 0.120: USB-C dock\n0.304, 0.866: 1,143.36\n0.326, 0.714: 232.42\n0.326, 0.874: 581.05\n0.327, 0.564: 2.5\n0.327, 0.136: Database tuning\n0.349, 0.716: 103.28\n0.349, 0.566: 2.5\n0.349, 0.875: 258.20\n0.350, 0.119: Office chair\n0.372, 0.717: 198.07\n0.372, 0.570: 12\n0.372, 0.870: 2,376.84\n0.373, 0.153: Backup storage 1TB\n0.395, 0.575: 2\n0.395, 0.718: 257.19\n0.395, 0.878: 514.38\n0.396, 0.120: Desk lamp\n0.417, 0.577: 5\n0.418, 0.161: Printer toner cartridge\n0.418, 0.713: 2,066.84\n0.418, 0.869: 10,334.20\n0.463, 0.680: Subtotal\n0.463, 0.871: 15,208.03\n0.483, 0.883: 760.40\n0.483, 0.684: Tax (5%)\n0.503, 0.671: Total\n0.504, 0.874: 15,968.43",
+ "output": {
+  "vendor_name": "Dodson and Vance",
+  "invoice_number": "A-2025-8446",
+  "invoice_date": "2025-07-21",
+  "currency": null,
+  "subtotal": 15208.03,
+  "tax": 760.4,
+  "total": 15968.43,
+  "line_items": [
+   {
+    "description": "USB-C dock",
+    "quantity": 4,
+    "unit_price": 285.84,
+    "amount": 1143.36
+   },
+   {
+    "description": "Database tuning",
+    "quantity": 2.5,
+    "unit_price": 103.28,
+    "amount": 258.2
+   },
+   {
+    "description": "Office chair",
+    "quantity": 12,
+    "unit_price": 198.07,
+    "amount": 2376.84
+   },
+   {
+    "description": "Backup storage 1TB",
+    "quantity": 2,
+    "unit_price": 257.19,
+    "amount": 514.38
+   },
+   {
+    "description": "Desk lamp",
+    "quantity": 5,
+    "unit_price": 2066.84,
+    "amount": 10334.2
+   },
+   {
+    "description": "Printer toner cartridge",
+    "quantity": null,
+    "unit_price": null,
+    "amount": null
+   }
+  ]
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 3135,
+ "output_tokens": 463,
+ "latency_s": 1.86,
+ "cost_usd": 0.00545
+}

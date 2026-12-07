@@ -1,0 +1,74 @@
+{
+  "inv_banded_02": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_banded_07": {
+    "template": "banded",
+    "degraded": true,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_banded_c02": {
+    "template": "banded",
+    "degraded": false,
+    "currency": "JPY",
+    "split": "dev"
+  },
+  "inv_classic_02": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_classic_07": {
+    "template": "classic",
+    "degraded": true,
+    "currency": "USD",
+    "split": "dev"
+  },
+  "inv_classic_15": {
+    "template": "classic",
+    "degraded": true,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_classic_c02": {
+    "template": "classic",
+    "degraded": false,
+    "currency": "INR",
+    "split": "dev"
+  },
+  "inv_classic_c04": {
+    "template": "classic",
+    "degraded": true,
+    "currency": "EUR",
+    "split": "dev"
+  },
+  "inv_typewriter_02": {
+    "template": "typewriter",
+    "degraded": true,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_05": {
+    "template": "typewriter",
+    "degraded": false,
+    "currency": "none",
+    "split": "dev"
+  },
+  "inv_typewriter_c02": {
+    "template": "typewriter",
+    "degraded": true,
+    "currency": "EUR",
+    "split": "dev"
+  },
+  "inv_typewriter_c03": {
+    "template": "typewriter",
+    "degraded": true,
+    "currency": "GBP",
+    "split": "dev"
+  }
+}

@@ -1,0 +1,80 @@
+{
+ "doc_id": "inv_classic_c02",
+ "attempt": 1,
+ "agent_version": "agent-v2",
+ "failures_in": [
+  {
+   "check": "lines_sum_subtotal",
+   "field": "line_items",
+   "message": "line item amounts sum to 4,369,622.43, but subtotal is 3,394,396.43 (difference 975,226.00)"
+  },
+  {
+   "check": "not_on_page",
+   "field": "line_items[4]",
+   "message": "line 4 unit_price 1.08358e+06 does not appear on the page"
+  },
+  {
+   "check": "not_on_page",
+   "field": "line_items[4]",
+   "message": "line 4 amount 1.08358e+06 does not appear on the page"
+  }
+ ],
+ "action": "submit_corrected_invoice",
+ "tool_input": {
+  "vendor_name": "Parikh Group",
+  "invoice_number": "760009",
+  "invoice_date": "2026-08-04",
+  "currency": "INR",
+  "subtotal": 3394396.43,
+  "tax": 339439.64,
+  "total": 3733836.07,
+  "line_items": [
+   {
+    "description": "Network switch 24-port",
+    "quantity": 1,
+    "unit_price": 19797.66,
+    "amount": 19797.66
+   },
+   {
+    "description": "Software license",
+    "quantity": 1,
+    "unit_price": 3682.67,
+    "amount": 3682.67
+   },
+   {
+    "description": "Backup storage 1TB",
+    "quantity": 10,
+    "unit_price": 147256.09,
+    "amount": 1472560.9
+   },
+   {
+    "description": "Copywriting",
+    "quantity": 1,
+    "unit_price": 108358.42,
+    "amount": 108358.42
+   },
+   {
+    "description": "Laptop stand",
+    "quantity": 1,
+    "unit_price": 30013.88,
+    "amount": 30013.88
+   },
+   {
+    "description": "Backup storage 1TB",
+    "quantity": 10,
+    "unit_price": 138168.92,
+    "amount": 1381689.2
+   },
+   {
+    "description": "Annual domain renewal",
+    "quantity": 3,
+    "unit_price": 126097.9,
+    "amount": 378293.7
+   }
+  ]
+ },
+ "input_tokens": 3717,
+ "output_tokens": 531,
+ "latency_s": 2.241,
+ "cost_usd": 0.006372
+}

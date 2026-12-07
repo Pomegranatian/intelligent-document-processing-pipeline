@@ -1,0 +1,52 @@
+{
+ "doc_id": "inv_classic_02",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "inv-v2",
+ "input_text": "## Textract summary fields (type | label on page | value | confidence %)\n- ADDRESS | 'Bill To:' | 'James Group\\n55341 Amanda Gardens Apt. 764\\nLake Mark, WI 07832' | 100\n- STREET | '' | '55341 Amanda Gardens Apt. 764' | 100\n- CITY | '' | 'Lake Mark,' | 100\n- STATE | '' | 'WI' | 100\n- ZIP_CODE | '' | '07832' | 100\n- NAME | '' | 'James Group' | 100\n- ADDRESS_BLOCK | '' | '55341 Amanda Gardens Apt. 764\\nLake Mark, WI 07832' | 100\n- ADDRESS | '' | 'Blair PLC\\n1849 Ray Squares\\nNorth Donnaport, CO 31013' | 100\n- CITY | '' | 'North Donnaport,' | 98\n- STATE | '' | 'CO' | 97\n- ZIP_CODE | '' | '31013' | 100\n- NAME | '' | 'Blair PLC' | 88\n- ADDRESS_BLOCK | '' | 'North Donnaport, CO 31013' | 98\n- INVOICE_RECEIPT_DATE | 'Invoice Date:' | '15.12.2025' | 100\n- INVOICE_RECEIPT_ID | 'Invoice #:' | 'A-2025-3433' | 100\n- RECEIVER_ADDRESS | 'Bill To:' | 'James Group\\n55341 Amanda Gardens Apt. 764\\nLake Mark, WI 07832' | 100\n- RECEIVER_NAME | '' | 'James Group' | 100\n- SUBTOTAL | 'Subtotal' | '11,722.58' | 100\n- TAX | 'Tax (8%)' | '937.81' | 100\n- TOTAL | 'Total' | '12,660.39' | 100\n- VENDOR_ADDRESS | '' | 'Blair PLC\\n1849 Ray Squares\\nNorth Donnaport, CO 31013' | 100\n- VENDOR_NAME | '' | 'Blair PLC' | 88\n\n## Textract table rows\nrow 1: ITEM='Laptop stand' | QUANTITY='1' | UNIT_PRICE='319.59' | PRICE='319.59' | raw row text: 'Laptop stand 1 319.59 319.59'\nrow 2: ITEM='HDMI cable 2m' | QUANTITY='3' | UNIT_PRICE='2,094.97' | PRICE='6,284.91' | raw row text: 'HDMI cable 2m 3 2,094.97 6,284.91'\nrow 3: ITEM='SSL certificate' | QUANTITY='10' | UNIT_PRICE='373.58' | PRICE='3,735.80' | raw row text: 'SSL certificate 10 373.58 3,735.80'\nrow 4: ITEM='Onboarding workshop' | QUANTITY='12' | UNIT_PRICE='83.65' | PRICE='1,003.80' | raw row text: 'Onboarding workshop 12 83.65 1,003.80'\nrow 5: ITEM='Printer toner cartridge' | QUANTITY='2' | UNIT_PRICE='189.24' | PRICE='378.48' | raw row text: 'Printer toner cartridge 2 189.24 378.48'\n\n## Page text, top to bottom (y, x, text). y is corrected for page tilt (measured slope +0.0000), so text in the same table row has nearly the same y.\n0.070, 0.154: Blair PLC\n0.071, 0.858: INVOICE\n0.095, 0.149: 1849 Ray Squares\n0.096, 0.827: Invoice #: A-2025-3433\n0.110, 0.180: North Donnaport, CO 31013\n0.114, 0.821: Invoice Date: 15.12.2025\n0.162, 0.115: Bill To:\n0.181, 0.137: James Group\n0.197, 0.210: 55341 Amanda Gardens Apt. 764\n0.213, 0.165: Lake Mark, WI 07832\n0.263, 0.713: Unit Price\n0.263, 0.880: Amount\n0.264, 0.133: Description\n0.264, 0.574: Qty\n0.286, 0.583: 1\n0.286, 0.886: 319.59\n0.286, 0.726: 319.59\n0.287, 0.135: Laptop stand\n0.308, 0.144: HDMI cable 2m\n0.308, 0.583: 3\n0.309, 0.719: 2,094.97\n0.309, 0.878: 6,284.91\n0.331, 0.140: SSL certificate\n0.331, 0.579: 10\n0.331, 0.726: 373.58\n0.332, 0.879: 3,735.80\n0.354, 0.579: 12\n0.354, 0.731: 83.65\n0.355, 0.880: 1,003.80\n0.355, 0.167: Onboarding workshop\n0.377, 0.583: 2\n0.377, 0.727: 189.24\n0.377, 0.886: 378.48\n0.378, 0.167: Printer toner cartridge\n0.422, 0.683: Subtotal\n0.423, 0.875: 11,722.58\n0.442, 0.885: 937.81\n0.443, 0.686: Tax (8%)\n0.462, 0.672: Total\n0.463, 0.875: 12,660.39",
+ "output": {
+  "vendor_name": "Blair PLC",
+  "invoice_number": "A-2025-3433",
+  "invoice_date": "2025-12-15",
+  "currency": null,
+  "subtotal": 11722.58,
+  "tax": 937.81,
+  "total": 12660.39,
+  "line_items": [
+   {
+    "description": "Laptop stand",
+    "quantity": 1,
+    "unit_price": 319.59,
+    "amount": 319.59
+   },
+   {
+    "description": "HDMI cable 2m",
+    "quantity": 3,
+    "unit_price": 2094.97,
+    "amount": 6284.91
+   },
+   {
+    "description": "SSL certificate",
+    "quantity": 10,
+    "unit_price": 373.58,
+    "amount": 3735.8
+   },
+   {
+    "description": "Onboarding workshop",
+    "quantity": 12,
+    "unit_price": 83.65,
+    "amount": 1003.8
+   },
+   {
+    "description": "Printer toner cartridge",
+    "quantity": 2,
+    "unit_price": 189.24,
+    "amount": 378.48
+   }
+  ]
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 2997,
+ "output_tokens": 421,
+ "latency_s": 1.619,
+ "cost_usd": 0.005102
+}

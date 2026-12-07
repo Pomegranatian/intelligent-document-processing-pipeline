@@ -1,0 +1,57 @@
+{
+ "doc_id": "inv_typewriter_c02",
+ "vision_version": "vision-v2",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "reading": {
+  "vendor_name": "M\u00d6CHLICHEN ROSENOW GBR",
+  "invoice_number": "D187-US",
+  "invoice_date": "2025-11-13",
+  "line_items": [
+   {
+    "description": "DATA MIGRATION",
+    "amount": 9705.75
+   },
+   {
+    "description": "PRINTER TONER CARTRIDGE",
+    "amount": 429.75
+   },
+   {
+    "description": "OFFICE CHAIR",
+    "amount": 1146.88
+   },
+   {
+    "description": "NETWORK SWITCH 24-PORT",
+    "amount": 42.77
+   },
+   {
+    "description": "SSL CERTIFICATE",
+    "amount": 1806.6
+   },
+   {
+    "description": "DESK LAMP",
+    "amount": 161.51
+   },
+   {
+    "description": "SERVER MAINTENANCE",
+    "amount": 815.4
+   },
+   {
+    "description": "SSL CERTIFICATE",
+    "amount": 38.81
+   },
+   {
+    "description": "COPYWRITING",
+    "amount": 78.22
+   },
+   {
+    "description": "LAPTOP STAND",
+    "amount": 2417.78
+   }
+  ],
+  "unclear_fields": []
+ },
+ "input_tokens": 2519,
+ "output_tokens": 328,
+ "latency_s": 2.616,
+ "cost_usd": 0.004159
+}

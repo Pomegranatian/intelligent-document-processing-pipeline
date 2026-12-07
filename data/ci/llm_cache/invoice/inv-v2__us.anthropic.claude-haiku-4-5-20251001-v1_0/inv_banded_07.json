@@ -1,0 +1,46 @@
+{
+ "doc_id": "inv_banded_07",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "inv-v2",
+ "input_text": "## Textract summary fields (type | label on page | value | confidence %)\n- ADDRESS | '' | 'Bryan, Smith and Booth\\n0385 Garrett Trace Apt. 348 I West Samuel, UT 64033' | 98\n- STREET | '' | '0385 Garrett Trace Apt. 348' | 100\n- CITY | '' | 'West Samuel,' | 100\n- STATE | '' | 'UT' | 100\n- ZIP_CODE | '' | '64033' | 100\n- NAME | '' | 'Bryan, Smith and Booth' | 88\n- ADDRESS_BLOCK | '' | '0385 Garrett Trace Apt. 348 I West Samuel, UT 64033' | 97\n- NAME | 'Billed To' | 'Johnson Ltd' | 100\n- INVOICE_RECEIPT_DATE | 'Date:' | '03/29/2025' | 100\n- INVOICE_RECEIPT_ID | 'Invoice Number:' | 'INV-63545' | 100\n- RECEIVER_NAME | 'Billed To' | 'Johnson Ltd' | 100\n- SUBTOTAL | 'Sub Total' | 'USD 12,086.60' | 100 | currency=USD\n- TAX | 'Sales Tax (6%)' | 'USD 725.20' | 100 | currency=USD\n- TOTAL | 'Total Due' | 'USD 12,811.80' | 100 | currency=USD\n- AMOUNT_DUE | 'Total Due' | 'USD 12,811.80' | 100 | currency=USD\n- VENDOR_ADDRESS | '' | 'Bryan, Smith and Booth\\n0385 Garrett Trace Apt. 348 I West Samuel, UT 64033' | 98\n- VENDOR_NAME | '' | 'Bryan, Smith and Booth' | 88\n- OTHER | 'Sales Tax' | '(6%)' | 100\n\n## Textract table rows\nrow 1: ITEM='Logo design' | QUANTITY='1' | UNIT_PRICE='USD 1,651.87' | PRICE='USD 1,651.87' | raw row text: 'Logo design\\n1 USD 1,651.87 USD 1,651.87'\nrow 2: ITEM='Paper (case of 10 reams)' | QUANTITY='10' | UNIT_PRICE='USD 1,024.44' | PRICE='USD 10,244.40' | raw row text: 'Paper (case of 10 reams)\\n10 USD 1,024.44 USD 10,244.40'\nrow 3: ITEM='Security audit' | QUANTITY='2' | UNIT_PRICE='USD 35.84' | PRICE='USD 71.68' | raw row text: 'Security audit\\n2 USD 35.84 USD 71.68'\nrow 4: ITEM='Data migration' | QUANTITY='7.5' | UNIT_PRICE='USD 15.82' | PRICE='USD 118.65' | raw row text: 'Data migration\\n7.5 USD 15.82 USD 118.65'\n\n## Page text, top to bottom (y, x, text). y is corrected for page tilt (measured slope +0.0160), so text in the same table row has nearly the same y.\n0.039, 0.264: Bryan, Smith and Booth\n0.047, 0.880: Invoice\n0.063, 0.258: 0385 Garrett Trace Apt. 348 I West Samuel, UT 64033\n0.140, 0.107: Billed To\n0.141, 0.844: Invoice Number: INV-63545\n0.159, 0.123: Johnson Ltd\n0.160, 0.881: Date: 03/29/2025\n0.216, 0.099: Item\n0.217, 0.741: Rate\n0.217, 0.894: Line Total\n0.218, 0.579: Quantity\n0.245, 0.606: 1\n0.245, 0.707: USD 1,651.87\n0.245, 0.126: Logo design\n0.245, 0.880: USD 1,651.87\n0.272, 0.602: 10\n0.273, 0.706: USD 1,024.44\n0.273, 0.173: Paper (case of 10 reams)\n0.273, 0.875: USD 10,244.40\n0.300, 0.605: 2\n0.300, 0.717: USD 35.84\n0.301, 0.890: USD 71.68\n0.301, 0.130: Security audit\n0.328, 0.597: 7.5\n0.328, 0.716: USD 15.82\n0.329, 0.885: USD 118.65\n0.329, 0.133: Data migration\n0.379, 0.675: Sub Total\n0.379, 0.872: USD 12,086.60\n0.399, 0.883: USD 725.20\n0.400, 0.695: Sales Tax (6%)\n0.419, 0.680: Total Due\n0.420, 0.865: USD 12,811.80",
+ "output": {
+  "vendor_name": "Bryan, Smith and Booth",
+  "invoice_number": "INV-63545",
+  "invoice_date": "2025-03-29",
+  "currency": "USD",
+  "subtotal": 12086.6,
+  "tax": 725.2,
+  "total": 12811.8,
+  "line_items": [
+   {
+    "description": "Logo design",
+    "quantity": 1,
+    "unit_price": 1651.87,
+    "amount": 1651.87
+   },
+   {
+    "description": "Paper (case of 10 reams)",
+    "quantity": 10,
+    "unit_price": 1024.44,
+    "amount": 10244.4
+   },
+   {
+    "description": "Security audit",
+    "quantity": 2,
+    "unit_price": 35.84,
+    "amount": 71.68
+   },
+   {
+    "description": "Data migration",
+    "quantity": 7.5,
+    "unit_price": 15.82,
+    "amount": 118.65
+   }
+  ]
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 2832,
+ "output_tokens": 374,
+ "latency_s": 1.555,
+ "cost_usd": 0.004702
+}

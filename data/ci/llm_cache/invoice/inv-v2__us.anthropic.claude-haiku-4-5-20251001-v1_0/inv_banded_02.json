@@ -1,0 +1,28 @@
+{
+ "doc_id": "inv_banded_02",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "inv-v2",
+ "input_text": "## Textract summary fields (type | label on page | value | confidence %)\n- ADDRESS | '' | 'Vaughan, Miller and Cortez\\n377 Mcguire Course Suite 363 I Elizabethstad, NJ 73045' | 93\n- STREET | '' | '377 Mcguire Course Suite 363' | 100\n- CITY | '' | 'Elizabethstad,' | 100\n- STATE | '' | 'NJ' | 100\n- ZIP_CODE | '' | '73045' | 100\n- NAME | '' | 'Vaughan, Miller and Cortez' | 99\n- ADDRESS_BLOCK | '' | '377 Mcguire Course Suite 363 I Elizabethstad, NJ 73045' | 89\n- NAME | 'Billed To' | 'Cooper, Barajas and Pierce' | 100\n- INVOICE_RECEIPT_DATE | 'Date:' | '21.04.2025' | 100\n- INVOICE_RECEIPT_ID | 'Invoice Number:' | '206851' | 100\n- RECEIVER_NAME | 'Billed To' | 'Cooper, Barajas and Pierce' | 100\n- SUBTOTAL | 'Sub Total' | '2,376.28' | 100\n- TAX | 'Sales Tax (5%)' | '118.81' | 100\n- TOTAL | 'Total Due' | '2,495.09' | 100\n- AMOUNT_DUE | 'Total Due' | '2,495.09' | 100\n- VENDOR_ADDRESS | '' | 'Vaughan, Miller and Cortez\\n377 Mcguire Course Suite 363 I Elizabethstad, NJ 73045' | 93\n- VENDOR_NAME | '' | 'Vaughan, Miller and Cortez' | 99\n- OTHER | 'Sales Tax' | '(5%)' | 100\n\n## Textract table rows\nrow 1: ITEM='Network switch 24-port' | QUANTITY='2' | UNIT_PRICE='1,188.14' | PRICE='2,376.28' | raw row text: 'Network switch 24-port 2 1,188.14 2,376.28'\n\n## Page text, top to bottom (y, x, text). y is corrected for page tilt (measured slope -0.0005), so text in the same table row has nearly the same y.\n0.049, 0.274: Vaughan, Miller and Cortez\n0.055, 0.868: Invoice\n0.072, 0.364: Elizabethstad, NJ 73045\n0.073, 0.274: I\n0.073, 0.164: 377 Mcguire Course Suite 363\n0.149, 0.097: Billed To\n0.150, 0.845: Invoice Number: 206851\n0.168, 0.872: Date: 21.04.2025\n0.168, 0.171: Cooper, Barajas and Pierce\n0.225, 0.886: Line Total\n0.225, 0.092: Item\n0.225, 0.734: Rate\n0.226, 0.571: Quantity\n0.253, 0.600: 2\n0.254, 0.720: 1,188.14\n0.254, 0.893: 2,376.28\n0.254, 0.158: Network switch 24-port\n0.304, 0.672: Sub Total\n0.305, 0.893: 2,376.28\n0.324, 0.899: 118.81\n0.325, 0.693: Sales Tax (5%)\n0.343, 0.677: Total Due\n0.345, 0.889: 2,495.09",
+ "output": {
+  "vendor_name": "Vaughan, Miller and Cortez",
+  "invoice_number": "206851",
+  "invoice_date": "2025-04-21",
+  "currency": null,
+  "subtotal": 2376.28,
+  "tax": 118.81,
+  "total": 2495.09,
+  "line_items": [
+   {
+    "description": "Network switch 24-port",
+    "quantity": 2,
+    "unit_price": 1188.14,
+    "amount": 2376.28
+   }
+  ]
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 2451,
+ "output_tokens": 221,
+ "latency_s": 1.47,
+ "cost_usd": 0.003556
+}

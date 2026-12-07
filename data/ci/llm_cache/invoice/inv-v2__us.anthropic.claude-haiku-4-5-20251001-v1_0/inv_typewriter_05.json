@@ -1,0 +1,82 @@
+{
+ "doc_id": "inv_typewriter_05",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "inv-v2",
+ "input_text": "## Textract summary fields (type | label on page | value | confidence %)\n- ADDRESS | '' | 'WILLIAMS LTD\\n8892 WATSON HAVEN SUITE 659\\nPORT CRYSTALMOUTH, CA 43714' | 100\n- STREET | '' | '8892 WATSON HAVEN SUITE 659' | 100\n- CITY | '' | 'PORT CRYSTALMOUTH,' | 100\n- STATE | '' | 'CA' | 100\n- ZIP_CODE | '' | '43714' | 100\n- NAME | '' | 'WILLIAMS LTD' | 100\n- ADDRESS_BLOCK | '' | '8892 WATSON HAVEN SUITE 659\\nPORT CRYSTALMOUTH, CA 43714' | 100\n- NAME | 'SOLD TO:' | 'GRANT GROUP' | 100\n- INVOICE_RECEIPT_DATE | 'DATE:' | 'Aug 02, 2026' | 100\n- INVOICE_RECEIPT_ID | 'BILL NO.' | 'A-2026-9875' | 100\n- RECEIVER_NAME | 'SOLD TO:' | 'GRANT GROUP' | 100\n- SUBTOTAL | 'NET AMOUNT' | '26,607.62' | 100\n- TAX | 'TAX 7%' | '1,862.53' | 100\n- TOTAL | 'AMOUNT DUE' | '28,470.15' | 100\n- AMOUNT_DUE | 'AMOUNT DUE' | '28,470.15' | 100\n- VENDOR_ADDRESS | '' | 'WILLIAMS LTD\\n8892 WATSON HAVEN SUITE 659\\nPORT CRYSTALMOUTH, CA 43714' | 100\n- VENDOR_NAME | '' | 'WILLIAMS LTD' | 100\n\n## Textract table rows\nrow 1: QUANTITY='3' | ITEM='MOBILE APP QA TESTING' | UNIT_PRICE='52.40' | PRICE='157.20' | raw row text: '3 MOBILE APP QA TESTING 52.40 157.20'\nrow 2: QUANTITY='5' | ITEM='DATA MIGRATION' | UNIT_PRICE='330.75' | PRICE='1,653.75' | raw row text: '5 DATA MIGRATION 330.75 1,653.75'\nrow 3: QUANTITY='2' | ITEM='DATA MIGRATION' | UNIT_PRICE='72.79' | PRICE='145.58' | raw row text: '2 DATA MIGRATION 72.79 145.58'\nrow 4: QUANTITY='7.5' | ITEM='CUSTOM API INTEGRATION' | UNIT_PRICE='1,691.52' | PRICE='12,686.40' | raw row text: '7.5 CUSTOM API INTEGRATION 1,691.52 12,686.40'\nrow 5: QUANTITY='5' | ITEM='DESK LAMP' | UNIT_PRICE='36.50' | PRICE='182.50' | raw row text: '5 DESK LAMP 36.50 182.50'\nrow 6: QUANTITY='12' | ITEM='SOFTWARE LICENSE' | UNIT_PRICE='40.50' | PRICE='486.00' | raw row text: '12 SOFTWARE LICENSE 40.50 486.00'\nrow 7: QUANTITY='5' | ITEM='ONBOARDING WORKSHOP' | UNIT_PRICE='1,121.22' | PRICE='5,606.10' | raw row text: '5 ONBOARDING WORKSHOP 1,121.22 5,606.10'\nrow 8: QUANTITY='10' | ITEM='PRINTER TONER CARTRIDGE' | UNIT_PRICE='73.31' | PRICE='733.10' | raw row text: '10 PRINTER TONER CARTRIDGE 73.31 733.10'\nrow 9: QUANTITY='3' | ITEM='SOFTWARE LICENSE' | UNIT_PRICE='156.18' | PRICE='468.54' | raw row text: '3 SOFTWARE LICENSE 156.18 468.54'\nrow 10: QUANTITY='7.5' | ITEM='CUSTOM API INTEGRATION' | UNIT_PRICE='598.46' | PRICE='4,488.45' | raw row text: '7.5 CUSTOM API INTEGRATION 598.46 4,488.45'\n\n## Page text, top to bottom (y, x, text). y is corrected for page tilt (measured slope +0.0000), so text in the same table row has nearly the same y.\n0.061, 0.499: WILLIAMS LTD\n0.082, 0.500: 8892 WATSON HAVEN SUITE 659\n0.097, 0.499: PORT CRYSTALMOUTH, CA 43714\n0.142, 0.186: BILL NO. A-2026-9875\n0.143, 0.823: DATE: Aug 02, 2026\n0.163, 0.186: SOLD TO: GRANT GROUP\n0.221, 0.887: TOTAL\n0.221, 0.743: PRICE\n0.221, 0.189: QTY DESCRIPTION\n0.251, 0.743: 52.40\n0.251, 0.132: 3\n0.251, 0.882: 157.20\n0.252, 0.266: MOBILE APP QA TESTING\n0.271, 0.214: 5 DATA MIGRATION\n0.271, 0.738: 330.75\n0.271, 0.872: 1,653.75\n0.291, 0.214: 2 DATA MIGRATION\n0.291, 0.882: 145.58\n0.291, 0.743: 72.79\n0.312, 0.122: 7.5\n0.312, 0.271: CUSTOM API INTEGRATION\n0.312, 0.729: 1,691.52\n0.312, 0.868: 12,686.40\n0.332, 0.743: 36.50\n0.332, 0.882: 182.50\n0.332, 0.132: 5\n0.332, 0.207: DESK LAMP\n0.352, 0.127: 12\n0.352, 0.882: 486.00\n0.352, 0.743: 40.50\n0.352, 0.242: SOFTWARE LICENSE\n0.372, 0.132: 5\n0.372, 0.256: ONBOARDING WORKSHOP\n0.373, 0.872: 5,606.10\n0.373, 0.729: 1,121.22\n0.392, 0.743: 73.31\n0.392, 0.882: 733.10\n0.392, 0.253: 10 PRINTER TONER CARTRIDGE\n0.412, 0.882: 468.54\n0.412, 0.738: 156.18\n0.413, 0.132: 3\n0.413, 0.242: SOFTWARE LICENSE\n0.433, 0.122: 7.5\n0.433, 0.738: 598.46\n0.433, 0.271: CUSTOM API INTEGRATION\n0.433, 0.872: 4,488.45\n0.473, 0.637: NET AMOUNT\n0.473, 0.868: 26,607.62\n0.492, 0.617: TAX 7%\n0.493, 0.872: 1,862.53\n0.511, 0.868: 28,470.15\n0.511, 0.637: AMOUNT DUE",
+ "output": {
+  "vendor_name": "WILLIAMS LTD",
+  "invoice_number": "A-2026-9875",
+  "invoice_date": "2026-08-02",
+  "currency": "USD",
+  "subtotal": 26607.62,
+  "tax": 1862.53,
+  "total": 28470.15,
+  "line_items": [
+   {
+    "description": "MOBILE APP QA TESTING",
+    "quantity": 3,
+    "unit_price": 52.4,
+    "amount": 157.2
+   },
+   {
+    "description": "DATA MIGRATION",
+    "quantity": 5,
+    "unit_price": 330.75,
+    "amount": 1653.75
+   },
+   {
+    "description": "DATA MIGRATION",
+    "quantity": 2,
+    "unit_price": 72.79,
+    "amount": 145.58
+   },
+   {
+    "description": "CUSTOM API INTEGRATION",
+    "quantity": 7.5,
+    "unit_price": 1691.52,
+    "amount": 12686.4
+   },
+   {
+    "description": "DESK LAMP",
+    "quantity": 5,
+    "unit_price": 36.5,
+    "amount": 182.5
+   },
+   {
+    "description": "SOFTWARE LICENSE",
+    "quantity": 12,
+    "unit_price": 40.5,
+    "amount": 486.0
+   },
+   {
+    "description": "ONBOARDING WORKSHOP",
+    "quantity": 5,
+    "unit_price": 1121.22,
+    "amount": 5606.1
+   },
+   {
+    "description": "PRINTER TONER CARTRIDGE",
+    "quantity": 10,
+    "unit_price": 73.31,
+    "amount": 733.1
+   },
+   {
+    "description": "SOFTWARE LICENSE",
+    "quantity": 3,
+    "unit_price": 156.18,
+    "amount": 468.54
+   },
+   {
+    "description": "CUSTOM API INTEGRATION",
+    "quantity": 7.5,
+    "unit_price": 598.46,
+    "amount": 4488.45
+   }
+  ]
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 3427,
+ "output_tokens": 662,
+ "latency_s": 2.477,
+ "cost_usd": 0.006737
+}

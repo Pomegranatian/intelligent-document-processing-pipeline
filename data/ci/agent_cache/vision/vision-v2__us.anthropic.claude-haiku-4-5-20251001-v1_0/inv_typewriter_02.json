@@ -1,0 +1,59 @@
+{
+ "doc_id": "inv_typewriter_02",
+ "vision_version": "vision-v2",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "reading": {
+  "vendor_name": "JIMENEZ GROUP",
+  "invoice_number": "514463",
+  "invoice_date": "2025-04-17",
+  "line_items": [
+   {
+    "description": "ANNUAL DOMAIN RENEWAL",
+    "amount": null
+   },
+   {
+    "description": "CLOUD HOSTING (MONTHLY)",
+    "amount": 159.1
+   },
+   {
+    "description": "SERVER MAINTENANCE",
+    "amount": 3192.9
+   },
+   {
+    "description": "27IN MONITOR",
+    "amount": 672.36
+   },
+   {
+    "description": "ONBOARDING WORKSHOP",
+    "amount": 116.72
+   },
+   {
+    "description": "SSL CERTIFICATE",
+    "amount": 489.72
+   },
+   {
+    "description": "SOFTWARE LICENSE",
+    "amount": 84.28
+   },
+   {
+    "description": "DESK LAMP",
+    "amount": 88.82
+   },
+   {
+    "description": "USB-C DOCK",
+    "amount": 270.06
+   },
+   {
+    "description": "TRAINING SESSION",
+    "amount": 208.05
+   }
+  ],
+  "unclear_fields": [
+   "ANNUAL DOMAIN RENEWAL total amount"
+  ]
+ },
+ "input_tokens": 2519,
+ "output_tokens": 393,
+ "latency_s": 2.334,
+ "cost_usd": 0.004484
+}

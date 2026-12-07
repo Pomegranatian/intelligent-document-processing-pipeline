@@ -17,10 +17,10 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 
-# Data: raw docs and full Textract cache are regenerable; only the CI subset is committed
+# Data: raw docs and full caches are regenerable and stay local.
+# The CI subset in data/ci/ (12 dev invoices + their cached outputs) IS committed.
 data/raw/
 data/textract_cache/*
-!data/textract_cache/ci/
 !data/textract_cache/.gitkeep
 
 # CDK

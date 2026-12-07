@@ -1,0 +1,82 @@
+{
+ "doc_id": "inv_typewriter_02",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "inv-v2",
+ "input_text": "## Textract summary fields (type | label on page | value | confidence %)\n- ADDRESS | '' | 'JIMENEZ GROUP\\n68388 JONES WALL\\nSOUTH ANDREWLAND, VI 41534' | 100\n- STREET | '' | '68388 JONES WALL' | 100\n- CITY | '' | 'SOUTH ANDREWLAND,' | 100\n- STATE | '' | 'VI' | 100\n- ZIP_CODE | '' | '41534' | 100\n- NAME | '' | 'JIMENEZ GROUP' | 100\n- ADDRESS_BLOCK | '' | '68388 JONES WALL\\nSOUTH ANDREWLAND, VI 41534' | 100\n- NAME | 'SOLD TO:' | 'PATTERSON, SULLIVAN AND BOWMAN' | 97\n- INVOICE_RECEIPT_DATE | 'DATE:' | '17 April 2025' | 100\n- INVOICE_RECEIPT_ID | 'BILL NO.' | '514463' | 100\n- RECEIVER_NAME | 'SOLD TO:' | 'PATTERSON, SULLIVAN AND BOWMAN' | 97\n- SUBTOTAL | 'NET AMOUNT' | '5,750.91' | 100\n- TAX | 'TAX 0%' | '0.00' | 100\n- TOTAL | 'AMOUNT DUE' | '5,750.91' | 100\n- AMOUNT_DUE | 'AMOUNT DUE' | '5,750.91' | 100\n- VENDOR_ADDRESS | '' | 'JIMENEZ GROUP\\n68388 JONES WALL\\nSOUTH ANDREWLAND, VI 41534' | 100\n- VENDOR_NAME | '' | 'JIMENEZ GROUP' | 100\n\n## Textract table rows\nrow 1: QUANTITY='10' | ITEM='ANNUAL DOMAIN RENEWAL' | UNIT_PRICE='15.91' | PRICE='159.10' | raw row text: '10 ANNUAL DOMAIN RENEWAL\\n15.91 159.10'\nrow 2: QUANTITY='10' | ITEM='CLOUD HOSTING (MONTHLY)' | UNIT_PRICE='319.29' | PRICE='3,192.90' | raw row text: '10 CLOUD HOSTING (MONTHLY)\\n319.29 3,192.90'\nrow 3: QUANTITY='12' | ITEM='SERVER MAINTENANCE' | UNIT_PRICE='56.03' | PRICE='672.36' | raw row text: '12 SERVER MAINTENANCE\\n56.03 672.36'\nrow 4: QUANTITY='2.5' | ITEM='27IN MONITOR' | UNIT_PRICE='46.69' | PRICE='116.72' | raw row text: '2.5 27IN MONITOR\\n46.69 116.72'\nrow 5: QUANTITY='12' | ITEM='ONBOARDING WORKSHOP' | UNIT_PRICE='40.81' | PRICE='489.72' | raw row text: '12 ONBOARDING WORKSHOP\\n40.81 489.72'\nrow 6: QUANTITY='2.5' | ITEM='SSL CERTIFICATE' | UNIT_PRICE='33.71' | PRICE='84.28' | raw row text: '2.5 SSL CERTIFICATE\\n33.71\\n84.28'\nrow 7: QUANTITY='2' | ITEM='SOFTWARE LICENSE' | UNIT_PRICE='44.41' | PRICE='88.82' | raw row text: '2 SOFTWARE LICENSE\\n44.41\\n88.82'\nrow 8: QUANTITY='1' | ITEM='DESK LAMP' | UNIT_PRICE='270.06' | PRICE='270.06' | raw row text: '1 DESK LAMP\\n270.06 270.06'\nrow 9: QUANTITY='7.5' | ITEM='USB-C DOCK' | UNIT_PRICE='27.74' | PRICE='208.05' | raw row text: '7.5 USB-C DOCK\\n27.74 208.05'\nrow 10: QUANTITY='3' | ITEM='TRAINING SESSION' | UNIT_PRICE='156.30' | PRICE='468.90' | raw row text: '3 TRAINING SESSION\\n156.30 468.90'\n\n## Page text, top to bottom (y, x, text). y is corrected for page tilt (measured slope +0.0240), so text in the same table row has nearly the same y.\n0.048, 0.517: JIMENEZ GROUP\n0.070, 0.517: 68388 JONES WALL\n0.085, 0.515: SOUTH ANDREWLAND, VI 41534\n0.131, 0.175: BILL NO. 514463\n0.131, 0.832: DATE: 17 April 2025\n0.151, 0.293: SOLD TO: PATTERSON, SULLIVAN AND BOWMAN\n0.209, 0.228: DESCRIPTION\n0.209, 0.754: PRICE\n0.209, 0.898: TOTAL\n0.209, 0.133: QTY\n0.239, 0.892: 159.10\n0.239, 0.137: 10\n0.239, 0.753: 15.91\n0.239, 0.276: ANNUAL DOMAIN RENEWAL\n0.259, 0.747: 319.29\n0.259, 0.881: 3,192.90\n0.259, 0.136: 10\n0.260, 0.283: CLOUD HOSTING (MONTHLY)\n0.279, 0.891: 672.36\n0.279, 0.751: 56.03\n0.279, 0.136: 12\n0.280, 0.260: SERVER MAINTENANCE\n0.299, 0.230: 27IN MONITOR\n0.299, 0.751: 46.69\n0.299, 0.889: 116.72\n0.299, 0.130: 2.5\n0.320, 0.888: 489.72\n0.320, 0.134: 12\n0.320, 0.749: 40.81\n0.320, 0.262: ONBOARDING WORKSHOP\n0.340, 0.748: 33.71\n0.340, 0.892: 84.28\n0.340, 0.128: 2.5\n0.340, 0.243: SSL CERTIFICATE\n0.360, 0.747: 44.41\n0.360, 0.892: 88.82\n0.360, 0.137: 2\n0.360, 0.247: SOFTWARE LICENSE\n0.380, 0.886: 270.06\n0.380, 0.742: 270.06\n0.381, 0.136: 1\n0.381, 0.212: DESK LAMP\n0.400, 0.746: 27.74\n0.400, 0.885: 208.05\n0.401, 0.126: 7.5\n0.401, 0.216: USB-C DOCK\n0.420, 0.884: 468.90\n0.420, 0.741: 156.30\n0.421, 0.135: 3\n0.421, 0.244: TRAINING SESSION\n0.461, 0.872: 5,750.91\n0.461, 0.637: NET AMOUNT\n0.480, 0.892: 0.00\n0.480, 0.617: TAX 0%\n0.499, 0.871: 5,750.91\n0.500, 0.636: AMOUNT DUE",
+ "output": {
+  "vendor_name": "JIMENEZ GROUP",
+  "invoice_number": "514463",
+  "invoice_date": "2025-04-17",
+  "currency": null,
+  "subtotal": 5750.91,
+  "tax": 0.0,
+  "total": 5750.91,
+  "line_items": [
+   {
+    "description": "ANNUAL DOMAIN RENEWAL",
+    "quantity": 10,
+    "unit_price": 15.91,
+    "amount": 159.1
+   },
+   {
+    "description": "CLOUD HOSTING (MONTHLY)",
+    "quantity": 10,
+    "unit_price": 319.29,
+    "amount": 3192.9
+   },
+   {
+    "description": "SERVER MAINTENANCE",
+    "quantity": 12,
+    "unit_price": 56.03,
+    "amount": 672.36
+   },
+   {
+    "description": "27IN MONITOR",
+    "quantity": 2.5,
+    "unit_price": 46.69,
+    "amount": 116.72
+   },
+   {
+    "description": "ONBOARDING WORKSHOP",
+    "quantity": 12,
+    "unit_price": 40.81,
+    "amount": 489.72
+   },
+   {
+    "description": "SSL CERTIFICATE",
+    "quantity": 2.5,
+    "unit_price": 33.71,
+    "amount": 84.28
+   },
+   {
+    "description": "SOFTWARE LICENSE",
+    "quantity": 2,
+    "unit_price": 44.41,
+    "amount": 88.82
+   },
+   {
+    "description": "DESK LAMP",
+    "quantity": 1,
+    "unit_price": 270.06,
+    "amount": 270.06
+   },
+   {
+    "description": "USB-C DOCK",
+    "quantity": 7.5,
+    "unit_price": 27.74,
+    "amount": 208.05
+   },
+   {
+    "description": "TRAINING SESSION",
+    "quantity": 3,
+    "unit_price": 156.3,
+    "amount": 468.9
+   }
+  ]
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 3436,
+ "output_tokens": 651,
+ "latency_s": 2.447,
+ "cost_usd": 0.006691
+}

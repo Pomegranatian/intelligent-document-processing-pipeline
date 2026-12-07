@@ -1,0 +1,34 @@
+name: tests and eval gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # No AWS credentials exist in this job. The gate runs on cached outputs in data/ci/ only;
+      # any code path that tried to call Textract or Bedrock would fail instead of spending money.
+      AWS_REGION: us-east-1
+      BEDROCK_MODEL_ID: us.anthropic.claude-haiku-4-5-20251001-v1:0
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        run: |
+          uv venv --python 3.12
+          uv pip install -r requirements.txt
+
+      - name: Unit tests
+        run: uv run pytest -q
+
+      - name: Eval gate (cached CI subset, fails on any quality regression)
+        run: uv run python -m src.eval.ci_gate

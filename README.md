@@ -2,9 +2,17 @@
 
 An AWS pipeline that extracts structured fields from invoices and CMS-1500 medical claims. A small validation agent checks the results and either files them automatically or sends them to a human review queue.
 
-**Status:** work in progress. Results tables will appear here once they are measured.
+**Status:** invoices work end to end on AWS (week 1). CMS-1500 claims, config-driven document types and infrastructure as code (CDK) are next.
 
-## Planned architecture
+**Headline numbers (invoices, held-out set of 44 synthetic documents in 2 layouts never used for tuning):**
+- Fully correct documents: **70.5%** with Textract alone, **93.2%** with Textract + Claude Haiku 4.5 structuring.
+- The validation agent auto-filed **97.7%** of held-out documents and sent the rest to human review. Run once as frozen, it auto-filed 1 document with an invented value; two guards added after that finding (labeled post-hoc below) auto-file the same share with 0 wrong.
+- About **$0.016 per document** (Textract $0.010 + Haiku) and **6.3 s p95 latency** per document in the eval; one document through the deployed AWS pipeline took 8.6 s and $0.019.
+- Every number comes from a run on labeled data. The tables below give dev and held-out results separately.
+
+## Architecture
+
+Invoices are built as shown; CMS-1500 claims will use the same path with Textract Queries.
 
 ```
 Upload (S3) -> Lambda -> Textract -> Bedrock (Claude Haiku) structuring
@@ -137,6 +145,21 @@ The first version left failed documents stuck in `processing`, where no reviewer
 aws s3 cp invoice.pdf s3://$IDP_BUCKET/demo-customer/invoice/invoice.pdf   # triggers the pipeline
 streamlit run src/ui/app.py                  # local review app (upload, review queue, all documents, audit log)
 ./scripts/teardown.sh                        # deletes every resource above (asks for confirmation)
+```
+
+## Tests and the CI eval gate
+
+GitHub Actions (`.github/workflows/eval.yml`) runs on every push and pull request: the unit tests, then an eval gate (`src/eval/ci_gate.py`) that scores all three approaches on a committed subset of 12 dev invoices (`data/ci/`, 3 MB) and fails the build on any quality regression.
+
+- **No AWS in CI.** The subset includes the cached Textract, Haiku and image-check outputs for those 12 documents, so the job has no AWS credentials and costs nothing. If a change needs a model output that is not cached (for example a new prompt version), those documents count as missing and the gate fails, asking for a local rerun.
+- **What fails the build:** any metric lower than the committed baseline (`data/ci/baseline.json`), any document that used to be fully correct and no longer is, any missing document, and, regardless of the baseline, any document auto-filed that is not fully correct. Everything is cached, so results are deterministic and no tolerance is needed.
+- **Dev documents only.** The subset covers all 3 dev layouts, scans, every currency, and each agent path (clean auto-file, successful correction, failed correction, image-check dispute, row-pairing false alarm). Held-out documents are never part of the gate.
+- **Checked by breaking things on purpose:** lowering the auto-file threshold from 0.80 to 0.4 failed the gate (2 wrong documents auto-filed), and mapping Textract's vendor address into the vendor name failed it (fully correct 75% -> 0% for Textract only). Both runs used a scratch copy of the repo with no AWS credentials.
+
+```bash
+python -m src.eval.ci_gate                    # what CI runs
+python scripts/make_ci_subset.py              # rebuild data/ci/ from the local caches (no AWS calls)
+python -m src.eval.ci_gate --update-baseline  # only after a deliberate, reviewed improvement
 ```
 
 ## Data

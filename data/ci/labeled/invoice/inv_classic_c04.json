@@ -1,0 +1,41 @@
+{
+  "vendor_name": "Fiebig GmbH",
+  "invoice_date": "2025-11-03",
+  "invoice_number": "D274-WX",
+  "currency": "EUR",
+  "subtotal": 5684.67,
+  "tax": 397.93,
+  "total": 6082.6,
+  "line_items": [
+    {
+      "description": "Shipping and handling",
+      "quantity": 3.0,
+      "unit_price": 138.84,
+      "amount": 416.52
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 12.0,
+      "unit_price": 31.13,
+      "amount": 373.56
+    },
+    {
+      "description": "Shipping and handling",
+      "quantity": 1.0,
+      "unit_price": 36.89,
+      "amount": 36.89
+    },
+    {
+      "description": "Market research survey",
+      "quantity": 2.0,
+      "unit_price": 797.75,
+      "amount": 1595.5
+    },
+    {
+      "description": "Mobile app QA testing",
+      "quantity": 3.0,
+      "unit_price": 1087.4,
+      "amount": 3262.2
+    }
+  ]
+}

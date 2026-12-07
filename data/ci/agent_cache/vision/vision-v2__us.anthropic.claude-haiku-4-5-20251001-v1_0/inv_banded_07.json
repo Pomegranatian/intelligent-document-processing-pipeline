@@ -1,0 +1,33 @@
+{
+ "doc_id": "inv_banded_07",
+ "vision_version": "vision-v2",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "reading": {
+  "vendor_name": "Bryan, Smith and Booth",
+  "invoice_number": "INV-63545",
+  "invoice_date": "2025-03-29",
+  "line_items": [
+   {
+    "description": "Logo design",
+    "amount": 1651.87
+   },
+   {
+    "description": "Paper (case of 10 reams)",
+    "amount": 10244.4
+   },
+   {
+    "description": "Security audit",
+    "amount": 71.68
+   },
+   {
+    "description": "Data migration",
+    "amount": 118.65
+   }
+  ],
+  "unclear_fields": []
+ },
+ "input_tokens": 2519,
+ "output_tokens": 232,
+ "latency_s": 2.099,
+ "cost_usd": 0.003679
+}

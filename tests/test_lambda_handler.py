@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+SAMPLE_PDF = ROOT / "data" / "ci" / "raw" / "invoice" / "inv_banded_02.pdf"  # committed, so CI runs these
 
 
 class FakeS3:
@@ -82,9 +83,7 @@ def test_parse_key():
 
 def test_process_writes_record_and_skips_duplicates(handler):
     h, calls = handler
-    s3, table = FakeS3(ROOT / "data" / "raw" / "invoice" / "sample_0001.pdf"), FakeTable()
-    if not s3.src.exists():
-        pytest.skip("sample pdf not present")
+    s3, table = FakeS3(SAMPLE_PDF), FakeTable()
     out = h.process_object("bkt", "acme/invoice/inv-001.pdf", "etag1", s3_client=s3, table=table)
     assert out["status"] == "auto_filed"
     item = table.items[("acme", "inv-001")]
@@ -106,9 +105,7 @@ def test_unsupported_type_is_skipped(handler):
 
 def test_retry_reuses_saved_textract_and_attempts_are_capped(handler):
     h, calls = handler
-    s3, table = FakeS3(ROOT / "data" / "raw" / "invoice" / "sample_0001.pdf"), FakeTable()
-    if not s3.src.exists():
-        pytest.skip("sample pdf not present")
+    s3, table = FakeS3(SAMPLE_PDF), FakeTable()
     boom = {"n": 0}
     real_agent = h.process_invoice
 
@@ -142,9 +139,7 @@ def _textract_error(code):
 
 def test_permanent_textract_error_is_recorded_and_not_retried(handler):
     h, calls = handler
-    s3, table = FakeS3(ROOT / "data" / "raw" / "invoice" / "sample_0001.pdf"), FakeTable()
-    if not s3.src.exists():
-        pytest.skip("sample pdf not present")
+    s3, table = FakeS3(SAMPLE_PDF), FakeTable()
 
     def rejecting_textract(*a, **k):
         calls["textract"] += 1
@@ -168,9 +163,7 @@ def test_permanent_textract_error_is_recorded_and_not_retried(handler):
 
 def test_transient_error_is_recorded_then_reraised(handler):
     h, calls = handler
-    s3, table = FakeS3(ROOT / "data" / "raw" / "invoice" / "sample_0001.pdf"), FakeTable()
-    if not s3.src.exists():
-        pytest.skip("sample pdf not present")
+    s3, table = FakeS3(SAMPLE_PDF), FakeTable()
 
     def throttled(*a, **k):
         raise _textract_error("ProvisionedThroughputExceededException")

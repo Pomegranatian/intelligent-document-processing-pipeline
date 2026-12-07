@@ -1,0 +1,52 @@
+{
+ "doc_id": "inv_classic_07",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "inv-v2",
+ "input_text": "## Textract summary fields (type | label on page | value | confidence %)\n- ADDRESS | 'Bill To:' | 'Lewis-Morales\\n60647 Henderson Street\\nMooreport, IL 08166' | 100\n- STREET | '' | '60647 Henderson Street' | 100\n- CITY | '' | 'Mooreport,' | 100\n- STATE | '' | 'IL' | 100\n- ZIP_CODE | '' | '08166' | 100\n- NAME | '' | 'Lewis-Morales' | 100\n- ADDRESS_BLOCK | '' | '60647 Henderson Street\\nMooreport, IL 08166' | 100\n- ADDRESS | '' | 'Lee PLC\\n62473 Scott Wall Apt. 080\\nPort Melindaburgh, MT 64154' | 100\n- STREET | '' | '62473 Scott Wall Apt. 080' | 100\n- CITY | '' | 'Port Melindaburgh,' | 100\n- STATE | '' | 'MT' | 100\n- ZIP_CODE | '' | '64154' | 100\n- NAME | '' | 'Lee PLC' | 99\n- ADDRESS_BLOCK | '' | '62473 Scott Wall Apt. 080\\nPort Melindaburgh, MT 64154' | 100\n- INVOICE_RECEIPT_DATE | 'Invoice Date:' | 'May 13, 2026' | 100\n- INVOICE_RECEIPT_ID | 'Invoice #:' | 'D532-NE' | 100\n- RECEIVER_ADDRESS | 'Bill To:' | 'Lewis-Morales\\n60647 Henderson Street\\nMooreport, IL 08166' | 100\n- RECEIVER_NAME | '' | 'Lewis-Morales' | 100\n- SUBTOTAL | 'Subtotal' | 'USD 6,485.99' | 100 | currency=USD\n- TAX | 'Tax (6.25%)' | 'USD 405.37' | 100 | currency=USD\n- TOTAL | 'Total' | 'USD 6,891.36' | 100 | currency=USD\n- VENDOR_ADDRESS | '' | 'Lee PLC\\n62473 Scott Wall Apt. 080\\nPort Melindaburgh, MT 64154' | 100\n- VENDOR_NAME | '' | 'Lee PLC' | 99\n\n## Textract table rows\nrow 1: ITEM='Copywriting' | QUANTITY='10' | UNIT_PRICE='USD 378.07' | PRICE='USD 3,780.70' | raw row text: '10 USD 378.07 USD 3,780.70\\nCopywriting'\nrow 2: ITEM='Copywriting' | QUANTITY='5' | UNIT_PRICE='USD 124.74' | PRICE='USD 623.70' | raw row text: 'Copywriting\\n5 USD 124.74 USD 623.70\\nAnnual domain renewal'\nrow 3: ITEM='Annual domain renewal' | QUANTITY='4' | UNIT_PRICE='USD 513.76' | PRICE='USD 2,055.04' | raw row text: '5 USD 124.74 USD 623.70\\nAnnual domain renewal\\n4 USD 513.76 USD 2,055.04'\nrow 4: ITEM='Laptop stand' | QUANTITY='1' | UNIT_PRICE='USD 26.55' | PRICE='USD 26.55' | raw row text: 'Laptop stand\\n1 USD 26.55 USD 26.55\\nNetwork switch 24-port'\n\n## Page text, top to bottom (y, x, text). y is corrected for page tilt (measured slope -0.0350), so text in the same table row has nearly the same y.\n0.086, 0.122: Lee PLC\n0.088, 0.833: INVOICE\n0.111, 0.150: 62473 Scott Wall Apt. 080\n0.114, 0.817: Invoice #: D532-NE\n0.127, 0.163: Port Melindaburgh, MT 64154\n0.132, 0.789: Invoice Date: May 13, 2026\n0.179, 0.096: Bill To:\n0.196, 0.123: Lewis-Morales\n0.213, 0.160: 60647 Henderson Street\n0.231, 0.145: Mooreport, IL 08166\n0.280, 0.699: Unit Price\n0.281, 0.867: Amount\n0.281, 0.120: Description\n0.281, 0.560: Qty\n0.303, 0.567: 10\n0.303, 0.694: USD 378.07\n0.303, 0.847: USD 3,780.70\n0.304, 0.119: Copywriting\n0.325, 0.162: Annual domain renewal\n0.326, 0.695: USD 124.74\n0.326, 0.572: 5\n0.326, 0.855: USD 623.70\n0.349, 0.573: 4\n0.349, 0.697: USD 513.76\n0.349, 0.850: USD 2,055.04\n0.350, 0.126: Laptop stand\n0.371, 0.703: USD 26.55\n0.371, 0.163: Network switch 24-port\n0.371, 0.574: 1\n0.371, 0.863: USD 26.55\n0.417, 0.677: Subtotal\n0.417, 0.854: USD 6,485.99\n0.437, 0.862: USD 405.37\n0.438, 0.693: Tax (6.25%)\n0.457, 0.669: Total\n0.458, 0.856: USD 6,891.36",
+ "output": {
+  "vendor_name": "Lee PLC",
+  "invoice_number": "D532-NE",
+  "invoice_date": "2026-05-13",
+  "currency": "USD",
+  "subtotal": 6485.99,
+  "tax": 405.37,
+  "total": 6891.36,
+  "line_items": [
+   {
+    "description": "Copywriting",
+    "quantity": 10,
+    "unit_price": 378.07,
+    "amount": 3780.7
+   },
+   {
+    "description": "Annual domain renewal",
+    "quantity": 5,
+    "unit_price": 124.74,
+    "amount": 623.7
+   },
+   {
+    "description": "Annual domain renewal",
+    "quantity": 4,
+    "unit_price": 513.76,
+    "amount": 2055.04
+   },
+   {
+    "description": "Laptop stand",
+    "quantity": 1,
+    "unit_price": 26.55,
+    "amount": 26.55
+   },
+   {
+    "description": "Network switch 24-port",
+    "quantity": 1,
+    "unit_price": 26.55,
+    "amount": 26.55
+   }
+  ]
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 2996,
+ "output_tokens": 412,
+ "latency_s": 1.453,
+ "cost_usd": 0.005056
+}

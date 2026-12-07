@@ -1,0 +1,35 @@
+{
+  "vendor_name": "Bryant PLC",
+  "invoice_date": "2025-06-30",
+  "invoice_number": "215834",
+  "currency": "GBP",
+  "subtotal": 8114.43,
+  "tax": 486.87,
+  "total": 8601.3,
+  "line_items": [
+    {
+      "description": "Onboarding workshop",
+      "quantity": 2.5,
+      "unit_price": 1962.01,
+      "amount": 4905.02
+    },
+    {
+      "description": "USB-C dock",
+      "quantity": 4.0,
+      "unit_price": 58.33,
+      "amount": 233.32
+    },
+    {
+      "description": "Custom API integration",
+      "quantity": 12.0,
+      "unit_price": 236.41,
+      "amount": 2836.92
+    },
+    {
+      "description": "Installation labor",
+      "quantity": 3.0,
+      "unit_price": 46.39,
+      "amount": 139.17
+    }
+  ]
+}

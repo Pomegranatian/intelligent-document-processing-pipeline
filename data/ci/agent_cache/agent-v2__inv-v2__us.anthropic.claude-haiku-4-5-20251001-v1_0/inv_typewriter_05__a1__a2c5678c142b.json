@@ -1,0 +1,88 @@
+{
+ "doc_id": "inv_typewriter_05",
+ "attempt": 1,
+ "agent_version": "agent-v2",
+ "failures_in": [
+  {
+   "check": "currency_marker",
+   "field": "currency",
+   "message": "currency is 'USD', but no USD symbol or code appears on the page (markers found: none)"
+  }
+ ],
+ "action": "submit_corrected_invoice",
+ "tool_input": {
+  "vendor_name": "WILLIAMS LTD",
+  "invoice_number": "A-2026-9875",
+  "invoice_date": "2026-08-02",
+  "currency": null,
+  "subtotal": 26607.62,
+  "tax": 1862.53,
+  "total": 28470.15,
+  "line_items": [
+   {
+    "description": "MOBILE APP QA TESTING",
+    "quantity": 3.0,
+    "unit_price": 52.4,
+    "amount": 157.2
+   },
+   {
+    "description": "DATA MIGRATION",
+    "quantity": 5.0,
+    "unit_price": 330.75,
+    "amount": 1653.75
+   },
+   {
+    "description": "DATA MIGRATION",
+    "quantity": 2.0,
+    "unit_price": 72.79,
+    "amount": 145.58
+   },
+   {
+    "description": "CUSTOM API INTEGRATION",
+    "quantity": 7.5,
+    "unit_price": 1691.52,
+    "amount": 12686.4
+   },
+   {
+    "description": "DESK LAMP",
+    "quantity": 5.0,
+    "unit_price": 36.5,
+    "amount": 182.5
+   },
+   {
+    "description": "SOFTWARE LICENSE",
+    "quantity": 12.0,
+    "unit_price": 40.5,
+    "amount": 486.0
+   },
+   {
+    "description": "ONBOARDING WORKSHOP",
+    "quantity": 5.0,
+    "unit_price": 1121.22,
+    "amount": 5606.1
+   },
+   {
+    "description": "PRINTER TONER CARTRIDGE",
+    "quantity": 10.0,
+    "unit_price": 73.31,
+    "amount": 733.1
+   },
+   {
+    "description": "SOFTWARE LICENSE",
+    "quantity": 3.0,
+    "unit_price": 156.18,
+    "amount": 468.54
+   },
+   {
+    "description": "CUSTOM API INTEGRATION",
+    "quantity": 7.5,
+    "unit_price": 598.46,
+    "amount": 4488.45
+   }
+  ]
+ },
+ "input_tokens": 3754,
+ "output_tokens": 686,
+ "latency_s": 2.633,
+ "cost_usd": 0.007184
+}

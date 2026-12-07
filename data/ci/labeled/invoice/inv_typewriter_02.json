@@ -1,0 +1,71 @@
+{
+  "vendor_name": "Jimenez Group",
+  "invoice_date": "2025-04-17",
+  "invoice_number": "514463",
+  "currency": null,
+  "subtotal": 5750.91,
+  "tax": 0.0,
+  "total": 5750.91,
+  "line_items": [
+    {
+      "description": "Annual domain renewal",
+      "quantity": 10.0,
+      "unit_price": 15.91,
+      "amount": 159.1
+    },
+    {
+      "description": "Cloud hosting (monthly)",
+      "quantity": 10.0,
+      "unit_price": 319.29,
+      "amount": 3192.9
+    },
+    {
+      "description": "Server maintenance",
+      "quantity": 12.0,
+      "unit_price": 56.03,
+      "amount": 672.36
+    },
+    {
+      "description": "27in monitor",
+      "quantity": 2.5,
+      "unit_price": 46.69,
+      "amount": 116.72
+    },
+    {
+      "description": "Onboarding workshop",
+      "quantity": 12.0,
+      "unit_price": 40.81,
+      "amount": 489.72
+    },
+    {
+      "description": "SSL certificate",
+      "quantity": 2.5,
+      "unit_price": 33.71,
+      "amount": 84.28
+    },
+    {
+      "description": "Software license",
+      "quantity": 2.0,
+      "unit_price": 44.41,
+      "amount": 88.82
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 1.0,
+      "unit_price": 270.06,
+      "amount": 270.06
+    },
+    {
+      "description": "USB-C dock",
+      "quantity": 7.5,
+      "unit_price": 27.74,
+      "amount": 208.05
+    },
+    {
+      "description": "Training session",
+      "quantity": 3.0,
+      "unit_price": 156.3,
+      "amount": 468.9
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+ "doc_id": "inv_typewriter_c03",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "inv-v2",
+ "input_text": "## Textract summary fields (type | label on page | value | confidence %)\n- ADDRESS | '' | 'BRYANT PLC\\nFLAT 6\\nCA5H 9LF' | 100\n- ZIP_CODE | '' | 'CA5H 9LF' | 100\n- NAME | '' | 'BRYANT PLC' | 100\n- ADDRESS_BLOCK | '' | 'CA5H 9LF' | 100\n- NAME | 'SOLD TO:' | 'TAYLOR-HARRIS' | 100\n- INVOICE_RECEIPT_DATE | 'DATE:' | 'June 30, 2025' | 100\n- INVOICE_RECEIPT_ID | 'BILL NO.' | '215834' | 100\n- RECEIVER_NAME | 'SOLD TO:' | 'TAYLOR-HARRIS' | 100\n- SUBTOTAL | 'NET AMOUNT' | 'GBP 8,114.43' | 100 | currency=GBP\n- TAX | 'TAX 6%' | 'GBP 486.87' | 100 | currency=GBP\n- TOTAL | 'AMOUNT DUE' | 'GBP 8,601.30' | 100 | currency=GBP\n- AMOUNT_DUE | 'AMOUNT DUE' | 'GBP 8,601.30' | 100 | currency=GBP\n- VENDOR_ADDRESS | '' | 'BRYANT PLC\\nFLAT 6\\nCA5H 9LF' | 100\n- VENDOR_NAME | '' | 'BRYANT PLC' | 100\n\n## Textract table rows\nrow 1: QUANTITY='2.5' | ITEM='ONBOARDING WORKSHOP' | UNIT_PRICE='GBP 1,962.01' | PRICE='GBP 4,905.02' | raw row text: 'GBP 1,962.01 GBP 4,905.02\\n2.5 ONBOARDING WORKSHOP'\nrow 2: QUANTITY='4' | ITEM='USB-C DOCK' | UNIT_PRICE='GBP 58.33' | PRICE='GBP 233.32' | raw row text: 'GBP 58.33 GBP 233.32\\n4 USB-C DOCK'\nrow 3: QUANTITY='12' | ITEM='CUSTOM API INTEGRATION' | UNIT_PRICE='GBP 236.41' | PRICE='GBP 2,836.92' | raw row text: 'GBP 236.41 GBP 2,836.92\\n12 CUSTOM API INTEGRATION'\nrow 4: QUANTITY='3' | ITEM='INSTALLATION LABOR' | UNIT_PRICE='GBP 46.39' | PRICE='GBP 139.17' | raw row text: 'GBP 46.39 GBP 139.17\\n3 INSTALLATION LABOR'\n\n## Page text, top to bottom (y, x, text). y is corrected for page tilt (measured slope -0.0100), so text in the same table row has nearly the same y.\n0.065, 0.492: BRYANT PLC\n0.087, 0.493: FLAT 6\n0.102, 0.493: CA5H 9LF\n0.147, 0.155: BILL NO. 215834\n0.148, 0.812: DATE: June 30, 2025\n0.168, 0.190: SOLD TO: TAYLOR-HARRIS\n0.226, 0.213: DESCRIPTION\n0.226, 0.739: PRICE\n0.226, 0.883: TOTAL\n0.226, 0.117: QTY\n0.256, 0.118: 2.5\n0.256, 0.776: GBP 1,962.01 GBP 4,905.02\n0.256, 0.252: ONBOARDING WORKSHOP\n0.276, 0.720: GBP 58.33\n0.276, 0.858: GBP 233.32\n0.276, 0.208: USB-C DOCK\n0.276, 0.128: 4\n0.296, 0.715: GBP 236.41\n0.296, 0.124: 12\n0.296, 0.267: CUSTOM API INTEGRATION\n0.297, 0.849: GBP 2,836.92\n0.316, 0.720: GBP 46.39\n0.316, 0.859: GBP 139.17\n0.316, 0.129: 3\n0.317, 0.249: INSTALLATION LABOR\n0.357, 0.634: NET AMOUNT\n0.357, 0.850: GBP 8,114.43\n0.376, 0.860: GBP 486.87\n0.376, 0.615: TAX 6%\n0.395, 0.635: AMOUNT DUE\n0.395, 0.850: GBP 8,601.30",
+ "output": {
+  "vendor_name": "BRYANT PLC",
+  "invoice_number": "215834",
+  "invoice_date": "2025-06-30",
+  "currency": "GBP",
+  "subtotal": 8114.43,
+  "tax": 486.87,
+  "total": 8601.3,
+  "line_items": [
+   {
+    "description": "ONBOARDING WORKSHOP",
+    "quantity": 2.5,
+    "unit_price": 1962.01,
+    "amount": 4905.02
+   },
+   {
+    "description": "USB-C DOCK",
+    "quantity": 4,
+    "unit_price": 58.33,
+    "amount": 233.32
+   },
+   {
+    "description": "CUSTOM API INTEGRATION",
+    "quantity": 12,
+    "unit_price": 236.41,
+    "amount": 2836.92
+   },
+   {
+    "description": "INSTALLATION LABOR",
+    "quantity": 3,
+    "unit_price": 46.39,
+    "amount": 139.17
+   }
+  ]
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 2794,
+ "output_tokens": 375,
+ "latency_s": 1.464,
+ "cost_usd": 0.004669
+}
