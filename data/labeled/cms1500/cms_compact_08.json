@@ -1,0 +1,23 @@
+{
+  "patient_name": "LAWRENCE, FELICIA R",
+  "patient_dob": "1986-02-24",
+  "insured_id": "V223771323",
+  "diagnosis_codes": [
+    "N39.0",
+    "G43.909"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-11-07",
+      "place_of_service": "11",
+      "procedure_code": "G0439",
+      "modifiers": [],
+      "diagnosis_pointer": "AB",
+      "charge": 190.75,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 190.75,
+  "billing_provider_name": "NELSON FAMILY PRACTICE",
+  "billing_provider_npi": "1709979078"
+}

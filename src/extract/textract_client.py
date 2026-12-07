@@ -23,6 +23,8 @@ from botocore.config import Config
 # List price per page (first 1M pages), checked 2026-11-29 on https://aws.amazon.com/textract/pricing/.
 # Used only for per-document cost logging. Free tier (new accounts, first 3 months): 100 pages/month.
 ANALYZE_EXPENSE_USD_PER_PAGE = 0.01
+# AnalyzeDocument with Queries only: $0.015/page (first 1M pages), per the pricing page's Queries example.
+ANALYZE_QUERIES_USD_PER_PAGE = 0.015
 
 _CLIENT = None
 
@@ -90,6 +92,54 @@ def analyze_expense_cached(file_path: Path, doc_type: str = "invoice", *, allow_
     path.write_text(json.dumps(response, indent=2, default=str))
     print(f"[textract] {doc_type}/{doc_id}: {pages} page(s), {latency_s:.2f}s, saved to {path}")
     return response
+
+
+def analyze_queries_cached(file_path: Path, doc_type: str, queries: list[dict], queries_version: str, *,
+                           allow_call: bool = False) -> dict:
+    """AnalyzeDocument with Queries for one file, using the cache when possible.
+
+    The cache records the queries version. A cached response made with different queries is not
+    reused silently: it needs allow_call=True to be replaced (that is a new paid call).
+    """
+    doc_id = file_path.stem
+    cached = load_cached(doc_type, doc_id)
+    if cached is not None and cached.get("_idp_meta", {}).get("queries_version") == queries_version:
+        return cached
+    if not allow_call:
+        why = "was made with other queries" if cached is not None else "does not exist"
+        raise RuntimeError(f"Textract output for {doc_type}/{doc_id} {why} ({queries_version}) and allow_call=False")
+
+    start = time.perf_counter()
+    response = _client().analyze_document(
+        Document={"Bytes": file_path.read_bytes()},
+        FeatureTypes=["QUERIES"],
+        QueriesConfig={"Queries": queries},
+    )
+    latency_s = time.perf_counter() - start
+    pages = response.get("DocumentMetadata", {}).get("Pages", 1)
+    response["_idp_meta"] = {
+        "doc_id": doc_id, "source_file": str(file_path), "latency_s": round(latency_s, 3), "pages": pages,
+        "est_cost_usd": round(pages * ANALYZE_QUERIES_USD_PER_PAGE, 4), "queries_version": queries_version,
+    }
+    path = _cache_path(doc_type, doc_id)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(response, indent=2, default=str))
+    print(f"[textract] {doc_type}/{doc_id}: {pages} page(s), {latency_s:.2f}s, saved to {path}")
+    return response
+
+
+def query_answers(response: dict) -> dict[str, tuple[str, float] | None]:
+    """{alias: (answer text, confidence)} from an AnalyzeDocument Queries response; None if unanswered."""
+    blocks = {b["Id"]: b for b in response.get("Blocks", [])}
+    out: dict[str, tuple[str, float] | None] = {}
+    for b in response.get("Blocks", []):
+        if b.get("BlockType") != "QUERY":
+            continue
+        alias = b["Query"].get("Alias") or b["Query"]["Text"]
+        answers = [blocks[i] for r in b.get("Relationships", []) if r["Type"] == "ANSWER" for i in r["Ids"]]
+        best = max(answers, key=lambda a: a.get("Confidence", 0), default=None)
+        out[alias] = (best["Text"], round(best.get("Confidence", 0), 1)) if best else None
+    return out
 
 
 def summarize(response: dict) -> None:

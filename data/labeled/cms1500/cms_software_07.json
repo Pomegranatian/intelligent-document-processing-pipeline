@@ -1,0 +1,33 @@
+{
+  "patient_name": "MILLER, MIKAYLA",
+  "patient_dob": "1975-03-30",
+  "insured_id": "RCT108879863",
+  "diagnosis_codes": [
+    "K21.9",
+    "F41.1",
+    "R50.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-17",
+      "place_of_service": "22",
+      "procedure_code": "36415",
+      "modifiers": [],
+      "diagnosis_pointer": "ABC",
+      "charge": 15.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-17",
+      "place_of_service": "11",
+      "procedure_code": "80053",
+      "modifiers": [],
+      "diagnosis_pointer": "AC",
+      "charge": 48.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 63.0,
+  "billing_provider_name": "MILLER THERESA MD",
+  "billing_provider_npi": "2351296274"
+}

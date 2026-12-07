@@ -1,0 +1,56 @@
+{
+  "patient_name": "MILLER, REBECCA",
+  "patient_dob": "2006-06-10",
+  "insured_id": "XMB637163348",
+  "diagnosis_codes": [
+    "D64.9",
+    "Z23",
+    "K58.9",
+    "H10.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-11-15",
+      "place_of_service": "02",
+      "procedure_code": "99204",
+      "modifiers": [
+        "25"
+      ],
+      "diagnosis_pointer": "BCD",
+      "charge": 247.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-11-15",
+      "place_of_service": "11",
+      "procedure_code": "90686",
+      "modifiers": [],
+      "diagnosis_pointer": "C",
+      "charge": 45.25,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-11-15",
+      "place_of_service": "11",
+      "procedure_code": "G0008",
+      "modifiers": [
+        "59"
+      ],
+      "diagnosis_pointer": "BD",
+      "charge": 32.25,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-11-15",
+      "place_of_service": "11",
+      "procedure_code": "90471",
+      "modifiers": [],
+      "diagnosis_pointer": "C",
+      "charge": 33.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 357.5,
+  "billing_provider_name": "MARTINEZ PHYSICIANS LLC",
+  "billing_provider_npi": "1382392680"
+}

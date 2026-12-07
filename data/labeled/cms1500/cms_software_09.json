@@ -1,0 +1,45 @@
+{
+  "patient_name": "WHITE, ALICE S",
+  "patient_dob": "1979-03-05",
+  "insured_id": "7T33YH2CN33",
+  "diagnosis_codes": [
+    "R10.9",
+    "E11.9",
+    "D64.9",
+    "G43.909",
+    "Z23",
+    "R50.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-04",
+      "place_of_service": "02",
+      "procedure_code": "80053",
+      "modifiers": [],
+      "diagnosis_pointer": "CDE",
+      "charge": 52.99,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-04",
+      "place_of_service": "11",
+      "procedure_code": "93000",
+      "modifiers": [],
+      "diagnosis_pointer": "F",
+      "charge": 74.5,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-04",
+      "place_of_service": "11",
+      "procedure_code": "99214",
+      "modifiers": [],
+      "diagnosis_pointer": "AE",
+      "charge": 218.75,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 346.24,
+  "billing_provider_name": "THOMAS ROBERT MD",
+  "billing_provider_npi": "2693718100"
+}

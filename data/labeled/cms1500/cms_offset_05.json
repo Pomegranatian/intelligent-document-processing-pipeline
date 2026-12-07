@@ -1,0 +1,42 @@
+{
+  "patient_name": "SMITH, SELENA R",
+  "patient_dob": "1975-05-24",
+  "insured_id": "2MP1F40AF48",
+  "diagnosis_codes": [
+    "I10",
+    "F41.1",
+    "Z00.00"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-09-30",
+      "place_of_service": "22",
+      "procedure_code": "87880",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 43.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-30",
+      "place_of_service": "11",
+      "procedure_code": "99204",
+      "modifiers": [],
+      "diagnosis_pointer": "ABC",
+      "charge": 267.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-30",
+      "place_of_service": "11",
+      "procedure_code": "G0008",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 28.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 338.0,
+  "billing_provider_name": "HALL ANNA MD",
+  "billing_provider_npi": "1081951364"
+}

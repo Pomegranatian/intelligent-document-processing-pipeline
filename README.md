@@ -172,6 +172,14 @@ python -m src.eval.ci_gate --update-baseline  # only after a deliberate, reviewe
 
 All documents are synthetic, generated with reportlab and Faker. This repo contains no real PII or patient data.
 
+**Invoices:** 110 generated PDFs in 5 layouts (`data_gen/make_invoices.py`).
+
+**CMS-1500 claims:** 50 filled forms made by writing invented values onto the official blank form (`data_gen/make_cms1500.py`). The blank form is not in this repo; download it from CMS ([cms1500.pdf](https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms1500.pdf)) and save it as `data/templates/cms1500_blank.pdf`. CMS publishes it with a large "SAMPLE" watermark; the generator removes the two watermark text objects and nothing else.
+- Patients, insured IDs, providers, addresses and amounts are invented. Diagnosis (ICD-10) and procedure (CPT/HCPCS) codes are real code values picked at random from short lists, so a claim's codes do not describe a real visit. Billing NPIs are random but pass the NPI check digit, so the validator has something real to check.
+- Ground truth is exact because it is written before the form is drawn: patient name, date of birth, insured ID, up to 8 diagnosis codes, 1 to 6 service lines (date, place of service, procedure code, modifiers, diagnosis pointer, charge, units), total charge, billing provider name and NPI.
+- Diagnosis codes are printed without the decimal point, as the form's instructions require (`E119`), and labeled with it (`E11.9`), so extraction has to restore it.
+- **Split by print style, since there is only one form layout:** dev = typed (Courier), billing-software (Helvetica) and bold with small per-field jitter, 30 forms; held-out = a misaligned printer (every value shifted 3 to 7 points, often onto the box lines) and a small font with 8-digit service dates, 20 forms. 20 of the 50 are rasterized, tilted and noised to look scanned.
+
 ## Setup
 
 ```bash

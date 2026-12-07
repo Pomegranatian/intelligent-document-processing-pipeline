@@ -1,0 +1,64 @@
+{
+  "patient_name": "PARRISH, BRENDA M",
+  "patient_dob": "1982-07-09",
+  "insured_id": "5N67GJ8DT11",
+  "diagnosis_codes": [
+    "F32.A"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-30",
+      "place_of_service": "11",
+      "procedure_code": "90686",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 50.75,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-29",
+      "place_of_service": "11",
+      "procedure_code": "71046",
+      "modifiers": [
+        "59"
+      ],
+      "diagnosis_pointer": "A",
+      "charge": 97.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-29",
+      "place_of_service": "22",
+      "procedure_code": "J1100",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 66.0,
+      "units": 3.0
+    },
+    {
+      "date_of_service": "2026-10-29",
+      "place_of_service": "11",
+      "procedure_code": "99204",
+      "modifiers": [
+        "25"
+      ],
+      "diagnosis_pointer": "A",
+      "charge": 293.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-29",
+      "place_of_service": "22",
+      "procedure_code": "85025",
+      "modifiers": [
+        "59"
+      ],
+      "diagnosis_pointer": "A",
+      "charge": 35.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 541.75,
+  "billing_provider_name": "BAKER NICHOLAS MD",
+  "billing_provider_npi": "1047529833"
+}

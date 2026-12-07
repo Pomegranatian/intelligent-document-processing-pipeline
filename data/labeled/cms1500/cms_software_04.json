@@ -1,0 +1,74 @@
+{
+  "patient_name": "BOONE, RYAN T",
+  "patient_dob": "1988-09-16",
+  "insured_id": "BZR991425258",
+  "diagnosis_codes": [
+    "Z13.6",
+    "Z23",
+    "Z00.00",
+    "J06.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-09-23",
+      "place_of_service": "11",
+      "procedure_code": "80053",
+      "modifiers": [],
+      "diagnosis_pointer": "BC",
+      "charge": 45.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-23",
+      "place_of_service": "11",
+      "procedure_code": "99406",
+      "modifiers": [],
+      "diagnosis_pointer": "AD",
+      "charge": 29.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-25",
+      "place_of_service": "02",
+      "procedure_code": "99395",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 193.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-23",
+      "place_of_service": "02",
+      "procedure_code": "99203",
+      "modifiers": [
+        "25"
+      ],
+      "diagnosis_pointer": "CD",
+      "charge": 181.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-23",
+      "place_of_service": "11",
+      "procedure_code": "36415",
+      "modifiers": [
+        "59"
+      ],
+      "diagnosis_pointer": "BCD",
+      "charge": 15.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-23",
+      "place_of_service": "11",
+      "procedure_code": "83036",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 22.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 485.0,
+  "billing_provider_name": "SIMPSON SHARON MD",
+  "billing_provider_npi": "2753514282"
+}

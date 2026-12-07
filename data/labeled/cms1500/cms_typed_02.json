@@ -1,0 +1,38 @@
+{
+  "patient_name": "BENDER, KATHERINE N",
+  "patient_dob": "1941-08-20",
+  "insured_id": "8YG4CW5RH66",
+  "diagnosis_codes": [
+    "R10.9",
+    "Z00.00",
+    "J06.9",
+    "D64.9",
+    "S93.401A",
+    "F41.1",
+    "E11.9",
+    "J45.909"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-08-27",
+      "place_of_service": "02",
+      "procedure_code": "99204",
+      "modifiers": [],
+      "diagnosis_pointer": "CEF",
+      "charge": 286.99,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-08-27",
+      "place_of_service": "11",
+      "procedure_code": "36415",
+      "modifiers": [],
+      "diagnosis_pointer": "E",
+      "charge": 14.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 300.99,
+  "billing_provider_name": "MCCOY HEALTH CLINIC",
+  "billing_provider_npi": "2759009105"
+}

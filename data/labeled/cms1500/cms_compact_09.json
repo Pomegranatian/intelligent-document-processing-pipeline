@@ -1,0 +1,27 @@
+{
+  "patient_name": "LUCAS, PAUL L",
+  "patient_dob": "1997-12-22",
+  "insured_id": "J027149818",
+  "diagnosis_codes": [
+    "M79.18",
+    "G43.909",
+    "F41.1",
+    "K21.9",
+    "I10",
+    "J45.909"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-09-20",
+      "place_of_service": "11",
+      "procedure_code": "G0008",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 28.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 28.0,
+  "billing_provider_name": "COOK CAMERON MD",
+  "billing_provider_npi": "2258198359"
+}

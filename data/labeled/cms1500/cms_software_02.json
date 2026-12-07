@@ -1,0 +1,36 @@
+{
+  "patient_name": "JUAREZ, JESSICA K",
+  "patient_dob": "1954-01-01",
+  "insured_id": "Z908304858",
+  "diagnosis_codes": [
+    "R51.9",
+    "E55.9",
+    "M25.561",
+    "Z13.6",
+    "R73.03",
+    "K21.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-29",
+      "place_of_service": "11",
+      "procedure_code": "87880",
+      "modifiers": [],
+      "diagnosis_pointer": "C",
+      "charge": 35.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-29",
+      "place_of_service": "11",
+      "procedure_code": "G0439",
+      "modifiers": [],
+      "diagnosis_pointer": "ACE",
+      "charge": 196.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 231.0,
+  "billing_provider_name": "LOPEZ NICOLE MD",
+  "billing_provider_npi": "2072494141"
+}

@@ -1,0 +1,70 @@
+{
+  "patient_name": "TURNER, BRIAN",
+  "patient_dob": "1956-01-27",
+  "insured_id": "N930534255",
+  "diagnosis_codes": [
+    "E66.9",
+    "I10"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-11-08",
+      "place_of_service": "11",
+      "procedure_code": "71046",
+      "modifiers": [],
+      "diagnosis_pointer": "AB",
+      "charge": 94.99,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-11-08",
+      "place_of_service": "11",
+      "procedure_code": "99204",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 222.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-11-08",
+      "place_of_service": "02",
+      "procedure_code": "97110",
+      "modifiers": [],
+      "diagnosis_pointer": "AB",
+      "charge": 264.0,
+      "units": 4.0
+    },
+    {
+      "date_of_service": "2026-11-08",
+      "place_of_service": "02",
+      "procedure_code": "90686",
+      "modifiers": [
+        "59"
+      ],
+      "diagnosis_pointer": "A",
+      "charge": 38.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-11-08",
+      "place_of_service": "11",
+      "procedure_code": "81002",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 14.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-11-08",
+      "place_of_service": "22",
+      "procedure_code": "99406",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 26.5,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 659.49,
+  "billing_provider_name": "HAYES MEDICAL GROUP",
+  "billing_provider_npi": "2411225693"
+}

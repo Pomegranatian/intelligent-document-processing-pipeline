@@ -1,0 +1,62 @@
+{
+  "patient_name": "KRAMER, TARA E",
+  "patient_dob": "1940-10-13",
+  "insured_id": "H859465832",
+  "diagnosis_codes": [
+    "K58.9",
+    "Z00.00",
+    "R51.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-11-11",
+      "place_of_service": "11",
+      "procedure_code": "80053",
+      "modifiers": [],
+      "diagnosis_pointer": "ABC",
+      "charge": 55.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-11-10",
+      "place_of_service": "11",
+      "procedure_code": "81002",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 13.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-11-08",
+      "place_of_service": "22",
+      "procedure_code": "99204",
+      "modifiers": [
+        "25"
+      ],
+      "diagnosis_pointer": "AB",
+      "charge": 296.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-11-11",
+      "place_of_service": "11",
+      "procedure_code": "G0008",
+      "modifiers": [],
+      "diagnosis_pointer": "AC",
+      "charge": 35.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-11-08",
+      "place_of_service": "22",
+      "procedure_code": "G0439",
+      "modifiers": [],
+      "diagnosis_pointer": "AC",
+      "charge": 161.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 560.0,
+  "billing_provider_name": "SPENCER PRIMARY CARE",
+  "billing_provider_npi": "1802165872"
+}

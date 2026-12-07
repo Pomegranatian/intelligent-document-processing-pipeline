@@ -1,0 +1,35 @@
+{
+  "patient_name": "ANDRADE, TROY",
+  "patient_dob": "1976-08-27",
+  "insured_id": "DDF871570612",
+  "diagnosis_codes": [
+    "R10.9",
+    "Z13.6",
+    "J45.909"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-19",
+      "place_of_service": "11",
+      "procedure_code": "G0439",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 179.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-19",
+      "place_of_service": "11",
+      "procedure_code": "99395",
+      "modifiers": [
+        "25"
+      ],
+      "diagnosis_pointer": "C",
+      "charge": 256.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 435.0,
+  "billing_provider_name": "JONES KRISTEN MD",
+  "billing_provider_npi": "1956887768"
+}

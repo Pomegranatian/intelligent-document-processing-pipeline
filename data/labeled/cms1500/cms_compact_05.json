@@ -1,0 +1,24 @@
+{
+  "patient_name": "DOYLE, TYLER M",
+  "patient_dob": "1957-08-26",
+  "insured_id": "C168791410",
+  "diagnosis_codes": [
+    "Z13.6",
+    "F32.A",
+    "N39.0"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-08-26",
+      "place_of_service": "11",
+      "procedure_code": "99213",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 107.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 107.0,
+  "billing_provider_name": "SMITH BRITTANY MD",
+  "billing_provider_npi": "1625504117"
+}

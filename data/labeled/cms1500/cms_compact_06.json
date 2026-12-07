@@ -1,0 +1,25 @@
+{
+  "patient_name": "RICHMOND, MONIQUE S",
+  "patient_dob": "1960-09-10",
+  "insured_id": "3K46P96EN02",
+  "diagnosis_codes": [
+    "D64.9",
+    "E78.5",
+    "E11.9",
+    "F41.1"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-08-25",
+      "place_of_service": "02",
+      "procedure_code": "81002",
+      "modifiers": [],
+      "diagnosis_pointer": "C",
+      "charge": 13.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 13.0,
+  "billing_provider_name": "DALTON JOHN MD",
+  "billing_provider_npi": "2895489435"
+}

@@ -1,0 +1,45 @@
+{
+  "patient_name": "SCHROEDER, ASHLEY J",
+  "patient_dob": "2024-05-24",
+  "insured_id": "TAJ432384123",
+  "diagnosis_codes": [
+    "E78.5",
+    "E66.9",
+    "B34.9",
+    "F41.1"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-08-29",
+      "place_of_service": "11",
+      "procedure_code": "99214",
+      "modifiers": [
+        "25"
+      ],
+      "diagnosis_pointer": "BD",
+      "charge": 201.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-08-29",
+      "place_of_service": "22",
+      "procedure_code": "87880",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 36.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-08-29",
+      "place_of_service": "11",
+      "procedure_code": "71046",
+      "modifiers": [],
+      "diagnosis_pointer": "C",
+      "charge": 104.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 341.0,
+  "billing_provider_name": "REYNOLDS MEDICAL GROUP",
+  "billing_provider_npi": "2928989732"
+}

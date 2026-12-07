@@ -1,0 +1,24 @@
+{
+  "patient_name": "FARMER, CHERYL M",
+  "patient_dob": "1996-09-11",
+  "insured_id": "2JH2H04CA81",
+  "diagnosis_codes": [
+    "Z13.6",
+    "Z79.4",
+    "F41.1"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-22",
+      "place_of_service": "11",
+      "procedure_code": "99203",
+      "modifiers": [],
+      "diagnosis_pointer": "C",
+      "charge": 193.99,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 193.99,
+  "billing_provider_name": "RODRIGUEZ DAVID MD",
+  "billing_provider_npi": "1532203761"
+}

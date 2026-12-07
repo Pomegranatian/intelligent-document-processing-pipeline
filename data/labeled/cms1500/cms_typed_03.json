@@ -1,0 +1,47 @@
+{
+  "patient_name": "CURRY, BRIANNA",
+  "patient_dob": "1985-07-03",
+  "insured_id": "6V78TG5HJ61",
+  "diagnosis_codes": [
+    "Z13.6",
+    "K21.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-08-30",
+      "place_of_service": "11",
+      "procedure_code": "J1100",
+      "modifiers": [
+        "59"
+      ],
+      "diagnosis_pointer": "A",
+      "charge": 17.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-08-30",
+      "place_of_service": "11",
+      "procedure_code": "99204",
+      "modifiers": [
+        "25"
+      ],
+      "diagnosis_pointer": "AB",
+      "charge": 311.75,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-01",
+      "place_of_service": "11",
+      "procedure_code": "99406",
+      "modifiers": [
+        "59"
+      ],
+      "diagnosis_pointer": "AB",
+      "charge": 21.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 349.75,
+  "billing_provider_name": "RODRIGUEZ JAMES MD",
+  "billing_provider_npi": "2575314713"
+}

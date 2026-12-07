@@ -1,0 +1,58 @@
+{
+  "patient_name": "JONES, ANGELA",
+  "patient_dob": "1953-12-10",
+  "insured_id": "8F63GT6PF24",
+  "diagnosis_codes": [
+    "R10.9",
+    "R05.9",
+    "S93.401A",
+    "F32.A",
+    "B34.9",
+    "J45.909",
+    "Z13.6",
+    "K21.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-18",
+      "place_of_service": "22",
+      "procedure_code": "97110",
+      "modifiers": [
+        "GP"
+      ],
+      "diagnosis_pointer": "H",
+      "charge": 186.0,
+      "units": 3.0
+    },
+    {
+      "date_of_service": "2026-10-20",
+      "place_of_service": "11",
+      "procedure_code": "83036",
+      "modifiers": [],
+      "diagnosis_pointer": "DE",
+      "charge": 21.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-18",
+      "place_of_service": "22",
+      "procedure_code": "85025",
+      "modifiers": [],
+      "diagnosis_pointer": "BG",
+      "charge": 34.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-18",
+      "place_of_service": "11",
+      "procedure_code": "36415",
+      "modifiers": [],
+      "diagnosis_pointer": "BDH",
+      "charge": 13.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 254.0,
+  "billing_provider_name": "JOHNSON LEE MD",
+  "billing_provider_npi": "1758223220"
+}

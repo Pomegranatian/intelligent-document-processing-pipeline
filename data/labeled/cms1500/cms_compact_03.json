@@ -1,0 +1,37 @@
+{
+  "patient_name": "ROBERTS, MARK N",
+  "patient_dob": "1983-01-14",
+  "insured_id": "8TE4U86GU27",
+  "diagnosis_codes": [
+    "Z13.6",
+    "R10.9",
+    "G43.909"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-11-05",
+      "place_of_service": "11",
+      "procedure_code": "99204",
+      "modifiers": [
+        "25"
+      ],
+      "diagnosis_pointer": "AB",
+      "charge": 273.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-11-05",
+      "place_of_service": "11",
+      "procedure_code": "99213",
+      "modifiers": [
+        "25"
+      ],
+      "diagnosis_pointer": "ABC",
+      "charge": 111.25,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 384.25,
+  "billing_provider_name": "PORTER KIMBERLY MD",
+  "billing_provider_npi": "2461874929"
+}

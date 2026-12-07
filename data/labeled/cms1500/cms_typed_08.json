@@ -1,0 +1,58 @@
+{
+  "patient_name": "CAIN, SHAWN",
+  "patient_dob": "1960-04-03",
+  "insured_id": "W446530220",
+  "diagnosis_codes": [
+    "M25.561"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-09-06",
+      "place_of_service": "11",
+      "procedure_code": "90471",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 35.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-06",
+      "place_of_service": "02",
+      "procedure_code": "J1100",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 22.75,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-06",
+      "place_of_service": "11",
+      "procedure_code": "99213",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 124.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-06",
+      "place_of_service": "22",
+      "procedure_code": "36415",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 13.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-06",
+      "place_of_service": "22",
+      "procedure_code": "87880",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 43.5,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 238.25,
+  "billing_provider_name": "ANDERSON KEVIN MD",
+  "billing_provider_npi": "1104412022"
+}

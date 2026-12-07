@@ -1,0 +1,52 @@
+{
+  "patient_name": "THOMPSON, CHARLES M",
+  "patient_dob": "1945-09-01",
+  "insured_id": "3J55P84RP66",
+  "diagnosis_codes": [
+    "I10",
+    "J45.909",
+    "R73.03",
+    "E11.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-13",
+      "place_of_service": "02",
+      "procedure_code": "99214",
+      "modifiers": [],
+      "diagnosis_pointer": "D",
+      "charge": 186.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-09",
+      "place_of_service": "11",
+      "procedure_code": "36415",
+      "modifiers": [],
+      "diagnosis_pointer": "ACD",
+      "charge": 13.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-09",
+      "place_of_service": "11",
+      "procedure_code": "G0439",
+      "modifiers": [],
+      "diagnosis_pointer": "ACD",
+      "charge": 180.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-11",
+      "place_of_service": "11",
+      "procedure_code": "99203",
+      "modifiers": [],
+      "diagnosis_pointer": "ACD",
+      "charge": 151.5,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 530.5,
+  "billing_provider_name": "TORRES STEVEN MD",
+  "billing_provider_npi": "2679826430"
+}

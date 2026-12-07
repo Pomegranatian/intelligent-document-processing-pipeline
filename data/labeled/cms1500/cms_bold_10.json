@@ -1,0 +1,75 @@
+{
+  "patient_name": "BROWN, PAMELA S",
+  "patient_dob": "1940-04-23",
+  "insured_id": "3FT9X17DU90",
+  "diagnosis_codes": [
+    "S93.401A"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-09-26",
+      "place_of_service": "11",
+      "procedure_code": "99203",
+      "modifiers": [
+        "25"
+      ],
+      "diagnosis_pointer": "A",
+      "charge": 177.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-26",
+      "place_of_service": "11",
+      "procedure_code": "G0439",
+      "modifiers": [
+        "59"
+      ],
+      "diagnosis_pointer": "A",
+      "charge": 194.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-26",
+      "place_of_service": "02",
+      "procedure_code": "G0008",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 31.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-26",
+      "place_of_service": "11",
+      "procedure_code": "90471",
+      "modifiers": [
+        "59"
+      ],
+      "diagnosis_pointer": "A",
+      "charge": 31.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-26",
+      "place_of_service": "11",
+      "procedure_code": "99395",
+      "modifiers": [
+        "25"
+      ],
+      "diagnosis_pointer": "A",
+      "charge": 204.25,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-27",
+      "place_of_service": "11",
+      "procedure_code": "99204",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 278.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 915.25,
+  "billing_provider_name": "MYERS HEALTH CLINIC",
+  "billing_provider_npi": "1605090848"
+}

@@ -1,0 +1,76 @@
+{
+  "patient_name": "BRIGGS, ELIZABETH",
+  "patient_dob": "1988-01-09",
+  "insured_id": "P262581053",
+  "diagnosis_codes": [
+    "E66.9",
+    "K58.9",
+    "R05.9",
+    "L30.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-06",
+      "place_of_service": "02",
+      "procedure_code": "90686",
+      "modifiers": [],
+      "diagnosis_pointer": "D",
+      "charge": 46.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-06",
+      "place_of_service": "11",
+      "procedure_code": "99214",
+      "modifiers": [
+        "25"
+      ],
+      "diagnosis_pointer": "AD",
+      "charge": 161.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-06",
+      "place_of_service": "22",
+      "procedure_code": "85025",
+      "modifiers": [],
+      "diagnosis_pointer": "C",
+      "charge": 27.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-08",
+      "place_of_service": "02",
+      "procedure_code": "87880",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 40.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-06",
+      "place_of_service": "02",
+      "procedure_code": "36415",
+      "modifiers": [
+        "59"
+      ],
+      "diagnosis_pointer": "ACD",
+      "charge": 17.75,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-06",
+      "place_of_service": "11",
+      "procedure_code": "90471",
+      "modifiers": [
+        "59"
+      ],
+      "diagnosis_pointer": "D",
+      "charge": 32.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 323.75,
+  "billing_provider_name": "CRAWFORD KATHERINE MD",
+  "billing_provider_npi": "1857778967"
+}

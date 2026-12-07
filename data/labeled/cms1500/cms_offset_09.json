@@ -1,0 +1,27 @@
+{
+  "patient_name": "MARTINEZ, CHRISTOPHER W",
+  "patient_dob": "2011-03-09",
+  "insured_id": "MZL656629469",
+  "diagnosis_codes": [
+    "M54.50",
+    "R51.9",
+    "Z79.4",
+    "S93.401A",
+    "E11.9",
+    "B34.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-19",
+      "place_of_service": "22",
+      "procedure_code": "G0439",
+      "modifiers": [],
+      "diagnosis_pointer": "ACF",
+      "charge": 178.25,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 178.25,
+  "billing_provider_name": "MARTINEZ CHRISTOPHER MD",
+  "billing_provider_npi": "1541030080"
+}

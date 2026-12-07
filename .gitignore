@@ -33,3 +33,6 @@ cdk.out/
 data/llm_cache/
 data/agent_cache/
 build/
+
+# Official blank CMS-1500 form: download from cms.gov (see README), do not redistribute
+data/templates/

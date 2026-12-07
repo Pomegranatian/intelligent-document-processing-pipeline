@@ -1,0 +1,42 @@
+{
+  "patient_name": "YOUNG, WILLIAM",
+  "patient_dob": "1957-02-25",
+  "insured_id": "F880895373",
+  "diagnosis_codes": [
+    "J06.9",
+    "J45.909",
+    "B34.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-11-03",
+      "place_of_service": "11",
+      "procedure_code": "G0439",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 180.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-11-01",
+      "place_of_service": "11",
+      "procedure_code": "J1100",
+      "modifiers": [],
+      "diagnosis_pointer": "ABC",
+      "charge": 60.0,
+      "units": 3.0
+    },
+    {
+      "date_of_service": "2026-10-31",
+      "place_of_service": "11",
+      "procedure_code": "87880",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 41.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 281.0,
+  "billing_provider_name": "GONZALES TIMOTHY MD",
+  "billing_provider_npi": "1553611306"
+}

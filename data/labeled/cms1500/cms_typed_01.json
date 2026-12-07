@@ -1,0 +1,22 @@
+{
+  "patient_name": "CAIN, MATTHEW",
+  "patient_dob": "1997-01-18",
+  "insured_id": "3PH9MF5DP50",
+  "diagnosis_codes": [
+    "L30.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-06",
+      "place_of_service": "11",
+      "procedure_code": "99203",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 191.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 191.0,
+  "billing_provider_name": "COLLINS MEDICAL GROUP",
+  "billing_provider_npi": "2554142911"
+}

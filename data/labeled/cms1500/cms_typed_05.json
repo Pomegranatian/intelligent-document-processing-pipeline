@@ -1,0 +1,32 @@
+{
+  "patient_name": "MARTINEZ, SAMANTHA D",
+  "patient_dob": "1978-06-19",
+  "insured_id": "XJE673276621",
+  "diagnosis_codes": [
+    "J45.909",
+    "F32.A"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-09-11",
+      "place_of_service": "11",
+      "procedure_code": "90471",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 34.5,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-11",
+      "place_of_service": "11",
+      "procedure_code": "93000",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 74.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 108.5,
+  "billing_provider_name": "WALL FAMILY PRACTICE",
+  "billing_provider_npi": "2351970993"
+}

@@ -1,0 +1,54 @@
+{
+  "patient_name": "PORTER, FAITH R",
+  "patient_dob": "1992-05-31",
+  "insured_id": "DDU127042206",
+  "diagnosis_codes": [
+    "M54.50",
+    "G43.909",
+    "E55.9",
+    "J06.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-06",
+      "place_of_service": "11",
+      "procedure_code": "99395",
+      "modifiers": [],
+      "diagnosis_pointer": "ABD",
+      "charge": 202.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-05",
+      "place_of_service": "22",
+      "procedure_code": "80053",
+      "modifiers": [],
+      "diagnosis_pointer": "CD",
+      "charge": 42.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-05",
+      "place_of_service": "11",
+      "procedure_code": "90686",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 50.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-08",
+      "place_of_service": "11",
+      "procedure_code": "85025",
+      "modifiers": [
+        "59"
+      ],
+      "diagnosis_pointer": "A",
+      "charge": 31.75,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 325.75,
+  "billing_provider_name": "KIM PRIMARY CARE",
+  "billing_provider_npi": "2984488397"
+}

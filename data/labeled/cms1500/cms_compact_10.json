@@ -1,0 +1,27 @@
+{
+  "patient_name": "BURTON, ERIK",
+  "patient_dob": "1940-06-23",
+  "insured_id": "PBG590602990",
+  "diagnosis_codes": [
+    "D64.9",
+    "Z23",
+    "E66.9",
+    "M54.50",
+    "Z00.00",
+    "F41.1"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-09-10",
+      "place_of_service": "02",
+      "procedure_code": "99204",
+      "modifiers": [],
+      "diagnosis_pointer": "C",
+      "charge": 280.75,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 280.75,
+  "billing_provider_name": "CHAPMAN WENDY MD",
+  "billing_provider_npi": "1367160334"
+}

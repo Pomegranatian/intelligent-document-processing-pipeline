@@ -1,0 +1,61 @@
+{
+  "patient_name": "MCMILLAN, JOHN N",
+  "patient_dob": "1983-09-11",
+  "insured_id": "1XQ3X00TW14",
+  "diagnosis_codes": [
+    "J06.9",
+    "S93.401A"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-09-28",
+      "place_of_service": "11",
+      "procedure_code": "99214",
+      "modifiers": [
+        "25"
+      ],
+      "diagnosis_pointer": "A",
+      "charge": 213.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-28",
+      "place_of_service": "11",
+      "procedure_code": "83036",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 20.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-28",
+      "place_of_service": "11",
+      "procedure_code": "80053",
+      "modifiers": [],
+      "diagnosis_pointer": "AB",
+      "charge": 54.75,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-28",
+      "place_of_service": "11",
+      "procedure_code": "99203",
+      "modifiers": [],
+      "diagnosis_pointer": "AB",
+      "charge": 169.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-28",
+      "place_of_service": "11",
+      "procedure_code": "93000",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 64.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 520.75,
+  "billing_provider_name": "JOHNSON PHYSICIANS LLC",
+  "billing_provider_npi": "2613247487"
+}

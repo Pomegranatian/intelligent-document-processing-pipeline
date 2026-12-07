@@ -1,0 +1,41 @@
+{
+  "patient_name": "MARTIN, MATTHEW B",
+  "patient_dob": "1939-01-17",
+  "insured_id": "5PT9CC5YG01",
+  "diagnosis_codes": [
+    "N39.0",
+    "Z13.6"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-09-13",
+      "place_of_service": "11",
+      "procedure_code": "85025",
+      "modifiers": [],
+      "diagnosis_pointer": "AB",
+      "charge": 26.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-11",
+      "place_of_service": "11",
+      "procedure_code": "90686",
+      "modifiers": [],
+      "diagnosis_pointer": "AB",
+      "charge": 47.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-09-11",
+      "place_of_service": "22",
+      "procedure_code": "99395",
+      "modifiers": [],
+      "diagnosis_pointer": "AB",
+      "charge": 186.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 259.0,
+  "billing_provider_name": "WALTON BILLY MD",
+  "billing_provider_npi": "1414364723"
+}

@@ -1,0 +1,36 @@
+{
+  "patient_name": "BENNETT, ANTHONY",
+  "patient_dob": "1976-03-11",
+  "insured_id": "Z517670749",
+  "diagnosis_codes": [
+    "G43.909",
+    "B34.9",
+    "Z13.6",
+    "S93.401A",
+    "M79.18",
+    "R10.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-04",
+      "place_of_service": "11",
+      "procedure_code": "80053",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 44.99,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-04",
+      "place_of_service": "11",
+      "procedure_code": "71046",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 97.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 141.99,
+  "billing_provider_name": "CLARK HEALTH CLINIC",
+  "billing_provider_npi": "1418827907"
+}
