@@ -87,7 +87,7 @@ def aggregate(scores: list[DocScore]) -> dict:
     n = len(scores)
     if n == 0:
         return {"docs": 0}
-    per_field = {f: sum(s.fields[f] for s in scores) / n for f in SCALAR_FIELDS}
+    per_field = {f: sum(s.fields[f] for s in scores) / n for f in scores[0].fields}  # any doc type
     return {
         "docs": n,
         "field_accuracy": sum(s.field_accuracy for s in scores) / n,

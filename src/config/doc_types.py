@@ -71,7 +71,39 @@ def _invoice() -> DocType:
     )
 
 
-_FACTORIES: dict[str, Callable[[], DocType]] = {"invoice": _invoice}
+def _cms1500() -> DocType:
+    from src.agent.loop_cms1500 import AGENT_VERSION, AUTO_FILE_THRESHOLD, process_claim
+    from src.agent.validators_cms1500 import page_text_from_textract, validate_claim
+    from src.eval.score_cms1500 import score_claim
+    from src.extract.cms1500_baseline import queries_to_claim
+    from src.extract.cms1500_queries import CMS1500_QUERIES
+    from src.extract.cms1500_structure import PROMPT_VERSION, structure_claim
+    from src.schema.cms1500 import SCALAR_FIELDS, Cms1500Claim
+
+    return DocType(
+        name="cms1500",
+        label="Medical claim (CMS-1500)",
+        schema=Cms1500Claim,
+        scalar_fields=list(SCALAR_FIELDS),
+        number_fields=["total_charge"],
+        table_field="service_lines",
+        table_columns=["date_of_service", "place_of_service", "procedure_code", "modifiers",
+                       "diagnosis_pointer", "charge", "units"],
+        textract_method="analyze_document_queries",
+        prompt_version=PROMPT_VERSION,
+        agent_version=AGENT_VERSION,
+        auto_file_threshold=AUTO_FILE_THRESHOLD,
+        baseline=queries_to_claim,
+        structure=structure_claim,
+        agent=process_claim,
+        validate=validate_claim,
+        page_text=page_text_from_textract,
+        score=score_claim,
+        textract_queries=list(CMS1500_QUERIES),
+    )
+
+
+_FACTORIES: dict[str, Callable[[], DocType]] = {"invoice": _invoice, "cms1500": _cms1500}
 _LOADED: dict[str, DocType] = {}
 
 DOC_TYPE_NAMES: list[str] = list(_FACTORIES)
