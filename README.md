@@ -5,7 +5,7 @@
 > - **For:** teams that process invoices or medical claims and want only checked, confident extractions filed without a person, with every number measured on labeled data.
 > - **Result (held-out, never used for tuning):** invoices 93.2% fully correct with Haiku and 97.7% auto-filed by the agent, 1 of them wrong (0 wrong of 43 after post-hoc guards); claims 40% fully correct (8 of 20) with the agent, 9 of 20 auto-filed, of which 1 was wrong.
 
-**Status (2026-12-09):** invoices run end to end on AWS (manual deployment). Document types are config-driven. CMS-1500 claims are measured offline on cached Textract output (all three approaches, dev and held-out, held-out run once) but are not deployed to the cloud pipeline yet: the Lambda's role allows only `AnalyzeExpense` so far. Infrastructure as code (CDK) is next.
+**Status (2026-12-09):** invoices and CMS-1500 claims both run end to end on AWS (manual deployment); the eval numbers below come from cached Textract output (all three approaches, dev and held-out, held-out run once). Document types are config-driven. The review app has not been tested with claims yet. Infrastructure as code (CDK) is next.
 
 **Invoices (held-out: 44 synthetic documents, 2 layouts never used for tuning):**
 - Fully correct: **70.5%** with Textract alone, **93.2%** with Textract + Claude Haiku 4.5.
@@ -22,7 +22,7 @@ Every number comes from a run on labeled data; dev and held-out are reported sep
 
 ## Architecture
 
-Invoices run through this path in the cloud. CMS-1500 claims use the same steps with Textract Queries (AnalyzeDocument) and are measured offline so far.
+Invoices and CMS-1500 claims both run through this path in the cloud. Claims use Textract Queries (AnalyzeDocument) instead of AnalyzeExpense.
 
 ```mermaid
 flowchart TD
@@ -242,7 +242,8 @@ Approaches: `textract`, `haiku`, `agent` (invoice v1 / cms-agent-v1), `agent_v2`
 s3://<bucket>/<customer_id>/<doc_type>/<doc_id>.pdf   (upload)
    -> S3 event (only keys ending in .pdf)
    -> Lambda idp-process-document (Python 3.12, 1 GB, 120 s timeout, 1 async retry, events expire after 1 h)
-        Textract AnalyzeExpense -> raw output saved as <doc_id>.textract.json next to the upload
+        Textract (AnalyzeExpense for invoices, AnalyzeDocument with Queries for claims)
+          -> raw output saved as <doc_id>.textract.json next to the upload
         Haiku structuring -> checks -> scoped corrections -> blind image check on scans -> route
    -> DynamoDB idp-documents (partition key customer_id, sort key doc_id): status auto_filed | needs_review
       | failed, extracted fields, failed checks, disputed fields with both readings, cost, latency, versions, trace
@@ -254,7 +255,7 @@ Review app (Streamlit, local, your own AWS credentials)
       to idp-audit (who, when, AWS identity, before, after, changed fields, note)
 ```
 
-- **Least privilege:** the Lambda's role can read `.pdf` and read/write `.textract.json` in one bucket, call `AnalyzeExpense`, invoke one Haiku inference profile, get/put/update items in one table, and send messages to one queue. Nothing else, and it cannot read or write the audit table. See `infra/manual/lambda-permissions.template.json`; the account id is filled in at deploy time and never committed.
+- **Least privilege:** the Lambda's role can read `.pdf` and read/write `.textract.json` in one bucket, call `AnalyzeExpense` and `AnalyzeDocument`, invoke one Haiku inference profile, get/put/update items in one table, and send messages to one queue. Nothing else, and it cannot read or write the audit table. See `infra/manual/lambda-permissions.template.json`; the account id is filled in at deploy time and never committed.
 - **Idempotency:** a document is identified by customer, doc id and the S3 ETag (content hash). A repeated event for a finished document is skipped before any paid call, and the DynamoDB write is conditional.
 - **Data separation:** the customer id is the first part of every S3 key and the DynamoDB partition key.
 - **Bucket:** public access blocked, default encryption (SSE-S3), tagged `project=idp`. Logs are kept 14 days.
@@ -276,6 +277,8 @@ Review app (Streamlit, local, your own AWS credentials)
 |---|---|---|
 | Text file uploaded as `.pdf` | 2 Lambda runs, record stuck at `processing`, event in the dead-letter queue about 90 s later | 1 run, record `failed` with `UnsupportedDocumentException` 11 s after upload, no retry, nothing in the queue |
 | Human review of `inv_classic_15` (vendor disputed) | | Reviewer corrected the vendor to "Larson, Dodson and Vance" (matches the label); record `human_approved`; audit entry `approve_with_edits`, changed fields `vendor_name`, before and after stored, same timestamp as the document update |
+
+**First claim in the cloud (2026-12-09):** a dev claim (`cms_bold_05`, one service line) uploaded as `demo-customer/cms1500/day10_claim_check.pdf` was auto-filed 12 s after upload (handler 7.7 s), confidence 0.9884, $0.0215 (Textract Queries $0.015, Haiku $0.0065), no checks failed, versions cms-v2 / cms-agent-v1 / threshold 0.8 from the registry. Scored against its label: fully correct. One simple claim shows the wiring works; it is not a measurement.
 
 The first version left failed documents stuck in `processing`, where no reviewer would ever see them; the table shows that run and the fixed one.
 

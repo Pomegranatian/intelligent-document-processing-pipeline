@@ -86,3 +86,16 @@ def test_scoped_merge_keeps_other_fields():
     merged, discarded = scoped_merge(prev, proposed, allowed)
     assert merged.billing_provider_name == "SMITH JOHN MD" and merged.patient_name == "DOE, JANE A"
     assert discarded and discarded[0].startswith("patient_name")
+
+
+def test_analyze_cached_uses_frozen_queries(monkeypatch):
+    from pathlib import Path
+
+    from src.extract import textract_client
+    from src.extract.cms1500_queries import CMS1500_QUERIES, QUERIES_VERSION
+
+    seen = {}
+    monkeypatch.setattr(textract_client, "analyze_queries_cached",
+                        lambda f, t, q, v, allow_call: seen.update(q=q, v=v, allow=allow_call) or {})
+    textract_client.analyze_cached(Path("x.pdf"), "cms1500", allow_call=False)
+    assert seen == {"q": CMS1500_QUERIES, "v": QUERIES_VERSION, "allow": False}

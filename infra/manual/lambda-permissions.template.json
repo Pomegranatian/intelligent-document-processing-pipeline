@@ -20,9 +20,9 @@
       "Resource": "arn:aws:s3:::${BUCKET}/*.textract.json"
     },
     {
-      "Sid": "TextractExpense",
+      "Sid": "TextractExpenseAndQueries",
       "Effect": "Allow",
-      "Action": "textract:AnalyzeExpense",
+      "Action": ["textract:AnalyzeExpense", "textract:AnalyzeDocument"],
       "Resource": "*"
     },
     {

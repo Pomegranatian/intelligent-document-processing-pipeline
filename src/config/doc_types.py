@@ -36,6 +36,7 @@ class DocType:
     page_text: Callable[[dict], str]           # Textract response -> plain page text for checks
     score: Callable[..., Any]                  # (doc_id, pred, truth) -> DocScore
     textract_queries: list[dict] = field(default_factory=list)  # for analyze_document_queries
+    textract_queries_version: str | None = None  # frozen queries version; part of the Textract cache record
     eval_agent_approach: str = "agent"         # run_eval approach that matches the deployed agent (CI gate)
 
     def build(self, fields: dict) -> BaseModel:
@@ -78,7 +79,7 @@ def _cms1500() -> DocType:
     from src.agent.validators_cms1500 import page_text_from_textract, validate_claim
     from src.eval.score_cms1500 import score_claim
     from src.extract.cms1500_baseline import queries_to_claim
-    from src.extract.cms1500_queries import CMS1500_QUERIES
+    from src.extract.cms1500_queries import CMS1500_QUERIES, QUERIES_VERSION
     from src.extract.cms1500_structure import PROMPT_VERSION, structure_claim
     from src.schema.cms1500 import SCALAR_FIELDS, Cms1500Claim
 
@@ -102,6 +103,7 @@ def _cms1500() -> DocType:
         page_text=page_text_from_textract,
         score=score_claim,
         textract_queries=list(CMS1500_QUERIES),
+        textract_queries_version=QUERIES_VERSION,
     )
 
 

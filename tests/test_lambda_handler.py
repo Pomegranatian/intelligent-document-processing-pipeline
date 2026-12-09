@@ -199,3 +199,31 @@ def test_failure_never_overwrites_a_finished_record():
     table.items[("acme", "d")] = {"customer_id": "acme", "doc_id": "d", "status": "human_approved"}
     _record_failure(table, {"customer_id": "acme", "doc_id": "d"}, "X", "boom", False, 1)
     assert table.items[("acme", "d")]["status"] == "human_approved"
+
+
+def test_claim_reuses_textract_only_for_the_frozen_queries(handler, monkeypatch):
+    """cms1500 keys are processed; a saved Textract output is reused only if made with the current queries."""
+    import json
+
+    from src.config import doc_types
+    from src.schema.cms1500 import Cms1500Claim
+
+    h, calls = handler
+    dt = doc_types.get("cms1500")
+
+    def fake_claim_agent(doc_id, tx, allow_call, version):
+        return SimpleNamespace(route="review", confidence=0.0, document=Cms1500Claim(), failures=[],
+                               review_fields=[], escalated=False, attempts=0, cost_usd=0.02,
+                               latency_s=5.0, trace=[])
+
+    monkeypatch.setitem(doc_types._LOADED, "cms1500", replace(dt, agent=fake_claim_agent))
+    s3, table = FakeS3(SAMPLE_PDF), FakeTable()
+    saved = "acme/cms1500/claim-1.textract.json"
+    s3.objects[saved] = json.dumps({"_idp_meta": {"etag": "c1", "queries_version": "q-old"}}).encode()
+    out = h.process_object("bkt", "acme/cms1500/claim-1.pdf", "c1", s3_client=s3, table=table)
+    assert out["status"] == "needs_review" and calls["textract"] == 1  # old queries: paid for a fresh call
+    assert table.items[("acme", "claim-1")]["textract_reused"] is False
+
+    s3.objects[saved] = json.dumps({"_idp_meta": {"etag": "c2", "queries_version": dt.textract_queries_version}}).encode()
+    h.process_object("bkt", "acme/cms1500/claim-1.pdf", "c2", s3_client=s3, table=table)
+    assert calls["textract"] == 1 and table.items[("acme", "claim-1")]["textract_reused"] is True

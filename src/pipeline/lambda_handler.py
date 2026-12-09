@@ -169,7 +169,8 @@ def _run_attempt(bucket, key, etag, customer_id, doc_type, doc_id, attempt, s3_c
 
     start = time.perf_counter()
     textract_key = f"{customer_id}/{doc_type}/{doc_id}.textract.json"
-    textract = _load_saved_textract(s3_client, bucket, textract_key, etag)
+    dt = doc_types.get(doc_type)
+    textract = _load_saved_textract(s3_client, bucket, textract_key, etag, dt.textract_queries_version)
     textract_reused = textract is not None
     if textract_reused:
         textract.setdefault("_idp_meta", {})["source_file"] = str(local)
@@ -182,7 +183,6 @@ def _run_attempt(bucket, key, etag, customer_id, doc_type, doc_id, attempt, s3_c
         textract["_idp_meta"]["etag"] = etag
         s3_client.put_object(Bucket=bucket, Key=textract_key, ContentType="application/json",
                              Body=json.dumps(textract, default=str).encode())
-    dt = doc_types.get(doc_type)
     result = dt.agent(local_id, textract, allow_call=True, version="v2")
     status = "auto_filed" if result.route == "auto_file" else "needs_review"
 
@@ -233,7 +233,8 @@ def _run_attempt(bucket, key, etag, customer_id, doc_type, doc_id, attempt, s3_c
     return {"key": key, "status": status, "confidence": result.confidence}
 
 
-def _load_saved_textract(s3_client, bucket: str, key: str, etag: str) -> dict | None:
+def _load_saved_textract(s3_client, bucket: str, key: str, etag: str,
+                         queries_version: str | None = None) -> dict | None:
     """Textract output saved by an earlier attempt for the same content, if any."""
     try:
         body = s3_client.get_object(Bucket=bucket, Key=key)["Body"].read()
@@ -242,7 +243,10 @@ def _load_saved_textract(s3_client, bucket: str, key: str, etag: str) -> dict | 
             return None
         raise
     data = json.loads(body)
-    return data if data.get("_idp_meta", {}).get("etag") == etag else None
+    meta = data.get("_idp_meta", {})
+    if meta.get("etag") != etag or meta.get("queries_version") != queries_version:
+        return None  # other content, or made with other Textract Queries: pay for a fresh call
+    return data
 
 
 def _emit_metrics(doc_type: str, processed: int = 0, auto_filed: int = 0, needs_review: int = 0,

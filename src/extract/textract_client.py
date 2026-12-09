@@ -54,9 +54,13 @@ def analyze_cached(file_path: Path, doc_type: str, *, allow_call: bool = False) 
     """Textract output for one file, using the Textract method configured for its document type."""
     from src.config.doc_types import get
 
-    method = get(doc_type).textract_method
+    dt = get(doc_type)
+    method = dt.textract_method
     if method == "analyze_expense":
         return analyze_expense_cached(file_path, doc_type, allow_call=allow_call)
+    if method == "analyze_document_queries":
+        return analyze_queries_cached(file_path, doc_type, dt.textract_queries, dt.textract_queries_version,
+                                      allow_call=allow_call)
     raise NotImplementedError(f"Textract method {method!r} for {doc_type} is not built yet")
 
 
