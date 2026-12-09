@@ -12,7 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SHARED = ["src/eval/run_eval.py", "src/eval/ci_gate.py", "src/pipeline/lambda_handler.py",
           "src/ui/app.py", "src/ui/review.py"]
 TYPE_SPECIFIC = ("src.schema.invoice", "src.agent.validators_invoice", "src.agent.loop",
-                 "src.extract.textract_baseline", "src.extract.bedrock_structure")
+                 "src.extract.textract_baseline", "src.extract.bedrock_structure",
+                 "src.schema.cms1500", "src.agent.validators_cms1500", "src.agent.loop_cms1500",
+                 "src.extract.cms1500_baseline", "src.extract.cms1500_structure", "src.extract.cms1500_queries",
+                 "src.eval.score_cms1500")
 TYPE_SPECIFIC_NAMES = {"score_invoice"}  # src.eval.score also holds the shared DocScore / aggregate
 
 
@@ -21,6 +24,7 @@ def test_every_type_is_complete():
         fields = set(dt.schema.model_fields)
         assert set(dt.scalar_fields) <= fields and set(dt.number_fields) <= set(dt.scalar_fields)
         assert dt.table_field in fields
+        assert set(dt.list_fields) <= fields and not set(dt.list_fields) & set(dt.scalar_fields)
         row_model = dt.schema.model_fields[dt.table_field].annotation.__args__[0]
         assert dt.table_columns == list(row_model.model_fields)
         assert dt.textract_method in ("analyze_expense", "analyze_document_queries")

@@ -32,11 +32,12 @@ class DocType:
     baseline: Callable[[dict], BaseModel]      # approach 1: Textract output mapped to the schema, no LLM
     structure: Callable[..., tuple[BaseModel, dict]]   # approach 2: (doc_id, textract, allow_call) -> (doc, log)
     agent: Callable[..., Any]                  # approach 3: (doc_id, textract, allow_call, version) -> AgentResult
-    validate: Callable[[BaseModel, str], list]         # (doc, page_text) -> failures
+    validate: Callable[..., list]              # (doc, page_text, response=textract) -> failures
     page_text: Callable[[dict], str]           # Textract response -> plain page text for checks
     score: Callable[..., Any]                  # (doc_id, pred, truth) -> DocScore
     textract_queries: list[dict] = field(default_factory=list)  # for analyze_document_queries
     textract_queries_version: str | None = None  # frozen queries version; part of the Textract cache record
+    list_fields: list[str] = field(default_factory=list)  # lists of codes, edited as comma-separated text
     eval_agent_approach: str = "agent"         # run_eval approach that matches the deployed agent (CI gate)
 
     def build(self, fields: dict) -> BaseModel:
@@ -104,6 +105,7 @@ def _cms1500() -> DocType:
         score=score_claim,
         textract_queries=list(CMS1500_QUERIES),
         textract_queries_version=QUERIES_VERSION,
+        list_fields=["diagnosis_codes"],
     )
 
 

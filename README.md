@@ -5,7 +5,7 @@
 > - **For:** teams that process invoices or medical claims and want only checked, confident extractions filed without a person, with every number measured on labeled data.
 > - **Result (held-out, never used for tuning):** invoices 93.2% fully correct with Haiku and 97.7% auto-filed by the agent, 1 of them wrong (0 wrong of 43 after post-hoc guards); claims 40% fully correct (8 of 20) with the agent, 9 of 20 auto-filed, of which 1 was wrong.
 
-**Status (2026-12-09):** invoices and CMS-1500 claims both run end to end on AWS (manual deployment); the eval numbers below come from cached Textract output (all three approaches, dev and held-out, held-out run once). Document types are config-driven. The review app has not been tested with claims yet. Infrastructure as code (CDK) is next.
+**Status (2026-12-09):** invoices and CMS-1500 claims both run end to end on AWS (manual deployment); the eval numbers below come from cached Textract output (all three approaches, dev and held-out, held-out run once). Document types are config-driven. Infrastructure as code (CDK) is next.
 
 **Invoices (held-out: 44 synthetic documents, 2 layouts never used for tuning):**
 - Fully correct: **70.5%** with Textract alone, **93.2%** with Textract + Claude Haiku 4.5.
@@ -279,6 +279,8 @@ Review app (Streamlit, local, your own AWS credentials)
 | Human review of `inv_classic_15` (vendor disputed) | | Reviewer corrected the vendor to "Larson, Dodson and Vance" (matches the label); record `human_approved`; audit entry `approve_with_edits`, changed fields `vendor_name`, before and after stored, same timestamp as the document update |
 
 **First claim in the cloud (2026-12-09):** a dev claim (`cms_bold_05`, one service line) uploaded as `demo-customer/cms1500/day10_claim_check.pdf` was auto-filed 12 s after upload (handler 7.7 s), confidence 0.9884, $0.0215 (Textract Queries $0.015, Haiku $0.0065), no checks failed, versions cms-v2 / cms-agent-v1 / threshold 0.8 from the registry. Scored against its label: fully correct. One simple claim shows the wiring works; it is not a measurement.
+
+**First claim reviewed (2026-12-09):** a second dev claim (`cms_bold_02`) went to `needs_review` 18 s after upload ($0.0294): Haiku took the box 32 facility `ERICKSON CLINIC` as the billing provider, the box 33 position check flagged it, and the correction step escalated. In the review app the reviewer changed the name to `GONZALES TIMOTHY MD` (matches the label; the claim is then fully correct) and approved it. The record became `human_approved`, and the audit entry `approve_with_edits` stores `changed_fields` `[billing_provider_name]`, before and after, the reviewer and the AWS identity, with the same timestamp as the document update. Getting there needed three review-app fixes for claims: lists (diagnosis codes, modifiers) are edited as comma-separated text, the audit view shows changed rows of any table, and the app's re-check now passes Textract's word positions, so position checks run on edited values (before, it said "all checks pass" with the wrong name still in the form).
 
 The first version left failed documents stuck in `processing`, where no reviewer would ever see them; the table shows that run and the fixed one.
 

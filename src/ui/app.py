@@ -10,6 +10,7 @@ import re
 import sys
 import time
 from pathlib import Path
+from typing import get_origin
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -24,7 +25,8 @@ from pydantic import ValidationError  # noqa: E402
 
 from src.config import doc_types  # noqa: E402
 from src.config.settings import AWS_REGION, IDP_BUCKET, IDP_CUSTOMER_ID, IDP_TABLE  # noqa: E402
-from src.ui.review import decision_transaction, to_plain  # noqa: E402
+from src.ui.review import (decision_transaction, pick, rows_for_editor, rows_from_editor,  # noqa: E402
+                           split_list, to_plain)
 
 AUDIT_TABLE = "idp-audit"
 DOC_TYPES = {t.name: t.label for t in doc_types.all_types()}  # from the registry
@@ -125,8 +127,8 @@ with queue_tab:
     if not queue:
         st.info("Nothing to review.")
     else:
-        pick = st.selectbox("Document", [d["doc_id"] for d in queue])
-        item = next(d for d in queue if d["doc_id"] == pick)
+        pick_id = st.selectbox("Document", [d["doc_id"] for d in queue])
+        item = next(d for d in queue if d["doc_id"] == pick_id)
         left, right = st.columns([1, 1])
         with left:
             st.image(page_image(item["s3_key"]), caption=item["s3_key"], use_container_width=True)
@@ -144,21 +146,25 @@ with queue_tab:
             edited = {}
             for fld in dt.scalar_fields:
                 val = before.get(fld)
-                text = st.text_input(fld, "" if val is None else str(val), key=f"{pick}-{fld}")
+                text = st.text_input(fld, "" if val is None else str(val), key=f"{pick_id}-{fld}")
                 edited[fld] = None if text.strip() == "" else text.strip()
+            for fld in dt.list_fields:  # e.g. diagnosis codes, in order
+                text = st.text_input(f"{fld} (comma-separated, in order)", ", ".join(before.get(fld) or []),
+                                     key=f"{pick_id}-{fld}")
+                edited[fld] = split_list(text)
             for fld in dt.number_fields:
                 if edited[fld] is not None:
                     try:
                         edited[fld] = float(edited[fld].replace(",", ""))
                     except ValueError:
                         st.error(f"{fld} must be a number")
-            lines = pd.DataFrame(before.get(dt.table_field) or [], columns=dt.table_columns)
-            lines = st.data_editor(lines, num_rows="dynamic", key=f"{pick}-lines", use_container_width=True)
-            edited[dt.table_field] = [  # keep rows where any cell is filled in
-                {k: (None if pd.isna(v) else v) for k, v in row.items()}
-                for row in lines.to_dict("records")
-                if any(not pd.isna(v) and str(v).strip() for v in row.values())
-            ]
+            row_model = dt.schema.model_fields[dt.table_field].annotation.__args__[0]
+            list_cols = [c for c, f in row_model.model_fields.items() if get_origin(f.annotation) is list]
+            lines = pd.DataFrame(rows_for_editor(before.get(dt.table_field) or [], list_cols), columns=dt.table_columns)
+            if list_cols:
+                st.caption(f"{', '.join(list_cols)}: comma-separated")
+            lines = st.data_editor(lines, num_rows="dynamic", key=f"{pick_id}-lines", use_container_width=True)
+            edited[dt.table_field] = rows_from_editor(lines.to_dict("records"), list_cols)
 
             try:
                 after_inv = dt.build({**edited, "confidence": 1.0})
@@ -168,21 +174,21 @@ with queue_tab:
                 st.stop()
             tx = saved_textract(item)
             if tx:
-                problems = dt.validate(after_inv, dt.page_text(tx))
+                problems = dt.validate(after_inv, dt.page_text(tx), response=tx)  # incl. position checks
                 if problems:
                     st.markdown("**Checks on your edited values** (you can still approve)")
                     for p in problems:
                         st.caption(f"⚠ [{p.check}] {p.message}")
                 else:
                     st.caption("All checks pass on the edited values.")
-            note = st.text_input("Note for the audit log (optional)", key=f"{pick}-note")
+            note = st.text_input("Note for the audit log (optional)", key=f"{pick_id}-note")
             after = after_inv.model_dump()
             c1, c2 = st.columns(2)
             for col, action, label in ((c1, "approve", "Approve and file"), (c2, "reject", "Reject")):
-                if col.button(label, key=f"{pick}-{action}", type="primary" if action == "approve" else "secondary"):
+                if col.button(label, key=f"{pick_id}-{action}", type="primary" if action == "approve" else "secondary"):
                     try:
                         items = decision_transaction(
-                            table=IDP_TABLE, audit_table=AUDIT_TABLE, customer_id=customer, doc_id=pick,
+                            table=IDP_TABLE, audit_table=AUDIT_TABLE, customer_id=customer, doc_id=pick_id,
                             action=action, before=before, after=after, reviewer=reviewer,
                             aws_identity=aws()["identity"], note=note)
                         aws()["ddb"].transact_write_items(TransactItems=items)
@@ -233,6 +239,6 @@ with audit_tab:
                 st.write(f"Note: {e['note']}")
             b, a = st.columns(2)
             b.markdown("**Before**")
-            b.json({k: e["before"].get(k) for k in e["changed_fields"] if not k.startswith("line_items")} or e["before"])
+            b.json({k: pick(e["before"], k) for k in e["changed_fields"]} or e["before"])
             a.markdown("**After**")
-            a.json({k: e["after"].get(k) for k in e["changed_fields"] if not k.startswith("line_items")} or e["after"])
+            a.json({k: pick(e["after"], k) for k in e["changed_fields"]} or e["after"])

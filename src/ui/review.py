@@ -10,6 +10,7 @@ Either both writes happen or neither does, so there is never an edit without an 
 from __future__ import annotations
 
 import json
+import math
 from datetime import datetime, timezone
 from decimal import Decimal
 
@@ -88,3 +89,43 @@ def decision_transaction(*, table: str, audit_table: str, customer_id: str, doc_
             "ConditionExpression": "attribute_not_exists(audit_id)",
         }},
     ]
+
+
+# ---- table editing helpers (Streamlit's table editor cannot edit list cells, e.g. claim modifiers)
+
+def is_blank(v) -> bool:
+    if v is None or (isinstance(v, float) and math.isnan(v)):
+        return True
+    if isinstance(v, (list, tuple)):
+        return len(v) == 0
+    return str(v).strip() == ""
+
+
+def split_list(text) -> list[str]:
+    """'25, 59' -> ['25', '59']; blank -> []."""
+    return [] if is_blank(text) else [p.strip() for p in str(text).split(",") if p.strip()]
+
+
+def rows_for_editor(rows: list[dict], list_cols: list[str]) -> list[dict]:
+    """List cells become comma-separated text so the editor can change them."""
+    return [{k: (", ".join(v) if k in list_cols and isinstance(v, list) else v) for k, v in r.items()} for r in rows]
+
+
+def rows_from_editor(records: list[dict], list_cols: list[str]) -> list[dict]:
+    """Editor rows back to schema rows: blanks -> None (or [] for list columns); empty rows dropped."""
+    out = []
+    for r in records:
+        if all(is_blank(v) for v in r.values()):
+            continue
+        out.append({k: (split_list(v) if k in list_cols else (None if is_blank(v) else v)) for k, v in r.items()})
+    return out
+
+
+def pick(doc: dict, key: str):
+    """Value of a changed_fields entry: 'total' -> doc['total'], 'service_lines[2]' -> 2nd row."""
+    if key.endswith("]") and "[" in key:
+        name, idx = key[:-1].split("[")
+        rows = doc.get(name) or []
+        i = int(idx) - 1
+        return rows[i] if 0 <= i < len(rows) else None
+    return doc.get(key)

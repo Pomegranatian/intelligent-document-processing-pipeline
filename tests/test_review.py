@@ -37,3 +37,19 @@ def test_reviewer_required_and_reject_keeps_values():
                                  before=BEFORE, after={**BEFORE, "total": 99.0}, reviewer="S", aws_identity="x")
     assert items[0]["Update"]["ExpressionAttributeValues"][":s"] == {"S": "rejected"}
     assert items[1]["Put"]["Item"]["changed_fields"] == {"L": []}
+
+
+def test_table_editor_round_trip_with_list_cells():
+    from src.ui.review import pick, rows_for_editor, rows_from_editor, split_list
+
+    rows = [{"procedure_code": "99214", "modifiers": ["25"], "charge": 161.0},
+            {"procedure_code": "90686", "modifiers": [], "charge": 46.0}]
+    shown = rows_for_editor(rows, ["modifiers"])
+    assert shown[0]["modifiers"] == "25" and shown[1]["modifiers"] == ""
+    edited = shown + [{"procedure_code": None, "modifiers": "", "charge": float("nan")}]  # empty row added
+    edited[1]["modifiers"] = "59, GT"
+    back = rows_from_editor(edited, ["modifiers"])
+    assert back == [rows[0], {"procedure_code": "90686", "modifiers": ["59", "GT"], "charge": 46.0}]
+    assert split_list(" E11.9, ,I10 ") == ["E11.9", "I10"]
+    doc = {"total": 5, "service_lines": rows}
+    assert pick(doc, "total") == 5 and pick(doc, "service_lines[2]") == rows[1] and pick(doc, "service_lines[9]") is None

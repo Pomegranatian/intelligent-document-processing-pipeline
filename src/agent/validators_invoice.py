@@ -57,7 +57,9 @@ def _tolerance(inv: Invoice) -> float:
     return 0.51 if whole else 0.011
 
 
-def validate_invoice(inv: Invoice, page_text: str, today: date | None = None) -> list[Failure]:
+def validate_invoice(inv: Invoice, page_text: str, today: date | None = None,
+                     response: dict | None = None) -> list[Failure]:
+    """`response` is accepted for the shared interface; invoice checks only need the page text."""
     today = today or date.today()
     fails: list[Failure] = []
     tol = _tolerance(inv)
