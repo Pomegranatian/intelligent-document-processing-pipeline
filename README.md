@@ -215,7 +215,7 @@ On dev, all the checks together flag all 15 claims Haiku got wrong and 1 of 15 i
 
 ## Reproduce the evals
 
-The full evals read cached Textract output, which is not in this repo (only the 12-invoice CI subset in `data/ci/` is committed). **Rerunning them from scratch needs new Textract calls, which cost money:** about $0.01 per invoice and $0.015 per claim, so about $1.10 for the 110 invoices and $0.75 for the 50 claims at current prices, plus a few cents of Haiku calls for any output not cached. Textract's output for the same file can vary between calls, so a fresh run may differ slightly from the tables.
+The full evals read cached Textract output, which is not in this repo (only the CI subset in `data/ci/`, 12 dev invoices and 12 dev claims, is committed). **Rerunning them from scratch needs new Textract calls, which cost money:** about $0.01 per invoice and $0.015 per claim, so about $1.10 for the 110 invoices and $0.75 for the 50 claims at current prices, plus a few cents of Haiku calls for any output not cached. Textract's output for the same file can vary between calls, so a fresh run may differ slightly from the tables.
 
 ```bash
 python -m data_gen.make_invoices                        # 110 invoice PDFs + labels (free, seed 42)
@@ -288,12 +288,13 @@ streamlit run src/ui/app.py                  # local review app (upload, review 
 
 ## Tests and the CI eval gate
 
-GitHub Actions (`.github/workflows/eval.yml`) runs on every push and pull request: the unit tests, then an eval gate (`src/eval/ci_gate.py`) that scores all three approaches on a committed subset of 12 dev invoices (`data/ci/`, 3 MB) and fails the build on any quality regression.
+GitHub Actions (`.github/workflows/eval.yml`) runs on every push and pull request: the unit tests, then an eval gate (`src/eval/ci_gate.py`) that scores all three approaches on a committed subset of 12 dev invoices and 12 dev CMS-1500 claims (`data/ci/`, 7.2 MB) and fails the build on any quality regression.
 
-- **No AWS in CI.** The subset includes the cached Textract, Haiku and image-check outputs for those 12 documents, so the job has no AWS credentials and costs nothing. If a change needs a model output that is not cached (for example a new prompt version), those documents count as missing and the gate fails, asking for a local rerun.
+- **No AWS in CI.** The subset includes the cached Textract, Haiku, correction and image-check outputs for those 24 documents, so the job has no AWS credentials and costs nothing. If a change needs a model output that is not cached (for example a new prompt version), those documents count as missing and the gate fails, asking for a local rerun.
 - **What fails the build:** any metric lower than the committed baseline (`data/ci/baseline.json`), any document that used to be fully correct and no longer is, any missing document, and, regardless of the baseline, any document auto-filed that is not fully correct. Everything is cached, so results are deterministic and no tolerance is needed.
-- **Dev documents only.** The subset covers all 3 dev layouts, scans, every currency, and each agent path (clean auto-file, successful correction, failed correction, image-check dispute, row-pairing false alarm). Held-out documents are never part of the gate.
-- **Checked by breaking things on purpose:** lowering the auto-file threshold from 0.80 to 0.4 failed the gate (2 wrong documents auto-filed), and mapping Textract's vendor address into the vendor name failed it (fully correct 75% -> 0% for Textract only). Both runs used a scratch copy of the repo with no AWS credentials.
+- **Dev documents only.** The invoices cover all 3 dev layouts, scans, every currency, and each agent path (clean auto-file, successful correction, failed correction, image-check dispute, row-pairing false alarm). The claims cover all 3 dev print styles and each claims agent path (clean auto-file, three successful corrections, escalations for the box 32 name, a repeated code, a bad NPI and missed codes, a correct scan flagged by an OCR misread, and two correction attempts). Held-out documents are never part of the gate.
+- **No claim PDFs.** The filled claim forms contain the CMS form, which this repo does not redistribute, so the claims subset is the Textract JSON (with the unused polygon geometry removed to save space), labels and cached model outputs. The claims agent reads nothing else, and the subset reproduces the full dev run claim for claim on all three approaches.
+- **Checked by breaking things on purpose:** lowering the auto-file threshold from 0.80 to 0.4 failed the gate (2 wrong documents auto-filed), and mapping Textract's vendor address into the vendor name failed it (fully correct 75% -> 0% for Textract only). For claims, turning off the box 33 position check and, separately, the repeated-code check each failed the gate (a wrong claim auto-filed). All runs used a scratch copy of the repo with no AWS credentials.
 
 ```bash
 python -m src.eval.ci_gate                    # what CI runs

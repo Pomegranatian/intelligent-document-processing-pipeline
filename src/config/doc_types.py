@@ -36,6 +36,7 @@ class DocType:
     page_text: Callable[[dict], str]           # Textract response -> plain page text for checks
     score: Callable[..., Any]                  # (doc_id, pred, truth) -> DocScore
     textract_queries: list[dict] = field(default_factory=list)  # for analyze_document_queries
+    eval_agent_approach: str = "agent"         # run_eval approach that matches the deployed agent (CI gate)
 
     def build(self, fields: dict) -> BaseModel:
         """Schema instance from plain values (as edited in the review app)."""
@@ -68,6 +69,7 @@ def _invoice() -> DocType:
         validate=validate_invoice,
         page_text=page_text_from_textract,
         score=score_invoice,
+        eval_agent_approach="agent_v2",
     )
 
 

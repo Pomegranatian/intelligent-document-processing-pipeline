@@ -1,0 +1,20 @@
+{
+ "doc_id": "cms_typed_09",
+ "attempt": 2,
+ "agent_version": "cms-agent-v1",
+ "failures_in": [
+  {
+   "check": "pointer",
+   "field": "service_lines[3]",
+   "message": "line 3 diagnosis pointer 'C' does not point at codes in box 21 (letters AB)"
+  }
+ ],
+ "action": "escalate_to_human",
+ "tool_input": {
+  "reason": "Line 3 diagnosis pointer 'C' does not match available diagnosis codes. Box 21 shows only codes A (L309), B (20000), and C (E785) filled. The page text at y 639 shows diagnosis pointer 'C' for procedure 99204, which is valid. However, the previous extraction lists only diagnosis_codes [\"L30.9\", \"E78.5\"], missing diagnosis B (20000). The page clearly prints \"20000\" at y 521 in slot B. This appears to be a data entry error in the previous extraction rather than a page reading issue. The page supports diagnosis codes A, B, and C, so pointer C is valid. The extraction needs diagnosis B added."
+ },
+ "input_tokens": 6195,
+ "output_tokens": 196,
+ "latency_s": 2.045,
+ "cost_usd": 0.007175
+}

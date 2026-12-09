@@ -18,7 +18,7 @@ __pycache__/
 *.egg-info/
 
 # Data: raw docs and full caches are regenerable and stay local.
-# The CI subset in data/ci/ (12 dev invoices + their cached outputs) IS committed.
+# The CI subset in data/ci/ (12 dev invoices + 12 dev claims, no claim PDFs, with their cached outputs) IS committed.
 data/raw/
 data/textract_cache/*
 !data/textract_cache/.gitkeep

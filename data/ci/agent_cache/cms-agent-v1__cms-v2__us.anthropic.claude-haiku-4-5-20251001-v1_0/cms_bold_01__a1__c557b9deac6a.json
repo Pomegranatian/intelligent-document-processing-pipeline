@@ -1,0 +1,44 @@
+{
+ "doc_id": "cms_bold_01",
+ "attempt": 1,
+ "agent_version": "cms-agent-v1",
+ "failures_in": [
+  {
+   "check": "box21_codes",
+   "field": "diagnosis_codes",
+   "message": "box 21 on the page shows codes ['E785', 'I10', 'M7918', 'R059', 'R509', 'Z794'] (without dots); extraction is missing ['R059', 'R509'] and has [] that are not printed there"
+  }
+ ],
+ "action": "submit_corrected_claim",
+ "tool_input": {
+  "patient_name": "WELLS, CHAD W",
+  "patient_dob": "1983-04-08",
+  "insured_id": "B295363479",
+  "diagnosis_codes": [
+   "Z79.4",
+   "M79.18",
+   "E78.5",
+   "I10",
+   "R50.9",
+   "R05.9"
+  ],
+  "service_lines": [
+   {
+    "date_of_service": "2026-09-12",
+    "place_of_service": "22",
+    "procedure_code": "83036",
+    "modifiers": [],
+    "diagnosis_pointer": "AB",
+    "charge": 19.0,
+    "units": 1.0
+   }
+  ],
+  "total_charge": 19.0,
+  "billing_provider_name": "ARMSTRONG MEDICAL GROUP",
+  "billing_provider_npi": "1283493157"
+ },
+ "input_tokens": 5613,
+ "output_tokens": 302,
+ "latency_s": 2.203,
+ "cost_usd": 0.007123
+}

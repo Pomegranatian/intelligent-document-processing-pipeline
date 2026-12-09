@@ -1,0 +1,86 @@
+{
+  "cms_bold_05": {
+    "template": "bold",
+    "degraded": false,
+    "service_lines": 1,
+    "diagnoses": 4,
+    "split": "dev"
+  },
+  "cms_software_03": {
+    "template": "software",
+    "degraded": false,
+    "service_lines": 6,
+    "diagnoses": 6,
+    "split": "dev"
+  },
+  "cms_typed_02": {
+    "template": "typed",
+    "degraded": false,
+    "service_lines": 2,
+    "diagnoses": 8,
+    "split": "dev"
+  },
+  "cms_bold_01": {
+    "template": "bold",
+    "degraded": false,
+    "service_lines": 1,
+    "diagnoses": 6,
+    "split": "dev"
+  },
+  "cms_bold_03": {
+    "template": "bold",
+    "degraded": false,
+    "service_lines": 2,
+    "diagnoses": 6,
+    "split": "dev"
+  },
+  "cms_typed_07": {
+    "template": "typed",
+    "degraded": true,
+    "service_lines": 6,
+    "diagnoses": 2,
+    "split": "dev"
+  },
+  "cms_bold_02": {
+    "template": "bold",
+    "degraded": false,
+    "service_lines": 3,
+    "diagnoses": 3,
+    "split": "dev"
+  },
+  "cms_bold_06": {
+    "template": "bold",
+    "degraded": false,
+    "service_lines": 6,
+    "diagnoses": 1,
+    "split": "dev"
+  },
+  "cms_typed_06": {
+    "template": "typed",
+    "degraded": false,
+    "service_lines": 3,
+    "diagnoses": 4,
+    "split": "dev"
+  },
+  "cms_software_09": {
+    "template": "software",
+    "degraded": false,
+    "service_lines": 3,
+    "diagnoses": 6,
+    "split": "dev"
+  },
+  "cms_software_05": {
+    "template": "software",
+    "degraded": true,
+    "service_lines": 2,
+    "diagnoses": 3,
+    "split": "dev"
+  },
+  "cms_typed_09": {
+    "template": "typed",
+    "degraded": true,
+    "service_lines": 5,
+    "diagnoses": 3,
+    "split": "dev"
+  }
+}

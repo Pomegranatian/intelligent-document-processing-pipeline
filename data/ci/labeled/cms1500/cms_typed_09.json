@@ -1,0 +1,62 @@
+{
+  "patient_name": "FISCHER, CHERYL J",
+  "patient_dob": "1963-01-27",
+  "insured_id": "PDV297310054",
+  "diagnosis_codes": [
+    "L30.9",
+    "Z00.00",
+    "E78.5"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-10-02",
+      "place_of_service": "11",
+      "procedure_code": "83036",
+      "modifiers": [],
+      "diagnosis_pointer": "B",
+      "charge": 24.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-02",
+      "place_of_service": "11",
+      "procedure_code": "99213",
+      "modifiers": [],
+      "diagnosis_pointer": "A",
+      "charge": 110.99,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-02",
+      "place_of_service": "11",
+      "procedure_code": "99204",
+      "modifiers": [],
+      "diagnosis_pointer": "C",
+      "charge": 218.0,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-02",
+      "place_of_service": "11",
+      "procedure_code": "87880",
+      "modifiers": [
+        "59"
+      ],
+      "diagnosis_pointer": "B",
+      "charge": 38.25,
+      "units": 1.0
+    },
+    {
+      "date_of_service": "2026-10-02",
+      "place_of_service": "11",
+      "procedure_code": "99406",
+      "modifiers": [],
+      "diagnosis_pointer": "AB",
+      "charge": 23.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 414.24,
+  "billing_provider_name": "ZIMMERMAN ANTHONY MD",
+  "billing_provider_npi": "1792000519"
+}

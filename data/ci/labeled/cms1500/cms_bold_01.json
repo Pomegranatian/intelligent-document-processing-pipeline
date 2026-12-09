@@ -1,0 +1,27 @@
+{
+  "patient_name": "WELLS, CHAD W",
+  "patient_dob": "1983-04-08",
+  "insured_id": "B295363479",
+  "diagnosis_codes": [
+    "Z79.4",
+    "M79.18",
+    "E78.5",
+    "I10",
+    "R50.9",
+    "R05.9"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-09-12",
+      "place_of_service": "22",
+      "procedure_code": "83036",
+      "modifiers": [],
+      "diagnosis_pointer": "AB",
+      "charge": 19.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 19.0,
+  "billing_provider_name": "ARMSTRONG MEDICAL GROUP",
+  "billing_provider_npi": "1283493157"
+}

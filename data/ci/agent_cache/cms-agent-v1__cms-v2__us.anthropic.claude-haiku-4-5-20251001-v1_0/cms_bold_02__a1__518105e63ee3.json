@@ -1,0 +1,20 @@
+{
+ "doc_id": "cms_bold_02",
+ "attempt": 1,
+ "agent_version": "cms-agent-v1",
+ "failures_in": [
+  {
+   "check": "billing_box",
+   "field": "billing_provider_name",
+   "message": "billing_provider_name 'ERICKSON CLINIC' is printed left of box 33 (x 220 pt; box 33 starts at about 412), so it is likely box 32 or 31"
+  }
+ ],
+ "action": "escalate_to_human",
+ "tool_input": {
+  "reason": "The billing provider name cannot be reliably extracted from the page. The text \"ERICKSON CLINIC\" appears at x=265 (y=748), which is left of box 33 (x\u2265412) and falls in the box 32 service facility location area. Box 33 (billing provider info) at y 745-775, x 412-629 shows \"GONZALES TIMOTHY MD\" at x=472 and \"161 RACHEL NECK\" / \"LAURABURY MD 01654\" below, but no clear billing provider name. The NPI \"1553611306\" at y=785, x=433 is also ambiguous in placement. Human review needed to identify the correct billing provider name and NPI from box 33."
+ },
+ "input_tokens": 5908,
+ "output_tokens": 208,
+ "latency_s": 3.263,
+ "cost_usd": 0.006948
+}

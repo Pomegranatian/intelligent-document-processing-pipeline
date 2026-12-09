@@ -1,0 +1,25 @@
+{
+  "patient_name": "ROCHA, JAY J",
+  "patient_dob": "1949-07-23",
+  "insured_id": "X505176137",
+  "diagnosis_codes": [
+    "I10",
+    "E11.9",
+    "E78.5",
+    "Z00.00"
+  ],
+  "service_lines": [
+    {
+      "date_of_service": "2026-08-28",
+      "place_of_service": "11",
+      "procedure_code": "G0439",
+      "modifiers": [],
+      "diagnosis_pointer": "AD",
+      "charge": 211.0,
+      "units": 1.0
+    }
+  ],
+  "total_charge": 211.0,
+  "billing_provider_name": "LOWE HEALTH CLINIC",
+  "billing_provider_npi": "2060403013"
+}

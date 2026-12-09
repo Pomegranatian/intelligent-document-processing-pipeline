@@ -1,0 +1,81 @@
+{
+ "doc_id": "cms_typed_07",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "cms-v2",
+ "input_text": "## Textract query answers (hints; alias | answer | confidence %)\n- PATIENT_NAME | 'TURNER, BRIAN' | 98\n- PATIENT_DOB | '01 27 1956' | 92\n- INSURED_ID | 'N930534255' | 96\n- DIAGNOSIS_A | 'E669' | 96\n- DIAGNOSIS_B | 'I10' | 97\n- DIAGNOSIS_C | (no answer)\n- DIAGNOSIS_D | (no answer)\n- TOTAL_CHARGE | '$ 659.49' | 100\n- BILLING_PROVIDER_NAME | 'HAYES MEDICAL GROUP' | 100\n- BILLING_PROVIDER_NPI | '2411' | 100\n- LINE1_DATE | '11 08 26 11 08 26 11' | 33\n- LINE1_PROCEDURE | '71046' | 90\n- LINE1_CHARGE | '$ 659 49' | 100\n- LINE1_UNITS | (no answer)\n- LINE1_POINTER | (no answer)\n\n## Page text by row, top to bottom (y in points, corrected for page tilt, slope +0.0225; each item is x:text, left to right)\ny 88: 163:HEALTH INSURANCE CLAIM FORM | 643:CARRIER\ny 104: 171:APPROVED BY NATIONAL UNIFORM CLAIM COMMITTEE (NUCC) 02/12\ny 115: 98:PICA | 606:PICA\ny 128: 74:1. | 98:MEDICARE | 147:MEDICAID | 197:TRICARE | 262:CHAMPVA | 309:GROUP | 363:FECA | 408:OTHER | 463:1a. INSURED'S I.D. NUMBER | 586:(For Program in Item 1)\ny 133: 318:HEALTH PLAN | 360:BLK | 375:LUNG\ny 140: 98:(Medicare#) | 147:(Medicaid#) | 197:(ID#/DoD#) | 264:(Member ID#) | 304:(ID#) | 361:(ID#) | 404:(ID#) | 452:N930534255\ny 152: 151:2. PATIENT'S NAME (Last Name, First Name, Middle Initial) | 314:3. PATIENT'S BIRTH DATE | 384:SEX | 502:4. INSURED'S NAME (Last Name, First Name, Middle Initial)\ny 157: 293:MM | 315:DD | 342:YY\ny 164: 109:TURNER, BRIAN | 288:01 | 312:27 | 340:1956 | 358:M | 393:F | 460:TURNER, BRIAN\ny 175: 121:5. PATIENT'S ADDRESS (No., Street) | 335:6. PATIENT RELATIONSHIP TO INSURED | 473:7. INSURED'S ADDRESS (No., Street)\ny 188: 175:1021 CUNNINGHAM CROSSROAD SUITE 205 | 290:Self | 321:Spouse | 353:Child | 388:Other | 526:1021 CUNNINGHAM CROSSROAD SUITE 205\ny 199: 76:CITY | 259:STATE | 319:8. RESERVED FOR NUCC USE | 427:CITY | 600:STATE\ny 212: 105:PHILLIPSPORT | 253:IA | 456:PHILLIPSPORT | 602:IA\ny 223: 83:ZIP CODE | 208:TELEPHONE (Include Area Code) | 434:ZIP CODE | 558:TELEPHONE (Include Area Code)\ny 236: 83:18396 | 167:( | 192:) | 434:18396 | 525:( | 552:)\ny 248: 160:9. OTHER INSURED'S NAME (Last Name, First Name, Middle Initial) | 336:10. IS PATIENT'S CONDITION RELATED TO: | 492:11. INSURED'S POLICY GROUP OR FECA NUMBER\ny 271: 141:a. OTHER INSURED'S POLICY OR GROUP NUMBER | 329:a. EMPLOYMENT? (Current or Previous) | 461:a. INSURED'S DATE OF BIRTH | 575:SEX | 638:PATIENT AND INSURED INFORMATION\ny 277: 448:MM | 470:DD | 497:YY\ny 283: 328:YES | 369:NO | 540:M | 591:F\ny 295: 110:b. RESERVED FOR NUCC USE | 302:b. AUTO ACCIDENT? | 477:b. OTHER CLAIM ID (Designated by NUCC)\ny 298: 391:PLACE (State)\ny 307: 327:YES | 369:NO\ny 319: 109:c. RESERVED FOR NUCC USE | 304:c. OTHER ACCIDENT? | 487:c. INSURANCE PLAN NAME OR PROGRAM NAME\ny 331: 326:YES | 368:NO\ny 344: 135:d. INSURANCE PLAN NAME OR PROGRAM NAME | 330:10d. CLAIM CODES (Designated by NUCC) | 485:d. IS THERE ANOTHER HEALTH BENEFIT PLAN?\ny 356: 447:YES | 482:NO | 552:If yes, complete items 9. 9a. and 9d.\ny 367: 237:READ BACK OF FORM BEFORE COMPLETING & SIGNING THIS FORM. | 511:13. INSURED'S OR AUTHORIZED PERSON'S SIGNATURE I authorize\ny 375: 234:12. PATIENT'S OR AUTHORIZED PERSON'S SIGNATURE I authorize the release of any medical or other information necessary | 520:payment of medical benefits to the undersigned physician OF supplier for\ny 382: 233:to process this claim. I also request payment of government benefits either to myself or to the party who accepts assignment | 459:services described below.\ny 388: 82:below.\ny 403: 133:SIGNE SIGNATURE ON FILE | 304:DATE | 440:SIGNED | 502:SIGNATURE ON FILE\ny 417: 155:14. MM DATE OF DD CURRENT YY ILLNESS, INJURY, or PREGNANCY (LMP) | 280:15. OTHER DATE | 511:16. DATES PATIENT UNABLE TO WORK IN CURRENT OCCUPATION\ny 421: 328:MM | 351:DD | 377:YY | 450:MM | 472:DD | 501:YY | 551:MM | 573:DD | 601:YY\ny 427: 155:QUAL. | 263:QUAL | 432:FROM | 536:TO\ny 439: 147:17. NAME OF REFERRING PROVIDER OR OTHER SOURCE | 261:17a. | 507:18. HOSPIT ALIZATION DATES RELATED TO CURRENT SERVICES\ny 444: 449:MM | 472:DD | 500:\u4eba\u4eba | 550:MM | 573:DD | 601:YY\ny 451: 261:17b. | 276:NPI | 432:FROM | 535:TO\ny 463: 148:19. ADDITIONAL CLAIM INFORMATION (Designated by NUCC) | 439:20. OUTSIDE LAB? | 546:$ CHARGES\ny 476: 445:YES | 480:NO\ny 488: 188:21. DIAGNOSIS OR NATURE OF ILLNESS OR INJURY Relate A-L to service line below (24E) | 339:ICD Ind. | 366:0 | 440:22. RESUBMISSION\ny 492: 430:CODE | 531:ORIGINAL REF. NO.\ny 502: 66:A. | 86:E669 | 158:B. | 177:I10 | 252:C. | 346:D.\ny 510: 465:23. PRIOR AUTHORIZATION NUMBER\ny 515: 65:E. | 159:F. | 252:G. | 346:H.\ny 526: 64:I, | 158:J. | 251:K. | 345:L.\ny 535: 69:24. A. | 122:DATE(S) OF SERVICE | 195:B. | 218:C. | 296:D. PROCEDURES. SERVICES, OR SUPPLIES | 389:E. | 440:F. | 486:G. | 509:H. | 527:L | 582:J.\ny 542: 89:From | 151:To | 195:PLACE OF | 290:(Explain Unusual Circumstances) | 389:DIAGNOSIS | 486:DAYS | 508:EPSOT | 527:ID. | 582:RENDERING\ny 545: 486:OR | 507:Family\ny 549: 65:MM | 87:DD | 108:YY | 130:MM | 150:DD | 172:YY | 195:SERVICE | 217:EMG | 253:CPT/HCPCS | 326:MODIFIER | 389:POINTER | 439:$ CHARGES | 486:UNITS | 507:Plan | 526:QUAL. | 582:PROVIDER ID. #\ny 564: 51:1\ny 572: 64:11 | 84:08 | 104:26 | 127:11 | 147:08 | 167:26 | 194:11 | 248:71046 | 380:AB | 445:94 | 461:99 | 478:1 | 525:NPI | 567:2411225693\ny 589: 50:2\ny 596: 63:11 | 83:08 | 103:26 | 126:11 | 146:08 | 166:26 | 193:11 | 247:99204 | 376:B | 441:222 | 460:00 | 478:1 | 524:NPI | 567:2411225693\ny 612: 50:3 | 628:PHYSICIAN OR SUPPLIER INFORMATION\ny 620: 62:11 | 82:08 | 103:26 | 125:11 | 145:08 | 166:26 | 192:02 | 247:97110 | 378:AB | 440:264 | 459:00 | 477:4 | 524:NPI | 566:2411225693\ny 637: 49:4\ny 644: 62:11 | 82:08 | 102:26 | 125:11 | 145:08 | 165:26 | 192:02 | 246:90686 | 290:59 | 375:A | 443:38 | 459:00 | 476:1 | 523:NPI | 565:2411225693\ny 662: 49:5\ny 668: 61:11 | 81:08 | 101:26 | 124:11 | 144:08 | 164:26 | 191:11 | 245:81002 | 374:A | 442:14 | 458:00 | 476:1 | 522:NPI | 565:2411225693\ny 686: 48:6\ny 692: 60:11 | 80:08 | 100:26 | 123:11 | 143:08 | 163:26 | 190:22 | 245:99406 | 373:A | 441:26 | 458:50 | 475:1 | 522:NPI | 564:2411225693\ny 702: 100:25. FEDERAL TAX I.D. NUMBER | 181:SSN EIN | 254:26, PATIENT'S ACCOUNT NO. | 356:27. ACCEPT ASSIGNMENT? | 434:28. TOTAL CHARGE | 512:29. AMOUNT PAID | 587:30, Rsvd for NUCC Use\ny 707: 362:govt. claims see back\ny 716: 82:385450546 | 236:95903-62 | 338:YES | 372:NO | 411:$ | 453:659 | 473:49 | 492:$\ny 726: 120:31, SIGNATURE OF PHYSICIAN OR SUPPLIER | 282:32. SERVICE FACILITY LOCATION INFORMATION | 446:33, BILLING PROVIDER INFO | 531:(284) | 574:343-4415\ny 735: 124:INCLUDING DEGREES OR CREDENTIALS | 268:NEAL MEDICAL CENTER\ny 739: 121:(I certify that the statements on the reverse | 463:HAYES MEDICAL GROUP\ny 748: 124:apply to this bill and are made a part thereof,) | 271:88884 WILLIAM ESTATE | 487:155 RACHEL MEADOWS APT. 549\ny 759: 270:REBECCAFURT NC 73915 | 474:NEW CURTISSTAD AL 20091\ny 765: 102:ROBERT DAVIDSON MD\ny 775: 194:11/18 | 222:2026 | 253:NPI | 293:b. | 421:2411 | 449:NPI | 465:93 | 487:b.\ny 778: 64:SIGNED | 169:DATE\ny 789: 143:NUCC Instruction Manual available at: www.nucc.org | 327:PLEASE PRINT OR TYPE | 529:APPROVED OMB-0938-1197 FORM 1500 (02-12)",
+ "output": {
+  "patient_name": "TURNER, BRIAN",
+  "patient_dob": "1956-01-27",
+  "insured_id": "N930534255",
+  "diagnosis_codes": [
+   "E66.9",
+   "I10"
+  ],
+  "service_lines": [
+   {
+    "date_of_service": "2026-11-08",
+    "place_of_service": "11",
+    "procedure_code": "71046",
+    "modifiers": [],
+    "diagnosis_pointer": "AB",
+    "charge": 94.99,
+    "units": 1
+   },
+   {
+    "date_of_service": "2026-11-08",
+    "place_of_service": "11",
+    "procedure_code": "99204",
+    "modifiers": [],
+    "diagnosis_pointer": "B",
+    "charge": 222.0,
+    "units": 1
+   },
+   {
+    "date_of_service": "2026-11-08",
+    "place_of_service": "11",
+    "procedure_code": "97110",
+    "modifiers": [],
+    "diagnosis_pointer": "AB",
+    "charge": 264.0,
+    "units": 4
+   },
+   {
+    "date_of_service": "2026-11-08",
+    "place_of_service": "11",
+    "procedure_code": "90686",
+    "modifiers": [
+     "59"
+    ],
+    "diagnosis_pointer": "A",
+    "charge": 38.0,
+    "units": 1
+   },
+   {
+    "date_of_service": "2026-11-08",
+    "place_of_service": "11",
+    "procedure_code": "81002",
+    "modifiers": [],
+    "diagnosis_pointer": "A",
+    "charge": 14.0,
+    "units": 1
+   },
+   {
+    "date_of_service": "2026-11-08",
+    "place_of_service": "11",
+    "procedure_code": "99406",
+    "modifiers": [],
+    "diagnosis_pointer": "A",
+    "charge": 26.5,
+    "units": 1
+   }
+  ],
+  "total_charge": 659.49,
+  "billing_provider_name": "HAYES MEDICAL GROUP",
+  "billing_provider_npi": "2411225693"
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 5437,
+ "output_tokens": 689,
+ "latency_s": 2.789,
+ "cost_usd": 0.008882
+}

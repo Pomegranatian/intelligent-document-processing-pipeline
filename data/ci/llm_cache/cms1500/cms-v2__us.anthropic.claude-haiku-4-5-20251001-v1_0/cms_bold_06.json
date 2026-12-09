@@ -1,0 +1,79 @@
+{
+ "doc_id": "cms_bold_06",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "cms-v2",
+ "input_text": "## Textract query answers (hints; alias | answer | confidence %)\n- PATIENT_NAME | 'SMITH, WILLIAM P' | 96\n- PATIENT_DOB | '01 12 1974' | 98\n- INSURED_ID | '6F74VD0JT44' | 95\n- DIAGNOSIS_A | 'L309' | 97\n- DIAGNOSIS_B | 'L309' | 94\n- DIAGNOSIS_C | 'A' | 70\n- DIAGNOSIS_D | (no answer)\n- TOTAL_CHARGE | '$ 346' | 97\n- BILLING_PROVIDER_NAME | 'CHUNG TERESA MD' | 100\n- BILLING_PROVIDER_NPI | 'CHUNG TERESA MD' | 100\n- LINE1_DATE | '10 04 26 10 04 26 11' | 36\n- LINE1_PROCEDURE | 'G0439' | 92\n- LINE1_CHARGE | (no answer)\n- LINE1_UNITS | (no answer)\n- LINE1_POINTER | (no answer)\n\n## Page text by row, top to bottom (y in points, corrected for page tilt, slope +0.0000; each item is x:text, left to right)\ny 98: 153:HEALTH INSURANCE CLAIM FORM | 634:CARRIER\ny 114: 162:APPROVED BY NATIONAL UNIFORM CLAIM COMMITTEE (NUCC) 02/12\ny 125: 90:PICA | 597:PICA\ny 138: 65:1. | 90:MEDICARE | 139:MEDICAID | 188:TRICARE | 254:CHAMPVA | 301:GROUP | 355:FECA | 400:OTHER | 454:1a. INSURED'S I.D. NUMBER | 578:(For Program in Item 1)\ny 143: 310:HEALTH PLAN | 361:BLK LUNG\ny 150: 90:(Medicare#) | 139:(Medicaid#) | 189:(ID#/DoD#) | 256:(Member ID#) | 296:(ID#) | 353:(ID#) | 396:(ID#) | 447:6F74VD0JT44\ny 162: 143:2. PATIENT'S NAME (Last Name, First Name, Middle Initial) | 307:3. PATIENT'S BIRTH DATE | 376:SEX | 495:4. INSURED'S NAME (Last Name, First Name, Middle Initial)\ny 167: 285:MM | 308:DD | 334:YY\ny 174: 110:SMITH, WILLIAM P | 282:01 | 304:12 | 332:1974 | 351:M | 386:F | 461:SMITH, WILLIAM P\ny 185: 114:5. PATIENT'S ADDRESS (No., Street) | 328:6. PATIENT RELATIONSHIP TO INSURED | 466:7. INSURED'S ADDRESS (No., Street)\ny 197: 108:218 SUAREZ PARK | 283:Self | 315:Spouse | 347:Child | 382:Other | 460:218 SUAREZ PARK\ny 209: 70:CITY | 252:STATE | 313:8. RESERVED FOR NUCC USE | 421:CITY | 594:STATE\ny 222: 93:EVANSSHIRE | 248:SC | 443:EVANSSHIRE | 597:SC\ny 232: 77:ZIP CODE | 202:TELEPHONE (Include Area Code) | 428:ZIP CODE | 552:TELEPHONE (Include Area Code)\ny 246: 79:50075 | 162:( | 186:) | 429:50075 | 520:( | 547:)\ny 258: 155:9. OTHER INSURED'S NAME (Last Name, First Name, Middle Initial) | 331:10. IS PATIENT'S CONDITION RELATED TO: | 487:11. INSURED'S POLICY GROUP OR FECA NUMBER\ny 281: 136:a. OTHER INSURED'S POLICY OR GROUP NUMBER | 324:a. EMPLOYMENT? (Current or Previous) | 457:a. INSURED'S DATE OF BIRTH | 570:SEX | 634:PATIENT AND INSURED INFORMATION\ny 287: 444:MM | 466:DD | 493:YY\ny 293: 324:YES | 366:NO | 536:M | 588:F\ny 305: 107:b. RESERVED FOR NUCC USE | 299:b. AUTO ACCIDENT? | 473:b. OTHER CLAIM ID (Designated by NUCC)\ny 308: 387:PLACE (State)\ny 317: 324:YES | 365:NO\ny 329: 106:C. RESERVED FOR NUCC USE | 301:C. OTHER ACCIDENT? | 484:c. INSURANCE PLAN NAME OR PROGRAM NAME\ny 341: 324:YES | 365:NO\ny 353: 133:d. INSURANCE PLAN NAME OR PROGRAM NAME | 328:10d. CLAIM CODES (Designated by NUCC) | 483:d. IS THERE ANOTHER HEALTH BENEFIT PLAN?\ny 366: 445:YES | 480:NO | 550:If yes, complete items 9, 9a, and 9d.\ny 377: 235:READ BACK OF FORM BEFORE COMPLETING & SIGNING THIS FORM. | 509:13. INSURED'S OR AUTHORIZED PERSON'S SIGNATURE I authorize\ny 385: 233:12. PATIENT'S OR AUTHORIZED PERSON'S SIGNATURE I authorize the release of any medical or other information necessary | 519:payment of medical benefits to the undersigned physician or supplier for\ny 391: 232:to process this claim. I also request payment of government benefits either to myself or to the party who accepts assignment | 458:services described below.\ny 398: 81:below.\ny 413: 82:SIGNE | 142:SIGNATURE ON FILE | 303:DATE | 440:SIGNED | 502:SIGNATURE ON FILE\ny 426: 155:14. DATE OF CURRENT ILLNESS, INJURY, or PREGNANCY (LMP) | 279:15. OTHER DATE | 510:16. DATES PATIENT UNABLE TO WORK IN CURRENT OCCUPATION\ny 431: 77:MM | 99:DD | 126:YY | 328:MM | 351:DD | 377:YY | 449:MM | 472:DD | 500:YY | 551:MM | 573:DD | 601:YY\ny 437: 155:QUAL. | 264:QUAL. | 432:FROM | 536:TO\ny 449: 147:17. NAME OF REFERRING PROVIDER OR OTHER SOURCE | 262:17a. | 507:18. HOSPITALIZATION DATES RELATED TO CURRENT SERVICES\ny 454: 449:MM | 472:DD | 501:YY | 551:MM | 573:DD | 601:YY\ny 461: 262:17b. | 277:NPI | 432:FROM | 536:TO\ny 472: 149:19. ADDITIONAL CLAIM INFORMATION (Designated by NUCC) | 440:20. OUTSIDE LAB? | 547:$ CHARGES\ny 485: 447:YES | 482:NO\ny 498: 190:21. DIAGNOSIS OR NATURE OF ILLNESS OR INJURY Relate A-L to service line below (24E) | 341:ICD Ind. | 369:0 | 441:22. RESUBMISSION\ny 502: 432:CODE | 533:ORIGINAL REF. NO.\ny 513: 68:A. | 88:L309 | 161:B. | 255:C. | 348:D.\ny 522: 68:E. | 467:23. PRIOR AUTHORIZATION NUMBER\ny 525: 161:F. | 255:G. | 348:H.\ny 536: 67:I. | 161:J. | 254:K. | 348:L.\ny 545: 71:24. A. | 125:DATE(S) OF SERVICE | 199:B. | 221:C. | 300:D. PROCEDURES, SERVICES, OR SUPPLIES | 393:E. | 443:F. | 490:G. | 512:H. | 530:I. | 585:J.\ny 551: 92:From | 154:To | 199:PLACE OF | 293:(Explain Unusual Circumstances) | 393:DIAGNOSIS | 489:DAYS | 511:EPSDT | 530:ID. | 586:RENDERING\ny 555: 489:OR | 511:Family\ny 559: 69:MM | 90:DD | 112:YY | 134:MM | 153:DD | 176:YY | 198:SERVICE | 221:EMG | 256:CPT/HCPCS | 330:MODIFIER | 393:POINTER | 443:$ CHARGES | 489:UNITS | 511:Plan | 530:QUAL. | 586:PROVIDER ID. #\ny 574: 55:1\ny 581: 68:10 | 87:04 | 109:26 | 130:10 | 152:04 | 172:26 | 197:11 | 252:G0439 | 382:A | 446:163 | 464:00 | 484:1 | 529:NPI | 573:2631242973\ny 599: 55:2\ny 605: 67:10 | 89:04 | 109:26 | 130:10 | 152:04 | 171:26 | 197:11 | 252:90686 | 382:A | 449:52 | 466:00 | 482:1 | 529:NPI | 572:2631242973\ny 622: 55:3 | 634:PHYSICIAN OR SUPPLIER INFORMATION\ny 629: 68:10 | 89:04 | 108:26 | 130:10 | 150:04 | 171:26 | 198:11 | 251:J1100 | 381:A | 448:40 | 465:00 | 483:2 | 529:NPI | 571:2631242973\ny 646: 55:4\ny 654: 68:10 | 88:04 | 108:26 | 130:10 | 151:04 | 171:26 | 199:11 | 251:G0008 | 381:A | 449:26 | 465:50 | 483:1 | 529:NPI | 572:2631242973\ny 671: 55:5\ny 677: 68:10 | 88:04 | 108:26 | 132:10 | 152:04 | 172:26 | 198:22 | 253:80053 | 381:A | 449:50 | 466:00 | 483:1 | 529:NPI | 571:2631242973\ny 695: 55:6\ny 702: 67:10 | 89:04 | 108:26 | 130:10 | 151:04 | 171:26 | 197:11 | 253:36415 | 380:A | 448:14 | 466:50 | 483:1 | 529:NPI | 572:2631242973\ny 712: 108:25. FEDERAL TAX I.D. NUMBER | 188:SSN EIN | 262:26. PATIENT'S ACCOUNT NO. | 364:27. ACCEPT ASSIGNMENT? | 442:28. TOTAL CHARGE | 520:29. AMOUNT PAID | 595:30. Rsvd for NUCC Use\ny 716: 365:(For govt. claims, see back)\ny 725: 90:188064410 | 244:30504-82 | 346:YES | 380:NO | 419:$ | 461:346 | 481:00 | 500:$\ny 736: 128:31. SIGNATURE OF PHYSICIAN OR SUPPLIER | 290:32. SERVICE FACILITY LOCATION INFORMATION | 465:33. BILLING PROVIDER INFO & PH # | 566:( 705) 914-3418\ny 743: 132:INCLUDING DEGREES OR CREDENTIALS\ny 749: 130:(I certify that the statements on the reverse | 265:REYNOLDS OFFICE | 461:CHUNG TERESA MD\ny 758: 133:apply to this bill and are made a part thereof.) | 303:05659 STUART KNOLL SUITE 723 | 501:39820 YOUNG ORCHARD SUITE 935\ny 769: 301:SOUTH CYNTHIABURGH CO 57329 | 484:BENNETTBOROUGH NJ 09537\ny 774: 101:AMY JOHNSON MD\ny 784: 217:11/16/2026 | 263:NPI | 303:b. | 417:a. | 433:2631 | 457:N29 | 475:73 | 497:b.\ny 788: 74:SIGNED | 179:DATE\ny 798: 154:NUCC Instruction Manual available at: www.nucc.org | 338:PLEASE PRINT OR TYPE | 539:APPROVED OMB-0938-1197 FORM 1500 (02-12)",
+ "output": {
+  "patient_name": "SMITH, WILLIAM P",
+  "patient_dob": "1974-01-12",
+  "insured_id": "6F74VD0JT44",
+  "diagnosis_codes": [
+   "L30.9",
+   "L30.9"
+  ],
+  "service_lines": [
+   {
+    "date_of_service": "2026-10-04",
+    "place_of_service": "11",
+    "procedure_code": "G0439",
+    "modifiers": [],
+    "diagnosis_pointer": "A",
+    "charge": 163.0,
+    "units": 1
+   },
+   {
+    "date_of_service": "2026-10-04",
+    "place_of_service": "11",
+    "procedure_code": "90686",
+    "modifiers": [],
+    "diagnosis_pointer": "A",
+    "charge": 52.0,
+    "units": 1
+   },
+   {
+    "date_of_service": "2026-10-04",
+    "place_of_service": "11",
+    "procedure_code": "J1100",
+    "modifiers": [],
+    "diagnosis_pointer": "A",
+    "charge": 40.0,
+    "units": 2
+   },
+   {
+    "date_of_service": "2026-10-04",
+    "place_of_service": "11",
+    "procedure_code": "G0008",
+    "modifiers": [],
+    "diagnosis_pointer": "A",
+    "charge": 26.5,
+    "units": 1
+   },
+   {
+    "date_of_service": "2026-10-04",
+    "place_of_service": "22",
+    "procedure_code": "80053",
+    "modifiers": [],
+    "diagnosis_pointer": "A",
+    "charge": 50.0,
+    "units": 1
+   },
+   {
+    "date_of_service": "2026-10-04",
+    "place_of_service": "11",
+    "procedure_code": "36415",
+    "modifiers": [],
+    "diagnosis_pointer": "A",
+    "charge": 14.5,
+    "units": 1
+   }
+  ],
+  "total_charge": 346.0,
+  "billing_provider_name": "CHUNG TERESA MD",
+  "billing_provider_npi": "2631242973"
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 5453,
+ "output_tokens": 699,
+ "latency_s": 3.014,
+ "cost_usd": 0.008948
+}

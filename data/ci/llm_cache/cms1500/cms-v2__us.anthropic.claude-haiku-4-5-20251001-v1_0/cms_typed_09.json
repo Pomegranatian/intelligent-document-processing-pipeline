@@ -1,0 +1,73 @@
+{
+ "doc_id": "cms_typed_09",
+ "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "cms-v2",
+ "input_text": "## Textract query answers (hints; alias | answer | confidence %)\n- PATIENT_NAME | 'FISCHER, CHERYL J' | 97\n- PATIENT_DOB | '01 27 1963' | 97\n- INSURED_ID | 'PDV297310054' | 96\n- DIAGNOSIS_A | 'L309' | 97\n- DIAGNOSIS_B | '20000' | 72\n- DIAGNOSIS_C | 'E785' | 96\n- DIAGNOSIS_D | (no answer)\n- TOTAL_CHARGE | '$ 414 24' | 94\n- BILLING_PROVIDER_NAME | 'ZIMMERMAN ANTHONY MD' | 100\n- BILLING_PROVIDER_NPI | 'ZIMMERMAN ANTHONY MD' | 100\n- LINE1_DATE | '10 02 26' | 76\n- LINE1_PROCEDURE | '83036' | 91\n- LINE1_CHARGE | (no answer)\n- LINE1_UNITS | (no answer)\n- LINE1_POINTER | (no answer)\n\n## Page text by row, top to bottom (y in points, corrected for page tilt, slope -0.0220; each item is x:text, left to right)\ny 107: 144:HEALTH INSURANCE CLAIM FORM | 624:CARRIER\ny 123: 153:APPROVED BY NATIONAL UNIFORM CLAIM COMMITTEE (NUCC) 02/12\ny 134: 81:PICA | 588:PICA\ny 147: 57:1. | 82:MEDICARE | 131:MEDICAID | 180:TRICARE | 246:CHAMPVA | 292:GROUP | 346:FECA | 391:OTHER | 446:1a. INSURED'S I.D. NUMBER | 569:(For Program in Item 1)\ny 153: 302:HEALTH PLAN | 352:BLK LUNG\ny 159: 82:(Medicare#) | 131:(Medicaid#) | 181:(ID#/DoD#) | 248:(Member ID#) | 288:(ID#) | 345:(ID#) | 388:(ID#) | 442:PDV297310054\ny 171: 136:2. PATIENTS NAME (Last Name, First Name, Middle Initial) | 299:3. PATIENT'S BIRTH DATE | 369:SEX | 487:4. INSURED'S NAME (Last Name, First Name, Middle Initial)\ny 176: 277:MM | 300:DD | 327:YY\ny 183: 107:FISCHER, CHERYL J | 273:01 | 298:27 | 325:1963 | 344:M | 379:F | 458:FISCHER, CHERYL J\ny 194: 107:5. PATIENT'S ADDRESS (No., Street) | 321:6. PATIENT RELATIONSHIP TO INSURED | 459:7. INSURED'S ADDRESS (No., Street)\ny 207: 114:560 GREGORY CORNERS | 276:Self | 308:Spouse | 340:Child | 375:Other | 464:560 GREGORY CORNERS\ny 219: 64:CITY | 246:STATE | 307:8. RESERVED FOR NUCC USE | 414:CITY | 588:STATE\ny 232: 93:WHITNEYSHIRE | 241:GA | 444:WHITNEYSHIRE | 590:GA\ny 242: 71:ZIP CODE | 197:TELEPHONE (Include Area Code) | 422:ZIP CODE | 547:TELEPHONE (Include Area Code)\ny 255: 73:07727 | 156:( | 181:) | 423:07727 | 514:( | 541:)\ny 267: 151:9. OTHER INSURED'S NAME (Last Name, First Name, Middle Initial) | 326:10. IS PATIENT'S CONDITION RELATED TO: | 481:11. INSURED'S POLICY GROUP OR FECA NUMBER\ny 291: 132:a. OTHER INSURED'S POLICY OR GROUP NUMBER | 320:a. EMPLOYMENT? (Current or Previous) | 453:a. INSURED'S DATE OF BIRTH | 566:SEX | 629:PATIENT AND INSURED INFORMATION\ny 296: 440:MM | 461:DD | 489:YY\ny 302: 320:YES | 361:NO | 532:M | 583:F\ny 314: 103:b. RESERVED FOR NUCC USE | 295:b. AUTO ACCIDENT? | 469:b. OTHER CLAIM ID (Designated by NUCC)\ny 318: 384:PLACE (State)\ny 327: 320:YES | 362:NO\ny 339: 103:c. RESERVED FOR NUCC USE | 298:c. OTHER ACCIDENT? | 481:c. INSURANCE PLAN NAME OR PROGRAM NAME\ny 350: 321:YES | 363:NO\ny 363: 131:d. INSURANCE PLAN NAME OR PROGRAM NAME | 326:10d. CLAIM CODES (Designated by NUCC) | 481:d. IS THERE ANOTHER HEALTH BENEFIT PLAN?\ny 375: 443:YES | 478:NO | 548:If yes, complete items 9. 9a, and 9d.\ny 387: 234:READ BACK OF FORM BEFORE COMPLETING & SIGNING THIS FORM. | 508:13. INSURED'S OR AUTHORIZED PERSON'S SIGNATURE I authorize\ny 394: 231:12. PATIENT'S OR AUTHORIZED PERSON'S SIGNATURE I authorize the release of any medical or other information necessary | 518:payment of medical benefits to the undersigned physician or supplier for\ny 401: 231:to process this claim, I also request payment of government benefits either to myself or to the party who accepts assignment | 457:services described below.\ny 408: 80:below.\ny 422: 132:SIGNESIGNATURE ON FILE | 302:DATE | 490:SIGNEDSIGNATURE ON FILE\ny 435: 155:14. DATE OF CURRENT ILLNESS, INJURY, or PREGNANCY (LMP) | 279:15. OTHER DATE | 510:16. DATES PATIENT UNABLE TO WORK IN CURRENT OCCUPATION\ny 440: 77:MM | 99:DD | 126:YY | 328:MM | 351:DD | 377:YY | 449:MM | 472:DD | 500:YY | 550:MM | 573:DD | 601:YY\ny 446: 155:QUAL. | 263:QUAL | 432:FROM | 536:TO\ny 458: 148:17. NAME OF REFERRING PROVIDER OR OTHER SOURCE | 262:17a. | 507:18. HOSPITALIZATION DATES RELATED TO CURRENT SERVICES\ny 463: 450:MM | 473:DD | 501:YY | 551:MM | 574:DD | 602:YY\ny 470: 262:17b. | 277:NPI | 433:FROM | 536:TO\ny 482: 151:19. ADDITIONAL CLAIM INFORMATION (Designated by NUCC) | 441:20. OUTSIDE LAB? | 548:$ CHARGES\ny 495: 448:YES | 483:NO\ny 507: 192:21. DIAGNOSIS OR NATURE OF ILLNESS OR INJURY Relate A-L to service line below (24E) | 343:ICD Ind. | 370:0 | 443:22. RESUBMISSION\ny 511: 434:CODE | 535:ORIGINAL REF. NO.\ny 521: 70:A. | 90:L309 | 163:B. | 187:20000 | 257:C. | 278:E785 | 350:D.\ny 530: 470:23. PRIOR AUTHORIZATION NUMBER\ny 535: 71:E. | 164:F. | 257:G. | 351:H.\ny 546: 70:I. | 164:J. | 257:K. | 351:L.\ny 554: 75:24. A. | 128:DATE(S) OF SERVICE | 202:B. | 224:c. | 302:D. PROCEDURES, SERVICES, OR SUPPLIES | 396:E. | 446:F. | 493:G. | 515:H. | 533:1. | 588:J.\ny 561: 96:From | 158:To | 202:PLACE OF | 297:(Explain Unusual Circumstances) | 396:DIAGNOSIS | 493:DAYS | 514:EPSOT | 533:ID. | 589:RENDERING\ny 564: 493:OR | 514:Family\ny 569: 73:MM | 94:DD | 115:YY | 137:MM | 157:DD | 180:YY | 202:SERVICE | 224:EMG | 260:CPT/HCPCS | 333:MODIFIER | 396:POINTER | 446:$ CHARGES | 493:UNITS | 515:Plan | 534:QUAL. | 590:PROVIDER ID. #\ny 584: 59:1\ny 591: 72:10 | 92:02 | 112:26 | 135:10 | 155:02 | 175:26 | 202:11 | 256:83036 | 385:B | 453:24 | 469:00 | 487:1 | 533:NPI | 576:1792000519\ny 608: 60:2\ny 615: 73:10 | 93:02 | 113:26 | 136:10 | 156:02 | 176:26 | 203:11 | 257:99213 | 386:A | 451:110 | 470:99 | 487:1 | 534:NPI | 577:1792000519\ny 631: 60:3 | 639:PHYSICIAN OR SUPPLIER INFORMATION\ny 639: 74:10 | 94:02 | 114:26 | 137:10 | 157:02 | 177:26 | 203:11 | 258:99204 | 386:C | 451:218 | 470:00 | 488:1 | 534:NPI | 577:1792000519\ny 656: 61:4\ny 663: 74:10 | 94:02 | 114:26 | 137:10 | 157:02 | 177:26 | 204:11 | 258:87880 | 302:59 | 387:B | 455:38 | 471:25 | 489:1 | 535:NPI | 578:1792000519\ny 681: 62:5\ny 687: 75:10 | 95:02 | 115:26 | 138:10 | 158:02 | 178:26 | 205:11 | 259:99406 | 391:AB | 456:23 | 472:00 | 489:1 | 536:NPI | 579:1792000519\ny 705: 63:6\ny 711: 537:NPI\ny 721: 116:25, FEDERAL TAX I.D. NUMBER | 196:SSN EIN | 270:26. PATIENT'S ACCOUNT NO. | 372:27. ACCEPT ASSIGNMENT? | 450:28. TOTAL CHARGE | 528:29, AMOUNT PAID | 603:30. Rsvd for NUCC Use\ny 726: 373:(For govt. claims, see back)\ny 735: 98:554374669 | 252:33331-89 | 354:YES | 389:NO | 427:$ | 469:414 | 489:24 | 508:$\ny 746: 137:31. SIGNATURE OF PHYSICIAN OR SUPPLIER | 299:32. SERVICE FACILITY LOCATION INFORMATION | 471:33. BILLING PROVIDER INFO & PH | 536:( | 552:464) | 590:396-2768\ny 755: 141:INCLUDING DEGREES OR CREDENTIALS | 292:HARRIS MEDICAL CENTER | 484:ZIMMERMAN ANTHONY MD\ny 760: 139:(I certify that the statements on the reverse\ny 768: 142:apply to this bill and are made a part thereof.) | 275:5612 SUE HARBOR | 496:47751 SHEPPARD JUNCTIONS\ny 779: 286:DAVIDBURGH HI 49582 | 481:NORTH PAUL TX 86246\ny 784: 110:JOHN BAILEY MD\ny 794: 227:11/16/2026 | 273:NPI | 313:b. | 427:a. | 443:1792 | 473:NPI19 | 507:b.\ny 797: 84:SIGNED | 189:DATE\ny 808: 164:NUCC Instruction Manual available at: www.nucc.org | 348:PLEASE PRINT OR TYPE | 550:APPROVED OMB-0938-1197 FORM 1500 (02-12)",
+ "output": {
+  "patient_name": "FISCHER, CHERYL J",
+  "patient_dob": "1963-01-27",
+  "insured_id": "PDV297310054",
+  "diagnosis_codes": [
+   "L30.9",
+   "I10",
+   "E78.5"
+  ],
+  "service_lines": [
+   {
+    "date_of_service": "2026-10-02",
+    "place_of_service": "11",
+    "procedure_code": "83036",
+    "modifiers": [],
+    "diagnosis_pointer": "B",
+    "charge": 24.0,
+    "units": 1
+   },
+   {
+    "date_of_service": "2026-10-02",
+    "place_of_service": "11",
+    "procedure_code": "99213",
+    "modifiers": [],
+    "diagnosis_pointer": "A",
+    "charge": 110.99,
+    "units": 1
+   },
+   {
+    "date_of_service": "2026-10-02",
+    "place_of_service": "11",
+    "procedure_code": "99204",
+    "modifiers": [],
+    "diagnosis_pointer": "C",
+    "charge": 218.0,
+    "units": 1
+   },
+   {
+    "date_of_service": "2026-10-02",
+    "place_of_service": "11",
+    "procedure_code": "87880",
+    "modifiers": [
+     "59"
+    ],
+    "diagnosis_pointer": "B",
+    "charge": 38.25,
+    "units": 1
+   },
+   {
+    "date_of_service": "2026-10-02",
+    "place_of_service": "11",
+    "procedure_code": "99406",
+    "modifiers": [],
+    "diagnosis_pointer": "AB",
+    "charge": 23.0,
+    "units": 1
+   }
+  ],
+  "total_charge": 414.24,
+  "billing_provider_name": "ZIMMERMAN ANTHONY MD",
+  "billing_provider_npi": "1792000519"
+ },
+ "stop_reason": "tool_use",
+ "input_tokens": 5358,
+ "output_tokens": 619,
+ "latency_s": 2.759,
+ "cost_usd": 0.008453
+}

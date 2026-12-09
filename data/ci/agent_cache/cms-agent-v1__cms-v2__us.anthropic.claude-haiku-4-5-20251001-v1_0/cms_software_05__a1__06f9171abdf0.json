@@ -1,0 +1,20 @@
+{
+ "doc_id": "cms_software_05",
+ "attempt": 1,
+ "agent_version": "cms-agent-v1",
+ "failures_in": [
+  {
+   "check": "not_on_page",
+   "field": "patient_dob",
+   "message": "patient_dob '1976-08-27' does not appear on the page"
+  }
+ ],
+ "action": "escalate_to_human",
+ "tool_input": {
+  "reason": "Patient DOB on page shows \"08 27 1976\" but the OCR hint shows \"27 1976\" (missing month). The page text at y 181 clearly shows \"274:08 | 298:27 | 325:1976\" which is MM DD YY format = 08/27/1976. The previous extraction used \"1976-08-27\" which is correct and does appear on the page. This appears to be a false validation failure. The page clearly shows the complete date in the correct format."
+ },
+ "input_tokens": 5715,
+ "output_tokens": 156,
+ "latency_s": 1.524,
+ "cost_usd": 0.006495
+}

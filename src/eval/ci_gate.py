@@ -4,7 +4,7 @@
     python -m src.eval.ci_gate --update-baseline   # after a deliberate, reviewed improvement
 
 Runs against data/ci/ (built by scripts/make_ci_subset.py): cached Textract, Haiku and image-check
-outputs for 12 dev invoices. No AWS calls: if a code change needs a model output that is not cached
+outputs for 12 dev invoices and 12 dev CMS-1500 claims (claims: JSON only, no PDFs). No AWS calls: if a code change needs a model output that is not cached
 (for example a new prompt version), the document counts as missing and the gate fails, telling you
 to rerun the eval locally and rebuild the subset.
 
@@ -28,11 +28,12 @@ import argparse  # noqa: E402
 import json  # noqa: E402
 import tempfile  # noqa: E402
 
+from src.config import doc_types  # noqa: E402
 from src.config.doc_types import DOC_TYPE_NAMES  # noqa: E402
 from src.config.settings import DATA_DIR  # noqa: E402
 
 BASELINE = CI_DIR / "baseline.json"
-APPROACHES = ["textract", "haiku", "agent_v2"]
+BASE_APPROACHES = ["textract", "haiku"]  # plus each type's deployed agent (DocType.eval_agent_approach)
 METRICS = ["field_accuracy", "line_accuracy", "fully_correct_rate"]
 AGENT_METRICS = ["auto_file_rate", "auto_field_accuracy"]
 
@@ -51,7 +52,7 @@ def measure() -> dict:
     out = {}
     with tempfile.TemporaryDirectory() as tmp:  # never overwrite results/ (the reported numbers)
         for t in types:
-            for a in APPROACHES:
+            for a in BASE_APPROACHES + [doc_types.get(t).eval_agent_approach]:
                 s = run(a, "dev", doc_type=t, allow_llm=False, results_dir=Path(tmp))
                 docs = json.loads((Path(tmp) / f"{a}_dev.json").read_text())["docs"]
                 m = {k: s.get(k) for k in METRICS + (AGENT_METRICS + ["wrong_docs_auto_filed"]

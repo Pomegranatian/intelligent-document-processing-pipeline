@@ -1,0 +1,20 @@
+{
+ "doc_id": "cms_bold_06",
+ "attempt": 1,
+ "agent_version": "cms-agent-v1",
+ "failures_in": [
+  {
+   "check": "duplicate_diagnosis",
+   "field": "diagnosis_codes[2]",
+   "message": "'L30.9' is listed twice in box 21"
+  }
+ ],
+ "action": "escalate_to_human",
+ "tool_input": {
+  "reason": "Box 21 shows diagnosis code L309 printed in both slot A and slot B. The page text at y 513 shows \"A. | 88:L309\" and \"B.\" but no code visible for B in the OCR. However, the Textract hints suggest both DIAGNOSIS_A and DIAGNOSIS_B are 'L309'. The page itself appears to have L309 printed only once (in slot A at x 88). Slot B appears empty on the page. This is a data quality issue on the form itself that requires human review to determine the correct diagnosis codes."
+ },
+ "input_tokens": 6362,
+ "output_tokens": 167,
+ "latency_s": 3.171,
+ "cost_usd": 0.007197
+}

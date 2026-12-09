@@ -53,5 +53,45 @@
       "inv_typewriter_05",
       "inv_typewriter_c03"
     ]
+  },
+  "cms1500/textract": {
+    "field_accuracy": 0.7142857142857143,
+    "line_accuracy": 0.0,
+    "fully_correct_rate": 0.0,
+    "docs": 12,
+    "missing": 0,
+    "fully_correct_docs": []
+  },
+  "cms1500/haiku": {
+    "field_accuracy": 0.9285714285714285,
+    "line_accuracy": 0.9166666666666666,
+    "fully_correct_rate": 0.3333333333333333,
+    "docs": 12,
+    "missing": 0,
+    "fully_correct_docs": [
+      "cms_bold_05",
+      "cms_software_03",
+      "cms_software_05",
+      "cms_typed_02"
+    ]
+  },
+  "cms1500/agent": {
+    "field_accuracy": 0.9404761904761904,
+    "line_accuracy": 1.0,
+    "fully_correct_rate": 0.5833333333333334,
+    "auto_file_rate": 0.5,
+    "auto_field_accuracy": 1.0,
+    "wrong_docs_auto_filed": 0,
+    "docs": 12,
+    "missing": 0,
+    "fully_correct_docs": [
+      "cms_bold_01",
+      "cms_bold_03",
+      "cms_bold_05",
+      "cms_software_03",
+      "cms_software_05",
+      "cms_typed_02",
+      "cms_typed_07"
+    ]
   }
 }

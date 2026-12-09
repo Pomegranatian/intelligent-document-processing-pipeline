@@ -1,0 +1,20 @@
+{
+ "doc_id": "cms_typed_06",
+ "attempt": 1,
+ "agent_version": "cms-agent-v1",
+ "failures_in": [
+  {
+   "check": "npi_check",
+   "field": "billing_provider_npi",
+   "message": "NPI '2249633286' is not 10 digits with a valid check digit"
+  }
+ ],
+ "action": "escalate_to_human",
+ "tool_input": {
+  "reason": "The billing provider NPI on the form appears garbled or split across OCR rows. Page text shows \"2249\" at x 433 and \"633286\" at x 464 on y 785, which when combined as \"2249633286\" fails the NPI check digit validation. The rendering provider NPI shown on service lines is \"2249688286\" (at x 572), which is a different number. The form's NPI label and layout make it unclear which is correct. Human review needed to determine the actual 10-digit billing NPI printed in box 33a."
+ },
+ "input_tokens": 5912,
+ "output_tokens": 166,
+ "latency_s": 1.945,
+ "cost_usd": 0.006742
+}
