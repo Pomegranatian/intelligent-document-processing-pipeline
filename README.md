@@ -5,7 +5,7 @@
 > - **For:** teams that process invoices or medical claims and want only checked, confident extractions filed without a person, with every number measured on labeled data.
 > - **Result (held-out, never used for tuning):** invoices 93.2% fully correct with Haiku and 97.7% auto-filed by the agent, 1 of them wrong (0 wrong of 43 after post-hoc guards); claims 40% fully correct (8 of 20) with the agent, 9 of 20 auto-filed, of which 1 was wrong.
 
-**Status (2026-12-09):** invoices and CMS-1500 claims both run end to end on AWS (manual deployment); the eval numbers below come from cached Textract output (all three approaches, dev and held-out, held-out run once). Document types are config-driven. Infrastructure as code (CDK) is next.
+**Status (2026-12-09):** invoices and CMS-1500 claims both run end to end on AWS, and the whole system is defined in CDK (one command to deploy, one to remove; round trip tested). The eval numbers below come from cached Textract output (all three approaches, dev and held-out, held-out run once). Document types are config-driven.
 
 **Invoices (held-out: 44 synthetic documents, 2 layouts never used for tuning):**
 - Fully correct: **70.5%** with Textract alone, **93.2%** with Textract + Claude Haiku 4.5.
@@ -236,10 +236,12 @@ Held-out was run once for each frozen version. Reruns reproduce results; don't t
 
 Approaches: `textract`, `haiku`, `agent` (invoice v1 / cms-agent-v1), `agent_v2` (invoices). Splits: `dev`, `heldout`, `all`. Per-document results go to `results/<doc_type>/<approach>_<split>.json`.
 
-## Running on AWS (manual deployment; CDK planned)
+## Running on AWS
+
+Everything below is one CDK stack (`infra/idp_stack.py`, Python): CDK generates the CloudFormation template AWS uses to create the resources.
 
 ```
-s3://<bucket>/<customer_id>/<doc_type>/<doc_id>.pdf   (upload)
+s3://<generated bucket>/<customer_id>/<doc_type>/<doc_id>.pdf   (upload)
    -> S3 event (only keys ending in .pdf)
    -> Lambda idp-process-document (Python 3.12, 1 GB, 120 s timeout, 1 async retry, events expire after 1 h)
         Textract (AnalyzeExpense for invoices, AnalyzeDocument with Queries for claims)
@@ -255,10 +257,10 @@ Review app (Streamlit, local, your own AWS credentials)
       to idp-audit (who, when, AWS identity, before, after, changed fields, note)
 ```
 
-- **Least privilege:** the Lambda's role can read `.pdf` and read/write `.textract.json` in one bucket, call `AnalyzeExpense` and `AnalyzeDocument`, invoke one Haiku inference profile, get/put/update items in one table, and send messages to one queue. Nothing else, and it cannot read or write the audit table. See `infra/manual/lambda-permissions.template.json`; the account id is filled in at deploy time and never committed.
+- **Least privilege:** the Lambda's role can read `.pdf` and read/write `.textract.json` in one bucket, call `AnalyzeExpense` and `AnalyzeDocument`, invoke one Haiku inference profile, get/put/update items in one table, and send messages to one queue. Nothing else, and it cannot read or write the audit table. The statements are in `infra/idp_stack.py`; CloudFormation names the role `IdpStack-FunctionRole...`.
 - **Idempotency:** a document is identified by customer, doc id and the S3 ETag (content hash). A repeated event for a finished document is skipped before any paid call, and the DynamoDB write is conditional.
 - **Data separation:** the customer id is the first part of every S3 key and the DynamoDB partition key.
-- **Bucket:** public access blocked, default encryption (SSE-S3), tagged `project=idp`. Logs are kept 14 days.
+- **Bucket:** public access blocked, default encryption (SSE-S3), TLS-only bucket policy. Everything in the stack is tagged `project=idp`. Logs are kept 14 days.
 
 **First end-to-end run (2026-12-03):** a scanned invoice (`inv_classic_15`) uploaded to S3 was processed in 8.6 s (Lambda duration; 148 MB memory used) for $0.0187 (Textract $0.010, Haiku structuring $0.0055, image check $0.0033). It was saved as `needs_review` with the disputed field `vendor_name`: OCR "Dodson and Vance", image "Larson, Dodson and Vance" (correct). The record also had 5 of 6 line descriptions on the wrong rows (the tilted-scan problem; the local run of the same file had 2), so Textract's output for the same file varies between calls. Routing was right here only because the vendor dispute sent the document to review: row shifts on tilted scans are still a blind spot, since the image check compares descriptions in order but not which numbers they are paired with.
 
@@ -268,7 +270,7 @@ Review app (Streamlit, local, your own AWS credentials)
 - **Failed documents are visible, not lost.** If an attempt crashes, the record is set to `failed` with the error type and message, and the review app lists it. Errors that cannot succeed on a retry (Textract rejecting the file as unsupported, corrupt or too large) stop there. Anything else (throttling, timeouts, bugs) is retried once and then sent to the SQS dead-letter queue with the original event and the error.
 - **Human edits are never overwritten.** Every pipeline write to DynamoDB is conditional, so a late retry cannot replace a record a person has approved or rejected.
 - **Audit log.** Approve and reject are one DynamoDB transaction: the document update and the audit entry both happen or neither does. The reviewer name is required; the AWS identity is recorded alongside it.
-- **Metrics.** The Lambda writes one CloudWatch metric line per document (processed, auto-filed, needs review, failed, cost, latency, Textract reused, attempt cap reached), shown with Lambda errors and dead-letter queue depth on the `idp-pipeline` dashboard (`infra/manual/dashboard.json`).
+- **Metrics.** The Lambda writes one CloudWatch metric line per document (processed, auto-filed, needs review, failed, cost, latency, Textract reused, attempt cap reached), shown with Lambda errors and dead-letter queue depth on the `idp-pipeline` dashboard (`infra/manual/dashboard.json`, deployed by the stack).
 - **Per-document cost cap.** The agent stops correcting once a document's Bedrock + Textract cost passes $0.05 and sends it to review.
 
 **Cloud tests (2026-12-07):**
@@ -284,16 +286,26 @@ Review app (Streamlit, local, your own AWS credentials)
 
 The first version left failed documents stuck in `processing`, where no reviewer would ever see them; the table shows that run and the fixed one.
 
+### Infrastructure as code (CDK)
+
+**Round trip (2026-12-09):** the system was first built by hand (console and CLI) and then moved to CDK: the manual resources were deleted, `cdk deploy` created the stack in 85 s, a dev invoice (`inv_classic_02`) was auto-filed fully correct 11 s after upload ($0.0151, the same result as on the manual stack), `cdk destroy` removed it all, and `cdk deploy` rebuilt it. The first destroy left two log groups behind: CDK's helper functions (bucket notifications, bucket auto-empty) create them on first run, outside the stack. `scripts/cdk_destroy.sh` deletes those after `cdk destroy`.
+
+- **No Docker:** the Lambda code is the prebuilt `build/lambda.zip` (`scripts/build_lambda.sh` downloads Linux wheels), not CDK bundling.
+- **Clean removal:** every resource has `RemovalPolicy.DESTROY`, and the bucket empties itself on destroy, so nothing is left running or billing.
+- **Deploy permissions:** the developer user can bootstrap CDK and assume CDK's roles, nothing more (`infra/cdk_permissions/`). CloudFormation deploys with a scoped policy (`idp-cfn-exec`: only `idp-*` / `IdpStack-*` resources) instead of CDK's default AdministratorAccess. Bootstrap uses the AWS-managed KMS key, so no customer key is created.
+- **Checked in CI:** `cdk synth` runs on every push with no AWS credentials, so broken infrastructure code fails the build.
+
 ```bash
 ./scripts/build_lambda.sh                    # build/lambda.zip (Linux wheels, no AWS calls)
+cd infra && npx aws-cdk@2.1149.0 deploy      # create or update everything; put the BucketName output in .env as IDP_BUCKET
 aws s3 cp invoice.pdf s3://$IDP_BUCKET/demo-customer/invoice/invoice.pdf   # triggers the pipeline
 streamlit run src/ui/app.py                  # local review app (upload, review queue, all documents, audit log)
-./scripts/teardown.sh                        # deletes every resource above (asks for confirmation)
+./scripts/cdk_destroy.sh                     # deletes every resource above, including all documents and records
 ```
 
 ## Tests and the CI eval gate
 
-GitHub Actions (`.github/workflows/eval.yml`) runs on every push and pull request: the unit tests, then an eval gate (`src/eval/ci_gate.py`) that scores all three approaches on a committed subset of 12 dev invoices and 12 dev CMS-1500 claims (`data/ci/`, 7.2 MB) and fails the build on any quality regression.
+GitHub Actions (`.github/workflows/eval.yml`) runs on every push and pull request: the unit tests, `cdk synth` (see above), and an eval gate (`src/eval/ci_gate.py`) that scores all three approaches on a committed subset of 12 dev invoices and 12 dev CMS-1500 claims (`data/ci/`, 7.2 MB) and fails the build on any quality regression.
 
 - **No AWS in CI.** The subset includes the cached Textract, Haiku, correction and image-check outputs for those 24 documents, so the job has no AWS credentials and costs nothing. If a change needs a model output that is not cached (for example a new prompt version), those documents count as missing and the gate fails, asking for a local rerun.
 - **What fails the build:** any metric lower than the committed baseline (`data/ci/baseline.json`), any document that used to be fully correct and no longer is, any missing document, and, regardless of the baseline, any document auto-filed that is not fully correct. Everything is cached, so results are deterministic and no tolerance is needed.

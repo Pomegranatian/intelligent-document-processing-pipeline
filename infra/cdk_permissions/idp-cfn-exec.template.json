@@ -1,0 +1,74 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "UploadBucket",
+      "Effect": "Allow",
+      "Action": "s3:*",
+      "Resource": ["arn:aws:s3:::idpstack-*", "arn:aws:s3:::idpstack-*/*"]
+    },
+    {
+      "Sid": "ReadLambdaCodeFromCdkStaging",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:GetObjectVersion"],
+      "Resource": "arn:aws:s3:::cdk-hnb659fds-assets-${ACCOUNT_ID}-${REGION}/*"
+    },
+    {
+      "Sid": "Tables",
+      "Effect": "Allow",
+      "Action": "dynamodb:*",
+      "Resource": "arn:aws:dynamodb:${REGION}:${ACCOUNT_ID}:table/idp-*"
+    },
+    {
+      "Sid": "FunctionsOfThisStack",
+      "Effect": "Allow",
+      "Action": "lambda:*",
+      "Resource": ["arn:aws:lambda:${REGION}:${ACCOUNT_ID}:function:idp-*",
+                   "arn:aws:lambda:${REGION}:${ACCOUNT_ID}:function:IdpStack-*"]
+    },
+    {
+      "Sid": "LambdaReadOnly",
+      "Effect": "Allow",
+      "Action": ["lambda:GetFunction", "lambda:GetFunctionConfiguration"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "RolesOfThisStack",
+      "Effect": "Allow",
+      "Action": ["iam:CreateRole", "iam:DeleteRole", "iam:GetRole", "iam:TagRole", "iam:UntagRole",
+                 "iam:PutRolePolicy", "iam:DeleteRolePolicy", "iam:GetRolePolicy",
+                 "iam:AttachRolePolicy", "iam:DetachRolePolicy", "iam:PassRole"],
+      "Resource": "arn:aws:iam::${ACCOUNT_ID}:role/IdpStack-*"
+    },
+    {
+      "Sid": "Queue",
+      "Effect": "Allow",
+      "Action": "sqs:*",
+      "Resource": "arn:aws:sqs:${REGION}:${ACCOUNT_ID}:idp-*"
+    },
+    {
+      "Sid": "LogGroups",
+      "Effect": "Allow",
+      "Action": "logs:*",
+      "Resource": "arn:aws:logs:${REGION}:${ACCOUNT_ID}:log-group:/aws/lambda/*"
+    },
+    {
+      "Sid": "LogsDescribe",
+      "Effect": "Allow",
+      "Action": "logs:DescribeLogGroups",
+      "Resource": "*"
+    },
+    {
+      "Sid": "Dashboard",
+      "Effect": "Allow",
+      "Action": ["cloudwatch:PutDashboard", "cloudwatch:GetDashboard", "cloudwatch:DeleteDashboards"],
+      "Resource": "arn:aws:cloudwatch::${ACCOUNT_ID}:dashboard/idp-*"
+    },
+    {
+      "Sid": "BootstrapVersionCheck",
+      "Effect": "Allow",
+      "Action": "ssm:GetParameters",
+      "Resource": "arn:aws:ssm:${REGION}:${ACCOUNT_ID}:parameter/cdk-bootstrap/hnb659fds/*"
+    }
+  ]
+}

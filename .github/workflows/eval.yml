@@ -25,10 +25,23 @@ jobs:
       - name: Install dependencies
         run: |
           uv venv --python 3.12
-          uv pip install -r requirements.txt
+          uv pip install -r requirements.txt -r infra/requirements.txt
 
       - name: Unit tests
         run: uv run pytest -q
 
       - name: Eval gate (cached CI subset, fails on any quality regression)
         run: uv run python -m src.eval.ci_gate
+
+      # Infrastructure code check: build the Lambda package and synthesize the CloudFormation template.
+      # No AWS credentials: synth only generates the template, it never contacts AWS.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build Lambda package
+        run: ./scripts/build_lambda.sh
+
+      - name: CDK synth (fails on broken infrastructure code)
+        working-directory: infra
+        run: uv run npx --yes aws-cdk@2.1149.0 synth --quiet

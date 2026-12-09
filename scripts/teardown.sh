@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Remove every AWS resource created by the manual (week 1) deployment.
-# Week 2 replaces this with `cdk destroy`.
+# Remove every AWS resource created by the old MANUAL deployment (infra/manual/).
+# The system is now built with CDK: use scripts/cdk_destroy.sh instead. Kept for reference only.
 # It lists what it will delete and asks for confirmation. Deleting the bucket deletes all uploaded
 # documents and Textract outputs in it; this cannot be undone.
 set -uo pipefail
