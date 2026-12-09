@@ -1,30 +1,44 @@
 # Intelligent Document Processing Pipeline
 
-An AWS pipeline that extracts structured fields from invoices and CMS-1500 medical claims. A small validation agent checks the results and either files them automatically or sends them to a human review queue.
+> **TL;DR**
+> - **What:** an AWS pipeline (S3, Lambda, Textract, Claude Haiku 4.5 on Bedrock, DynamoDB) that extracts structured fields from invoices and CMS-1500 medical claims; a small validation agent auto-files confident results and sends the rest to a human review queue.
+> - **For:** teams that process invoices or medical claims and want only checked, confident extractions filed without a person, with every number measured on labeled data.
+> - **Result (held-out, never used for tuning):** invoices 93.2% fully correct with Haiku and 97.7% auto-filed by the agent, 1 of them wrong (0 wrong of 43 after post-hoc guards); claims 40% fully correct (8 of 20) with the agent, 9 of 20 auto-filed, of which 1 was wrong.
 
-**Status:** invoices work end to end on AWS (week 1). CMS-1500 claims, config-driven document types and infrastructure as code (CDK) are next.
+**Status (2026-12-09):** invoices run end to end on AWS (manual deployment). Document types are config-driven. CMS-1500 claims are measured offline on cached Textract output (all three approaches, dev and held-out, held-out run once) but are not deployed to the cloud pipeline yet: the Lambda's role allows only `AnalyzeExpense` so far. Infrastructure as code (CDK) is next.
 
-**Headline numbers (invoices, held-out set of 44 synthetic documents in 2 layouts never used for tuning):**
-- Fully correct documents: **70.5%** with Textract alone, **93.2%** with Textract + Claude Haiku 4.5 structuring.
-- The validation agent auto-filed **97.7%** of held-out documents and sent the rest to human review. Run once as frozen, it auto-filed 1 document with an invented value; two guards added after that finding (labeled post-hoc below) auto-file the same share with 0 wrong.
-- About **$0.016 per document** (Textract $0.010 + Haiku) and **6.3 s p95 latency** per document in the eval; one document through the deployed AWS pipeline took 8.6 s and $0.019.
-- Every number comes from a run on labeled data. The tables below give dev and held-out results separately.
+**Invoices (held-out: 44 synthetic documents, 2 layouts never used for tuning):**
+- Fully correct: **70.5%** with Textract alone, **93.2%** with Textract + Claude Haiku 4.5.
+- Agent: **97.7% auto-filed** on held-out, **1 wrong** (an invented value). After two post-hoc guards: **0 wrong of 43** auto-filed.
+- **$0.016** and **6.3 s p95** per document in the eval; one document through the deployed pipeline: 8.6 s, $0.019.
+
+**CMS-1500 claims (held-out: 20 synthetic forms, 2 print styles never used for tuning):**
+- Fully correct: **0%** with Textract Queries alone (by design: Queries can't read table rows), **30%** (6 of 20) with Textract + Haiku, **40%** (8 of 20) with the agent.
+- Agent: **9 of 20 auto-filed, 8 of those 9 fully correct** (98.4% field accuracy on the 9). The other 11 went to review, all with a real error.
+- **1 wrong auto-file:** an OCR misread printed in the right box, so every check passed. It is the most useful failure here; see [the held-out failure analysis](#held-out-failure-analysis).
+- **$0.027** and **11.5 s p95** per claim in the eval.
+
+Every number comes from a run on labeled data; dev and held-out are reported separately.
 
 ## Architecture
 
-Invoices are built as shown; CMS-1500 claims will use the same path with Textract Queries.
+Invoices run through this path in the cloud. CMS-1500 claims use the same steps with Textract Queries (AnalyzeDocument) and are measured offline so far.
 
-```
-Upload (S3) -> Lambda -> Textract -> Bedrock (Claude Haiku) structuring
-   -> Validation agent (sum checks, format checks, targeted re-extract, max 2 retries)
-   -> confident? yes -> DynamoDB
-                 no  -> human review queue (audit-logged edits) -> DynamoDB
-   failures -> idempotent retry -> SQS dead-letter queue
+```mermaid
+flowchart TD
+    U["Upload PDF to S3<br/>customer_id/doc_type/doc_id.pdf"] --> L["Lambda"]
+    L --> T["Textract<br/>AnalyzeExpense or Queries"]
+    T --> H["Bedrock: Claude Haiku<br/>structuring"]
+    H --> V{"Validation agent<br/>checks, scoped corrections<br/>max 2 attempts, cost cap"}
+    V -- "confident" --> D[("DynamoDB")]
+    V -- "not confident" --> R["Human review queue<br/>audit-logged edits"]
+    R --> D
+    L -. "error after idempotent retry" .-> Q["SQS dead-letter queue"]
 ```
 
 ### Document types are configuration
 
-Each document type is one entry in `src/config/doc_types.py`: its schema, Textract method, frozen structuring prompt, validators, agent, scorer and auto-file threshold. The eval harness, CI gate, Lambda and review app look the type up there; none of them import invoice code directly, and a unit test fails if one starts to. The S3 key (`<customer_id>/<doc_type>/<doc_id>.pdf`) selects the type in the cloud, and the review app's type picker lists the registry. Adding CMS-1500 claims means adding an entry plus its schema, prompt, validators and labeled set.
+Each document type is one entry in `src/config/doc_types.py`: its schema, Textract method, frozen structuring prompt, validators, agent, scorer and auto-file threshold. The eval harness, CI gate, Lambda and review app look the type up there; none of them import invoice code directly, and a unit test fails if one starts to. The S3 key (`<customer_id>/<doc_type>/<doc_id>.pdf`) selects the type in the cloud, and the review app's type picker lists the registry. CMS-1500 claims were added this way: one entry plus their own schema, prompt, validators, agent, scorer and labeled set.
 
 The refactor was checked by running the code before and after it on every approach and both splits from cached outputs: all 8 runs gave identical results for every document.
 
@@ -33,6 +47,15 @@ The refactor was checked by running the code before and after it on every approa
 1. Textract only (baseline)
 2. Textract + Claude Haiku structuring
 3. Full agent (validation, re-extract, routing)
+
+**Key to the labels in the tables:**
+- **dev / held-out:** dev is used for tuning; held-out is never used for tuning and each frozen version is run on it once.
+- **prompt v2** (invoices, code name `inv-v2`) and **cms-v1 / cms-v2** (claims): versions of the Haiku structuring prompt. `inv-v2` and `cms-v2` are frozen and give the reported numbers.
+- **Agent v1 / v2** (invoices): v1 penalizes every scanned page (threshold 0.99); v2 adds a blind image cross-check on scans (threshold 0.80). **cms-agent-v1** is the claims agent.
+- **vision-v2:** the image cross-check with an added row-pairing check (measured on dev only).
+- **+ guards:** two code guards added to the invoice agent after its held-out run: corrections may only change the fields named by the failed checks, and every value must be printed on the page.
+- **post-hoc:** changed after seeing held-out results, so not an unbiased estimate; the matching "before" row is the honest held-out number.
+- **Fully correct:** every field and every line item or service line right.
 
 ### Invoices (110 synthetic, 5 layouts, 5 currencies; dev = 3 layouts / 66 docs, held-out = 2 unseen layouts / 44 docs)
 
@@ -57,14 +80,22 @@ The refactor was checked by running the code before and after it on every approa
 | v2, before guards | **held-out** | **97.7%** | **97.7%** | 1 | 1 doc (1) |
 | v2 + guards (post-hoc) | held-out | 97.7% | 100% | 0 | 1 doc (1) |
 
-Threshold rule (fixed before looking at held-out): the lowest confidence threshold with zero wrong documents auto-filed on dev.
+Threshold rule (fixed before looking at held-out): the lowest confidence threshold that auto-files no wrong document on the dev set.
 
 Baseline measured 2026-11-29, Haiku 2026-12-02. 90 invoices show USD or no currency; 20 are in EUR (`1.234,56 €`), GBP, INR (`Rs. 1,23,456.78`) and JPY (no decimals). Field accuracy covers vendor, date, invoice number, currency, subtotal, tax, total. Currency is scored as shown on the document (None when amounts have no symbol or code). Latency is per document: the Textract call, plus the Haiku call for the Haiku rows. Cost: Textract at $0.01/page plus Haiku tokens at $1 / $5 per million input / output tokens (about 2,500 in and 300 out per invoice).
 Caveat: the baseline's date parser knows the 6 date formats the generator uses, so its date accuracy (100%) is optimistic.
 
+<details>
+<summary><b>How the invoice Haiku prompt was developed</b> (dev only)</summary>
+
 **How the Haiku prompt was developed:** v1 was written before seeing any Haiku output and run on dev only. On dev it scored 56.1% fully correct, mainly because it answered USD on 26 invoices that show no currency, and it still paired descriptions with the wrong row on tilted scans. v2 fixed both using dev errors only: a stricter currency rule, and page text whose y positions are corrected for tilt (a projection-profile estimate of the page slope, since Textract's own line polygons underestimated it about 4x). v2 was then frozen and run once on held-out. One disclosure: the single smoke-test call before the dev runs used a held-out invoice (`inv_minimal_01`) and showed the same USD default, which the dev run then confirmed on 26 dev invoices.
 
+</details>
+
 **Why held-out improves more than dev:** the baseline's held-out failures are mostly interpretation problems (vendor name only in a footer, the invoice number labeled "Reference:"), which an LLM reading the page text fixes. Dev has more OCR damage on scanned copies, which the LLM cannot repair because it never sees the image.
+
+<details>
+<summary><b>What Haiku gets wrong on invoices</b> (both splits, 110 docs)</summary>
 
 **What Haiku gets wrong (both splits, 110 docs):**
 - **Defaults to USD on bare amounts (4 docs):** still happens on a few invoices that print no currency, despite the prompt rule. The baseline never does this.
@@ -73,6 +104,8 @@ Caveat: the baseline's date parser knows the 6 date formats the generator uses, 
 - **Heavily tilted scans (2 docs):** one or two rows still mismatched after tilt correction.
 
 These are the targets for the validation agent: a sum check, and a rule that a currency is only allowed if a currency symbol or code appears in the page text.
+
+</details>
 
 ### The validation agent
 
@@ -95,6 +128,9 @@ The correction prompt also now says to leave other fields untouched. In the re-r
 
 **Cost of the agent:** Textract $0.010 + Haiku structuring ~$0.004 + corrections on ~5% of docs + image check ~$0.003 on scans only = about $0.016 per document. p95 latency 6.3-6.8 s.
 
+<details>
+<summary><b>Where Textract only fails on invoices</b> (all 110 docs)</summary>
+
 **Where Textract only fails (all 110 docs):**
 - **Vendor name missing (10 docs):** Textract returns no `VENDOR_NAME` when the name is white text on a colored band or appears only in a footer.
 - **Row misalignment on scanned copies (7 docs):** on tilted scans, descriptions shift one row against their numbers. The totals still add up, so a sum check alone won't catch it.
@@ -103,7 +139,104 @@ The correction prompt also now says to leave other fields untouched. In the re-r
 - **Scanned vs. clean:** line accuracy is 82.6% on scanned copies vs. 100% on clean ones. Totals are 100% correct on both.
 - **Currencies are not a failure source:** Textract identified the currency on all 20 non-USD invoices, and every subtotal, tax and total parsed correctly. Per-currency samples are small (4 docs each), so treat this as a sanity check, not a benchmark.
 
-## Running on AWS (week 1: manual deployment; week 2 moves this to CDK)
+</details>
+
+### CMS-1500 claims (50 synthetic forms, 1 form layout, 5 print styles; dev = 3 styles / 30 forms, held-out = 2 unseen styles / 20 forms)
+
+| Approach | Split | Field acc. | Line acc. | Fully correct | Cost/claim | p95 latency |
+|---|---|---|---|---|---|---|
+| Textract Queries only | dev | 74.3% | 0.0% | 0.0% | $0.015 | 6.08 s |
+| Textract Queries only | **held-out** | 69.3% | 0.0% | 0.0% | $0.015 | 5.77 s |
+| Textract + Haiku 4.5 (prompt cms-v1) | dev | 94.8% | 73.2% | 33.3% | $0.0225 | 8.80 s |
+| Textract + Haiku 4.5 (prompt cms-v2) | dev | 94.3% | 95.8% | 50.0% | $0.0227 | 8.87 s |
+| Textract + Haiku 4.5 (prompt cms-v2) | **held-out** | 92.1% | 86.9% | 30.0% (6 of 20) | $0.0224 | 8.70 s |
+| Agent (cms-agent-v1) | dev | 94.8% | 99.2% | 60.0% | $0.0268 | 11.45 s |
+| Agent (cms-agent-v1) | **held-out** | **92.9%** | **90.7%** | **40.0% (8 of 20)** | $0.0274 | 11.48 s |
+
+**Routing, threshold chosen on dev (0.80, the same as invoices), applied once to held-out:**
+
+| Split | Auto-filed | Fully correct among auto-filed | Field acc. among auto-filed | Wrong claims auto-filed | Review queue (of which actually wrong) |
+|---|---|---|---|---|---|
+| dev | 17 of 30 (56.7%) | 17 of 17 | 100% | 0 | 13 claims (12) |
+| **held-out** | **9 of 20 (45%)** | **8 of 9** | **98.4%** | **1** | 11 claims (11) |
+
+On dev, every threshold from 0.50 to 0.95 routed the same way; 0.80 was picked to match invoices. Prompt cms-v2, the agent, its checks and the threshold were committed before the held-out run, and held-out was run once.
+
+Field accuracy covers patient name, date of birth, insured ID, total charge, billing provider name, billing NPI, and the diagnosis code list as one field (all codes, in order, with the decimal point restored). A service line counts as correct only if all 7 of its values match (date, place of service, procedure code, modifiers, diagnosis pointer, charge, units). Cost: AnalyzeDocument with 15 Queries at $0.015/page, plus Haiku at about 5,200 input and 460 output tokens per claim, plus correction calls ($0.006 to $0.010 each) on the claims that fail a check.
+
+**Why Textract alone gets no service line right:** a synchronous Queries call allows 15 questions per page, and each question returns one short answer, so the baseline can ask about service line 1 only and never about place of service or modifiers. The questions were designed on 3 dev forms. Even for the fields it does ask about, the billing NPI is almost never answered (0 of 30 on dev): the form prints a large red "NPI" label in the same box, and one rewording made Textract answer with a diagnosis code at 88-97% confidence instead, so the original wording was kept.
+
+<details>
+<summary><b>How the claims Haiku prompt was developed</b> (dev only)</summary>
+
+**How the Haiku prompt was developed (dev only):** Haiku gets the query answers as hints plus the page text grouped into rows, with each word's x position in points and y corrected for tilt. cms-v1 got 73.2% of dev service lines right. 25 of its 47 wrong values were diagnosis pointer letters ("AB", "BCD") filed as modifiers, because the two columns sit next to each other. cms-v2 states the column positions and that pointer letters are never modifiers, which raised dev line accuracy to 95.8%. It did not stop Haiku from repeating a diagnosis code that a query answer had invented for an empty box, or from taking the box 32 facility name as the billing provider, even though the prompt says both plainly. Those were left to the agent's checks rather than tuning the prompt further on 30 forms.
+
+</details>
+
+#### The validation agent for claims
+
+Same design as invoices: checks, then Haiku chooses `submit_corrected_claim` or `escalate_to_human` (max 2 attempts, $0.05 cost cap), corrections may only change the fields named by the failed checks, every value must be printed on the page, and confidence is 0 if a check still fails, otherwise Textract's mean word confidence. There is no image cross-check for claims.
+
+**Checks** (`src/agent/validators_cms1500.py`): required fields; ICD-10, CPT/HCPCS, modifier and place-of-service formats; NPI check digit (Luhn over `80840` + NPI); diagnosis pointers only use filled letters; line charges add up to the total; dates valid and the patient born before every service; no diagnosis code listed twice; every value printed on the page. These are structural checks only and say nothing about whether a code is clinically right.
+
+**Position checks**, added because on dev Haiku's wrong values were usually printed on the page, just in the wrong box, which "is it on the page" cannot see. They use Textract's word positions on the fixed form layout:
+- the billing provider name must be printed inside box 33 (not box 32 or 31);
+- each service line's place of service, modifiers and pointer must match what is printed in those columns of the same box 24 row;
+- the codes printed in box 21 must be exactly the extracted codes.
+
+On dev, all the checks together flag all 15 claims Haiku got wrong and 1 of 15 it got right (a scan where the OCR misread the birth date, so review is correct anyway). On held-out they flag 13 of the 14 wrong claims and none of the 6 correct ones. The position checks did raise false alarms on held-out, all on claims that were wrong for another reason, so no correct claim was sent to review because of them: the shifted and compact print styles moved a billing name to x 404 pt (the box 33 check allows 405), put pointer letters a point below their row (see the near miss below), and once merged two box 21 codes into one OCR word. Their tolerances were set on dev styles only.
+
+**What the correction step did:** it fixed 3 dev claims and 2 held-out claims (missed box 21 codes, pointer letters in the modifier column, wrong place of service). It escalated most others (13 of 16 on dev, 10 of 13 on held-out). Some escalations are right (an NPI split around the printed "NPI" label is not recoverable from the text), but 9 of the 13 dev escalations could have been fixed from the page: the model second-guessed position-based check messages, for example deciding a repeated code was "on the form itself". Escalating costs review time, not accuracy, so this was left as it is for v1.
+
+#### Held-out failure analysis
+
+**The wrong auto-file (`cms_offset_08`).** The held-out "offset" style prints every value 3 to 7 points off its box, the way a misaligned printer does. Here the billing provider name was printed up into the top line of box 33, where the blank form has the phone number's printed brackets, and Textract read the line as `JOHNSON PHYSICIANS' ( LLC )` (true value `JOHNSON PHYSICIANS LLC`). Haiku copied that text faithfully. Every check passed, because the value really is printed on the page and really is in box 33, and the OCR word confidence was 0.987, above the 0.80 threshold. Text-based checks cannot tell an OCR misread from the truth when the misread is the only reading there is. What would catch it: the blind image reading that the invoice agent uses on scans (a second reader that does not see the OCR text), or a name-format rule (stray quotes and brackets in a provider name). Neither is built for claims yet, and adding either now would be a post-hoc change, reported as a new row.
+
+**A near miss (`cms_offset_04`).** This claim went to review only because of a bug. The OCR dropped the comma from the patient name (`SCHROEDER ASHLEY J` for `SCHROEDER, ASHLEY J`), which no check catches. Separately, the code that groups OCR words into rows split two service lines when the pointer letters sat a point lower than the rest of the row, so the column check reported the pointers as missing. On the first correction attempt Haiku followed that false message and blanked two correct pointers; a later check then flagged the blank pointers too, and the claim went to review. Without the bug, this claim would have been a second wrong auto-file. The row-grouping bug is not fixed in the numbers above.
+
+**Where the rest fail (11 claims in review, all with a real error; some claims have more than one):**
+- **Pointer letters filed as modifiers (2 claims, 5 lines):** caught by the modifier format and column checks; the correction step escalated both.
+- **Charges shifted between columns (2 claims):** offset printing put a line charge's digits in the wrong place (616.00 for 66.00, 24.00 for 247.00). Caught by the line-sum check.
+- **Diagnosis codes (4 claims):** codes in box 21's second row missed (2), a code repeated from a query answer for an empty box (1), dots not restored (1). Caught by the box 21, duplicate and ICD-10 format checks.
+- **Billing NPI (3 claims):** a wrong digit or the wrong number entirely, where the printed "NPI" label overlaps the digits. Caught by the check digit, but the OCR text does not contain the right number to fix it from.
+- **Box 32 name taken as the billing provider (1 claim):** caught by the box 33 position check.
+- **Patient name comma dropped by OCR (1 claim):** the near miss above.
+
+**By print style (agent, held-out):** compact 60% fully correct, offset 20%. Scanned-looking forms: 3 of 9 fully correct, vs 5 of 11 clean ones.
+
+## Limitations
+
+- **Synthetic data only.** Every invoice and claim was generated for this project; no real document has been tested.
+- **One CMS-1500 form layout** (the 02/12 form) in 5 print styles. The claims position checks rely on that fixed layout.
+- **Small held-out sets:** 44 invoices and 20 claims. One claim moves a claims percentage by 5 points, one invoice by about 2.3.
+- **Unknown performance on real documents:** real scans, handwriting, stamps, multi-page documents and other invoice layouts may fail in ways these sets never show.
+- **Confidence is effectively binary.** Any failed check sets it to 0; otherwise it is Textract's mean word confidence, which is high on these documents. On claims dev, every threshold from 0.50 to 0.95 routed the same way, so the threshold mostly separates "all checks passed" from "a check failed" and cannot rank how likely a passing document is to be wrong.
+- **Open issues listed above:** no image cross-check for claims, the unfixed claims row-grouping bug, and row shifts on strongly tilted invoice scans.
+
+## Reproduce the evals
+
+The full evals read cached Textract output, which is not in this repo (only the 12-invoice CI subset in `data/ci/` is committed). **Rerunning them from scratch needs new Textract calls, which cost money:** about $0.01 per invoice and $0.015 per claim, so about $1.10 for the 110 invoices and $0.75 for the 50 claims at current prices, plus a few cents of Haiku calls for any output not cached. Textract's output for the same file can vary between calls, so a fresh run may differ slightly from the tables.
+
+```bash
+python -m data_gen.make_invoices                        # 110 invoice PDFs + labels (free, seed 42)
+python data_gen/make_cms1500.py                         # 50 claim PDFs + labels (free; needs the blank form, see Data)
+python -m scripts.textract_bulk --doc-type invoice      # dry run: lists what would be sent to Textract
+python -m scripts.textract_bulk --doc-type invoice --yes    # calls Textract once per uncached document (costs money)
+python -m scripts.textract_bulk --doc-type cms1500 --yes
+
+# Score from the caches (Bedrock is called only with --allow-llm-calls, for outputs not cached yet)
+python -m src.eval.run_eval --doc-type invoice --approach textract --split heldout
+python -m src.eval.run_eval --doc-type invoice --approach haiku --split heldout --allow-llm-calls
+python -m src.eval.run_eval --doc-type invoice --approach agent_v2 --split heldout --allow-llm-calls
+python -m src.eval.run_eval --doc-type cms1500 --approach agent --split heldout --by template --allow-llm-calls
+python -m src.eval.ci_gate                              # the CI gate on data/ci/, free and offline
+```
+
+Held-out was run once for each frozen version. Reruns reproduce results; don't tune on them.
+
+Approaches: `textract`, `haiku`, `agent` (invoice v1 / cms-agent-v1), `agent_v2` (invoices). Splits: `dev`, `heldout`, `all`. Per-document results go to `results/<doc_type>/<approach>_<split>.json`.
+
+## Running on AWS (manual deployment; CDK planned)
 
 ```
 s3://<bucket>/<customer_id>/<doc_type>/<doc_id>.pdf   (upload)
@@ -128,7 +261,7 @@ Review app (Streamlit, local, your own AWS credentials)
 
 **First end-to-end run (2026-12-03):** a scanned invoice (`inv_classic_15`) uploaded to S3 was processed in 8.6 s (Lambda duration; 148 MB memory used) for $0.0187 (Textract $0.010, Haiku structuring $0.0055, image check $0.0033). It was saved as `needs_review` with the disputed field `vendor_name`: OCR "Dodson and Vance", image "Larson, Dodson and Vance" (correct). The record also had 5 of 6 line descriptions on the wrong rows (the tilted-scan problem; the local run of the same file had 2), so Textract's output for the same file varies between calls. Routing was right here only because the vendor dispute sent the document to review: row shifts on tilted scans are still a blind spot, since the image check compares descriptions in order but not which numbers they are paired with.
 
-### Failure handling and human review (Day 6)
+### Failure handling and human review
 
 - **Bounded retries.** Each attempt is counted on the document's record before any paid call. Lambda retries a failed run once; Textract output saved by the first attempt is reused on the retry, so Textract is paid for once. After 2 attempts the document goes to human review without further paid calls, so re-deliveries cannot loop.
 - **Failed documents are visible, not lost.** If an attempt crashes, the record is set to `failed` with the error type and message, and the review app lists it. Errors that cannot succeed on a retry (Textract rejecting the file as unsupported, corrupt or too large) stop there. Anything else (throttling, timeouts, bugs) is retried once and then sent to the SQS dead-letter queue with the original event and the error.
@@ -175,7 +308,8 @@ All documents are synthetic, generated with reportlab and Faker. This repo conta
 **Invoices:** 110 generated PDFs in 5 layouts (`data_gen/make_invoices.py`).
 
 **CMS-1500 claims:** 50 filled forms made by writing invented values onto the official blank form (`data_gen/make_cms1500.py`). The blank form is not in this repo; download it from CMS ([cms1500.pdf](https://www.cms.gov/medicare/cms-forms/cms-forms/downloads/cms1500.pdf)) and save it as `data/templates/cms1500_blank.pdf`. CMS publishes it with a large "SAMPLE" watermark; the generator removes the two watermark text objects and nothing else.
-- Patients, insured IDs, providers, addresses and amounts are invented. Diagnosis (ICD-10) and procedure (CPT/HCPCS) codes are real code values picked at random from short lists, so a claim's codes do not describe a real visit. Billing NPIs are random but pass the NPI check digit, so the validator has something real to check.
+- **All claims are fictional.** Patients, insured IDs, providers, addresses and amounts are invented; any match with a real person, provider or NPI is coincidental.
+- Diagnosis (ICD-10) and procedure (CPT/HCPCS) codes are real code values picked at random from short lists, so a claim's codes do not describe a real visit. Billing NPIs are random but pass the NPI check digit, so the validator has something real to check.
 - Ground truth is exact because it is written before the form is drawn: patient name, date of birth, insured ID, up to 8 diagnosis codes, 1 to 6 service lines (date, place of service, procedure code, modifiers, diagnosis pointer, charge, units), total charge, billing provider name and NPI.
 - Diagnosis codes are printed without the decimal point, as the form's instructions require (`E119`), and labeled with it (`E11.9`), so extraction has to restore it.
 - **Split by print style, since there is only one form layout:** dev = typed (Courier), billing-software (Helvetica) and bold with small per-field jitter, 30 forms; held-out = a misaligned printer (every value shifted 3 to 7 points, often onto the box lines) and a small font with 8-digit service dates, 20 forms. 20 of the 50 are rasterized, tilted and noised to look scanned.

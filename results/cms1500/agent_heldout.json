@@ -1,0 +1,3683 @@
+{
+  "summary": {
+    "docs": 20,
+    "field_accuracy": 0.9285714285714285,
+    "line_accuracy": 0.9066666666666666,
+    "fully_correct_rate": 0.4,
+    "per_field": {
+      "patient_name": 0.95,
+      "patient_dob": 1.0,
+      "insured_id": 1.0,
+      "total_charge": 1.0,
+      "billing_provider_name": 0.9,
+      "billing_provider_npi": 0.85,
+      "diagnosis_codes": 0.8
+    },
+    "approach": "agent",
+    "split": "heldout",
+    "missing": 0,
+    "cost_per_doc_usd": 0.027430299999999998,
+    "p95_latency_s": 11.481,
+    "auto_file_rate": 0.45,
+    "auto_field_accuracy": 0.9841269841269841,
+    "auto_fully_correct": 0.8888888888888888,
+    "wrong_docs_auto_filed": 1,
+    "docs_with_corrections": 13,
+    "escalated": 10,
+    "review_docs": 11,
+    "review_fields_total": 24,
+    "review_unflagged": 0,
+    "routing_sweep": [
+      {
+        "threshold": 0.0,
+        "auto_file_rate": 1.0,
+        "auto_filed": 20,
+        "auto_field_accuracy": 0.9285714285714286,
+        "auto_fully_correct": 0.4,
+        "wrong_docs_auto_filed": 12
+      },
+      {
+        "threshold": 0.5,
+        "auto_file_rate": 0.45,
+        "auto_filed": 9,
+        "auto_field_accuracy": 0.9841269841269841,
+        "auto_fully_correct": 0.8888888888888888,
+        "wrong_docs_auto_filed": 1
+      },
+      {
+        "threshold": 0.8,
+        "auto_file_rate": 0.45,
+        "auto_filed": 9,
+        "auto_field_accuracy": 0.9841269841269841,
+        "auto_fully_correct": 0.8888888888888888,
+        "wrong_docs_auto_filed": 1
+      },
+      {
+        "threshold": 0.85,
+        "auto_file_rate": 0.45,
+        "auto_filed": 9,
+        "auto_field_accuracy": 0.9841269841269841,
+        "auto_fully_correct": 0.8888888888888888,
+        "wrong_docs_auto_filed": 1
+      },
+      {
+        "threshold": 0.88,
+        "auto_file_rate": 0.45,
+        "auto_filed": 9,
+        "auto_field_accuracy": 0.9841269841269841,
+        "auto_fully_correct": 0.8888888888888888,
+        "wrong_docs_auto_filed": 1
+      },
+      {
+        "threshold": 0.9,
+        "auto_file_rate": 0.45,
+        "auto_filed": 9,
+        "auto_field_accuracy": 0.9841269841269841,
+        "auto_fully_correct": 0.8888888888888888,
+        "wrong_docs_auto_filed": 1
+      },
+      {
+        "threshold": 0.92,
+        "auto_file_rate": 0.45,
+        "auto_filed": 9,
+        "auto_field_accuracy": 0.9841269841269841,
+        "auto_fully_correct": 0.8888888888888888,
+        "wrong_docs_auto_filed": 1
+      },
+      {
+        "threshold": 0.94,
+        "auto_file_rate": 0.4,
+        "auto_filed": 8,
+        "auto_field_accuracy": 0.9821428571428571,
+        "auto_fully_correct": 0.875,
+        "wrong_docs_auto_filed": 1
+      },
+      {
+        "threshold": 0.95,
+        "auto_file_rate": 0.4,
+        "auto_filed": 8,
+        "auto_field_accuracy": 0.9821428571428571,
+        "auto_fully_correct": 0.875,
+        "wrong_docs_auto_filed": 1
+      },
+      {
+        "threshold": 0.96,
+        "auto_file_rate": 0.35,
+        "auto_filed": 7,
+        "auto_field_accuracy": 0.9795918367346939,
+        "auto_fully_correct": 0.8571428571428571,
+        "wrong_docs_auto_filed": 1
+      },
+      {
+        "threshold": 0.97,
+        "auto_file_rate": 0.3,
+        "auto_filed": 6,
+        "auto_field_accuracy": 0.9761904761904762,
+        "auto_fully_correct": 0.8333333333333334,
+        "wrong_docs_auto_filed": 1
+      },
+      {
+        "threshold": 0.98,
+        "auto_file_rate": 0.3,
+        "auto_filed": 6,
+        "auto_field_accuracy": 0.9761904761904762,
+        "auto_fully_correct": 0.8333333333333334,
+        "wrong_docs_auto_filed": 1
+      },
+      {
+        "threshold": 0.99,
+        "auto_file_rate": 0.0,
+        "auto_filed": 0,
+        "auto_field_accuracy": null,
+        "auto_fully_correct": null,
+        "wrong_docs_auto_filed": 0
+      },
+      {
+        "threshold": 0.995,
+        "auto_file_rate": 0.0,
+        "auto_filed": 0,
+        "auto_field_accuracy": null,
+        "auto_fully_correct": null,
+        "wrong_docs_auto_filed": 0
+      }
+    ],
+    "by_template": {
+      "compact": {
+        "docs": 10,
+        "field_accuracy": 0.9285714285714286,
+        "line_accuracy": 0.9333333333333333,
+        "fully_correct_rate": 0.6,
+        "per_field": {
+          "patient_name": 1.0,
+          "patient_dob": 1.0,
+          "insured_id": 1.0,
+          "total_charge": 1.0,
+          "billing_provider_name": 0.9,
+          "billing_provider_npi": 0.9,
+          "diagnosis_codes": 0.7
+        }
+      },
+      "offset": {
+        "docs": 10,
+        "field_accuracy": 0.9285714285714285,
+        "line_accuracy": 0.8800000000000001,
+        "fully_correct_rate": 0.2,
+        "per_field": {
+          "patient_name": 0.9,
+          "patient_dob": 1.0,
+          "insured_id": 1.0,
+          "total_charge": 1.0,
+          "billing_provider_name": 0.9,
+          "billing_provider_npi": 0.8,
+          "diagnosis_codes": 0.9
+        }
+      }
+    }
+  },
+  "docs": [
+    {
+      "doc_id": "cms_compact_01",
+      "template": "compact",
+      "degraded": false,
+      "service_lines": 3,
+      "diagnoses": 8,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "ERICKSON, VICTORIA G",
+        "patient_dob": "1947-10-30",
+        "insured_id": "Z732079510",
+        "diagnosis_codes": [
+          "R51.9",
+          "Z79.4",
+          "D64.9",
+          "F41.1",
+          "Z23",
+          "E78.5",
+          "R50.9",
+          "I10"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-09-17",
+            "place_of_service": "22",
+            "procedure_code": "87880",
+            "modifiers": [],
+            "diagnosis_pointer": "G",
+            "charge": 35.5,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-17",
+            "place_of_service": "11",
+            "procedure_code": "99203",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "AEF",
+            "charge": 180.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-17",
+            "place_of_service": "02",
+            "procedure_code": "99213",
+            "modifiers": [],
+            "diagnosis_pointer": "BD",
+            "charge": 114.99,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 330.49,
+        "billing_provider_name": "MORGAN PRIMARY CARE",
+        "billing_provider_npi": "2729143752",
+        "confidence": 0.989
+      },
+      "call": {
+        "cost_usd": 0.0077030000000000015,
+        "latency_s": 2.9480000000000004,
+        "route": "auto_file",
+        "confidence": 0.989,
+        "attempts": 0,
+        "escalated": false,
+        "failures": [],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.625
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.007703,
+            "latency_s": 2.948,
+            "output": {
+              "patient_name": "ERICKSON, VICTORIA G",
+              "patient_dob": "1947-10-30",
+              "insured_id": "Z732079510",
+              "diagnosis_codes": [
+                "R51.9",
+                "Z79.4",
+                "D64.9",
+                "F41.1",
+                "Z23",
+                "E78.5",
+                "R50.9",
+                "I10"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-09-17",
+                  "place_of_service": "22",
+                  "procedure_code": "87880",
+                  "modifiers": [],
+                  "diagnosis_pointer": "G",
+                  "charge": 35.5,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-09-17",
+                  "place_of_service": "11",
+                  "procedure_code": "99203",
+                  "modifiers": [
+                    "25"
+                  ],
+                  "diagnosis_pointer": "AEF",
+                  "charge": 180.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-09-17",
+                  "place_of_service": "02",
+                  "procedure_code": "99213",
+                  "modifiers": [],
+                  "diagnosis_pointer": "BD",
+                  "charge": 114.99,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 330.49,
+              "billing_provider_name": "MORGAN PRIMARY CARE",
+              "billing_provider_npi": "2729143752"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": []
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.989,
+            "signals": {
+              "ocr_mean_word_conf": 0.989
+            },
+            "threshold": 0.8,
+            "route": "auto_file",
+            "failures": [],
+            "total_cost_usd": 0.022703
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_compact_02",
+      "template": "compact",
+      "degraded": true,
+      "service_lines": 3,
+      "diagnoses": 3,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 0.3333333333333333,
+      "fully_correct": false,
+      "errors": [
+        "service line missing/wrong: {'date_of_service': '2026-09-01', 'place_of_service': '02', 'procedure_code': '71046', 'modifiers': [], 'diagnosis_pointer': 'AC', 'charge': 117.0, 'units': 1.0}",
+        "service line missing/wrong: {'date_of_service': '2026-08-31', 'place_of_service': '22', 'procedure_code': '80053', 'modifiers': [], 'diagnosis_pointer': 'ABC', 'charge': 41.25, 'units': 1.0}"
+      ],
+      "prediction": {
+        "patient_name": "LAWSON, JOHN L",
+        "patient_dob": "1958-11-04",
+        "insured_id": "X645073218",
+        "diagnosis_codes": [
+          "F32.A",
+          "R50.9",
+          "J45.909"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-09-01",
+            "place_of_service": "02",
+            "procedure_code": "71046",
+            "modifiers": [
+              "AC"
+            ],
+            "diagnosis_pointer": "A",
+            "charge": 117.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-08-31",
+            "place_of_service": "22",
+            "procedure_code": "80053",
+            "modifiers": [
+              "ABC"
+            ],
+            "diagnosis_pointer": "ABC",
+            "charge": 41.25,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-08-31",
+            "place_of_service": "11",
+            "procedure_code": "99213",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "B",
+            "charge": 124.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 282.25,
+        "billing_provider_name": "LEE MELISSA MD",
+        "billing_provider_npi": "2101282442",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.014765,
+        "latency_s": 5.667000000000001,
+        "route": "review",
+        "confidence": 0.0,
+        "attempts": 1,
+        "escalated": true,
+        "failures": [
+          {
+            "check": "modifier_format",
+            "field": "service_lines[2]",
+            "message": "line 2 modifier 'ABC' is not 2 characters"
+          },
+          {
+            "check": "line_columns",
+            "field": "service_lines[1]",
+            "message": "line 1 (71046) modifiers is 'AC', but the modifiers column of that row on the page shows None"
+          },
+          {
+            "check": "line_columns",
+            "field": "service_lines[1]",
+            "message": "line 1 (71046) diagnosis pointer is 'A', but the diagnosis pointer column of that row on the page shows 'AC'"
+          },
+          {
+            "check": "line_columns",
+            "field": "service_lines[2]",
+            "message": "line 2 (80053) modifiers is 'ABC', but the modifiers column of that row on the page shows None"
+          },
+          {
+            "check": "box21_codes",
+            "field": "diagnosis_codes",
+            "message": "box 21 on the page shows codes ['F32A', 'J45909'] (without dots); extraction is missing [] and has ['R509'] that are not printed there"
+          }
+        ],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.752
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.007511,
+            "latency_s": 2.882,
+            "output": {
+              "patient_name": "LAWSON, JOHN L",
+              "patient_dob": "1958-11-04",
+              "insured_id": "X645073218",
+              "diagnosis_codes": [
+                "F32.A",
+                "R50.9",
+                "J45.909"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-09-01",
+                  "place_of_service": "02",
+                  "procedure_code": "71046",
+                  "modifiers": [
+                    "AC"
+                  ],
+                  "diagnosis_pointer": "A",
+                  "charge": 117.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-08-31",
+                  "place_of_service": "22",
+                  "procedure_code": "80053",
+                  "modifiers": [
+                    "ABC"
+                  ],
+                  "diagnosis_pointer": "ABC",
+                  "charge": 41.25,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-08-31",
+                  "place_of_service": "11",
+                  "procedure_code": "99213",
+                  "modifiers": [
+                    "25"
+                  ],
+                  "diagnosis_pointer": "B",
+                  "charge": 124.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 282.25,
+              "billing_provider_name": "LEE MELISSA MD",
+              "billing_provider_npi": "2101282442"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": [
+              {
+                "check": "modifier_format",
+                "field": "service_lines[2]",
+                "message": "line 2 modifier 'ABC' is not 2 characters"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[1]",
+                "message": "line 1 (71046) modifiers is 'AC', but the modifiers column of that row on the page shows None"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[1]",
+                "message": "line 1 (71046) diagnosis pointer is 'A', but the diagnosis pointer column of that row on the page shows 'AC'"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[2]",
+                "message": "line 2 (80053) modifiers is 'ABC', but the modifiers column of that row on the page shows None"
+              },
+              {
+                "check": "box21_codes",
+                "field": "diagnosis_codes",
+                "message": "box 21 on the page shows codes ['F32A', 'J45909'] (without dots); extraction is missing [] and has ['R509'] that are not printed there"
+              }
+            ]
+          },
+          {
+            "step": "correct",
+            "attempt": 1,
+            "action": "escalate_to_human",
+            "cost_usd": 0.007254,
+            "latency_s": 2.785,
+            "reason": "Box 21 diagnosis codes on page show only F32A and J45909 in positions A and C, but extraction includes R509 (which appears in position B on page text at y 509: \"173:B. R509\"). The page text is ambiguous: \"y 509: 67:A. | 85:F32A | 173:B. R509 | 254:C. | 277:J45909 | 348:D.\" suggests R509 is at position B, but the failed check states it is \"not printed there.\" Additionally, line 1 (71046) has conflicting data: modifiers column shows none but diagnosis pointer shows 'AC' instead of 'A', and line 2 (80053) modifiers show 'ABC' which is invalid (not 2 characters). Human review needed to clarify the correct diagnosis codes and service line data from the page."
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.0,
+            "signals": {
+              "ocr_mean_word_conf": 0.9779
+            },
+            "threshold": 0.8,
+            "route": "review",
+            "failures": [
+              {
+                "check": "modifier_format",
+                "field": "service_lines[2]",
+                "message": "line 2 modifier 'ABC' is not 2 characters"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[1]",
+                "message": "line 1 (71046) modifiers is 'AC', but the modifiers column of that row on the page shows None"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[1]",
+                "message": "line 1 (71046) diagnosis pointer is 'A', but the diagnosis pointer column of that row on the page shows 'AC'"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[2]",
+                "message": "line 2 (80053) modifiers is 'ABC', but the modifiers column of that row on the page shows None"
+              },
+              {
+                "check": "box21_codes",
+                "field": "diagnosis_codes",
+                "message": "box 21 on the page shows codes ['F32A', 'J45909'] (without dots); extraction is missing [] and has ['R509'] that are not printed there"
+              }
+            ],
+            "total_cost_usd": 0.029765
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_compact_03",
+      "template": "compact",
+      "degraded": false,
+      "service_lines": 2,
+      "diagnoses": 3,
+      "split": "heldout",
+      "field_accuracy": 0.7142857142857143,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "billing_provider_npi: predicted '5113252057', expected '2461874929'",
+        "diagnosis_codes: predicted ['Z136', 'R109', 'G43.909'], expected ['Z13.6', 'R10.9', 'G43.909']"
+      ],
+      "prediction": {
+        "patient_name": "ROBERTS, MARK N",
+        "patient_dob": "1983-01-14",
+        "insured_id": "8TE4U86GU27",
+        "diagnosis_codes": [
+          "Z136",
+          "R109",
+          "G43.909"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-11-05",
+            "place_of_service": "11",
+            "procedure_code": "99204",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "AB",
+            "charge": 273.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-05",
+            "place_of_service": "11",
+            "procedure_code": "99213",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "ABC",
+            "charge": 111.25,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 384.25,
+        "billing_provider_name": "PORTER KIMBERLY MD",
+        "billing_provider_npi": "5113252057",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.013647,
+        "latency_s": 4.828,
+        "route": "review",
+        "confidence": 0.0,
+        "attempts": 1,
+        "escalated": true,
+        "failures": [
+          {
+            "check": "icd10_format",
+            "field": "diagnosis_codes[1]",
+            "message": "'Z136' is not a well-formed ICD-10 code"
+          },
+          {
+            "check": "icd10_format",
+            "field": "diagnosis_codes[2]",
+            "message": "'R109' is not a well-formed ICD-10 code"
+          },
+          {
+            "check": "npi_check",
+            "field": "billing_provider_npi",
+            "message": "NPI '5113252057' is not 10 digits with a valid check digit"
+          }
+        ],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.684
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.007045,
+            "latency_s": 2.633,
+            "output": {
+              "patient_name": "ROBERTS, MARK N",
+              "patient_dob": "1983-01-14",
+              "insured_id": "8TE4U86GU27",
+              "diagnosis_codes": [
+                "Z136",
+                "R109",
+                "G43.909"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-11-05",
+                  "place_of_service": "11",
+                  "procedure_code": "99204",
+                  "modifiers": [
+                    "25"
+                  ],
+                  "diagnosis_pointer": "AB",
+                  "charge": 273.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-11-05",
+                  "place_of_service": "11",
+                  "procedure_code": "99213",
+                  "modifiers": [
+                    "25"
+                  ],
+                  "diagnosis_pointer": "ABC",
+                  "charge": 111.25,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 384.25,
+              "billing_provider_name": "PORTER KIMBERLY MD",
+              "billing_provider_npi": "5113252057"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": [
+              {
+                "check": "icd10_format",
+                "field": "diagnosis_codes[1]",
+                "message": "'Z136' is not a well-formed ICD-10 code"
+              },
+              {
+                "check": "icd10_format",
+                "field": "diagnosis_codes[2]",
+                "message": "'R109' is not a well-formed ICD-10 code"
+              },
+              {
+                "check": "npi_check",
+                "field": "billing_provider_npi",
+                "message": "NPI '5113252057' is not 10 digits with a valid check digit"
+              }
+            ]
+          },
+          {
+            "step": "correct",
+            "attempt": 1,
+            "action": "escalate_to_human",
+            "cost_usd": 0.006602,
+            "latency_s": 2.195,
+            "reason": "The billing provider NPI on the form is garbled/incomplete. The page shows \"( 511 ) 325-2057\" at y 736 x 559, which appears to be a phone number, not a 10-digit NPI. Box 33a should contain the NPI but the OCR shows \"246187NPI\" at y 784 x 445, which is unclear. The extracted NPI \"5113252057\" fails the check digit validation. The page text does not clearly show a valid 10-digit NPI for the billing provider."
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.0,
+            "signals": {
+              "ocr_mean_word_conf": 0.9897
+            },
+            "threshold": 0.8,
+            "route": "review",
+            "failures": [
+              {
+                "check": "icd10_format",
+                "field": "diagnosis_codes[1]",
+                "message": "'Z136' is not a well-formed ICD-10 code"
+              },
+              {
+                "check": "icd10_format",
+                "field": "diagnosis_codes[2]",
+                "message": "'R109' is not a well-formed ICD-10 code"
+              },
+              {
+                "check": "npi_check",
+                "field": "billing_provider_npi",
+                "message": "NPI '5113252057' is not 10 digits with a valid check digit"
+              }
+            ],
+            "total_cost_usd": 0.028647
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_compact_04",
+      "template": "compact",
+      "degraded": false,
+      "service_lines": 4,
+      "diagnoses": 4,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "THOMPSON, CHARLES M",
+        "patient_dob": "1945-09-01",
+        "insured_id": "3J55P84RP66",
+        "diagnosis_codes": [
+          "I10",
+          "J45.909",
+          "R73.03",
+          "E11.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-10-13",
+            "place_of_service": "02",
+            "procedure_code": "99214",
+            "modifiers": [],
+            "diagnosis_pointer": "D",
+            "charge": 186.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-09",
+            "place_of_service": "11",
+            "procedure_code": "36415",
+            "modifiers": [],
+            "diagnosis_pointer": "ACD",
+            "charge": 13.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-09",
+            "place_of_service": "11",
+            "procedure_code": "G0439",
+            "modifiers": [],
+            "diagnosis_pointer": "ACD",
+            "charge": 180.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-11",
+            "place_of_service": "11",
+            "procedure_code": "99203",
+            "modifiers": [],
+            "diagnosis_pointer": "ACD",
+            "charge": 151.5,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 530.5,
+        "billing_provider_name": "TORRES STEVEN MD",
+        "billing_provider_npi": "2679826430",
+        "confidence": 0.9891
+      },
+      "call": {
+        "cost_usd": 0.017134999999999997,
+        "latency_s": 6.085,
+        "route": "auto_file",
+        "confidence": 0.9891,
+        "attempts": 1,
+        "escalated": false,
+        "failures": [],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.396
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.008079,
+            "latency_s": 3.306,
+            "output": {
+              "patient_name": "THOMPSON, CHARLES M",
+              "patient_dob": "1945-09-01",
+              "insured_id": "3J55P84RP66",
+              "diagnosis_codes": [
+                "I10",
+                "J45.909",
+                "R73.03",
+                "E11.9"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-10-13",
+                  "place_of_service": "02",
+                  "procedure_code": "99214",
+                  "modifiers": [],
+                  "diagnosis_pointer": "D",
+                  "charge": 186.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-09",
+                  "place_of_service": "11",
+                  "procedure_code": "36415",
+                  "modifiers": [
+                    "ACD"
+                  ],
+                  "diagnosis_pointer": "ACD",
+                  "charge": 13.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-09",
+                  "place_of_service": "11",
+                  "procedure_code": "G0439",
+                  "modifiers": [
+                    "ACD"
+                  ],
+                  "diagnosis_pointer": "ACD",
+                  "charge": 180.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-11",
+                  "place_of_service": "11",
+                  "procedure_code": "99203",
+                  "modifiers": [
+                    "ACD"
+                  ],
+                  "diagnosis_pointer": "ACD",
+                  "charge": 151.5,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 530.5,
+              "billing_provider_name": "TORRES STEVEN MD",
+              "billing_provider_npi": "2679826430"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": [
+              {
+                "check": "modifier_format",
+                "field": "service_lines[2]",
+                "message": "line 2 modifier 'ACD' is not 2 characters"
+              },
+              {
+                "check": "modifier_format",
+                "field": "service_lines[3]",
+                "message": "line 3 modifier 'ACD' is not 2 characters"
+              },
+              {
+                "check": "modifier_format",
+                "field": "service_lines[4]",
+                "message": "line 4 modifier 'ACD' is not 2 characters"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[2]",
+                "message": "line 2 (36415) modifiers is 'ACD', but the modifiers column of that row on the page shows None"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[3]",
+                "message": "line 3 (G0439) modifiers is 'ACD', but the modifiers column of that row on the page shows None"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[4]",
+                "message": "line 4 (99203) modifiers is 'ACD', but the modifiers column of that row on the page shows None"
+              }
+            ]
+          },
+          {
+            "step": "correct",
+            "attempt": 1,
+            "action": "submit_corrected_claim",
+            "cost_usd": 0.009056,
+            "latency_s": 2.779,
+            "allowed_fields": [
+              "service_lines"
+            ],
+            "discarded_changes": [],
+            "failures_after": [],
+            "output": {
+              "patient_name": "THOMPSON, CHARLES M",
+              "patient_dob": "1945-09-01",
+              "insured_id": "3J55P84RP66",
+              "diagnosis_codes": [
+                "I10",
+                "J45.909",
+                "R73.03",
+                "E11.9"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-10-13",
+                  "place_of_service": "02",
+                  "procedure_code": "99214",
+                  "modifiers": [],
+                  "diagnosis_pointer": "D",
+                  "charge": 186.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-09",
+                  "place_of_service": "11",
+                  "procedure_code": "36415",
+                  "modifiers": [],
+                  "diagnosis_pointer": "ACD",
+                  "charge": 13.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-09",
+                  "place_of_service": "11",
+                  "procedure_code": "G0439",
+                  "modifiers": [],
+                  "diagnosis_pointer": "ACD",
+                  "charge": 180.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-11",
+                  "place_of_service": "11",
+                  "procedure_code": "99203",
+                  "modifiers": [],
+                  "diagnosis_pointer": "ACD",
+                  "charge": 151.5,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 530.5,
+              "billing_provider_name": "TORRES STEVEN MD",
+              "billing_provider_npi": "2679826430"
+            }
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.9891,
+            "signals": {
+              "ocr_mean_word_conf": 0.9891
+            },
+            "threshold": 0.8,
+            "route": "auto_file",
+            "failures": [],
+            "total_cost_usd": 0.032135
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_compact_05",
+      "template": "compact",
+      "degraded": true,
+      "service_lines": 1,
+      "diagnoses": 3,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "DOYLE, TYLER M",
+        "patient_dob": "1957-08-26",
+        "insured_id": "C168791410",
+        "diagnosis_codes": [
+          "Z13.6",
+          "F32.A",
+          "N39.0"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-08-26",
+            "place_of_service": "11",
+            "procedure_code": "99213",
+            "modifiers": [],
+            "diagnosis_pointer": "B",
+            "charge": 107.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 107.0,
+        "billing_provider_name": "SMITH BRITTANY MD",
+        "billing_provider_npi": "1625504117",
+        "confidence": 0.9576
+      },
+      "call": {
+        "cost_usd": 0.006485000000000001,
+        "latency_s": 1.9190000000000005,
+        "route": "auto_file",
+        "confidence": 0.9576,
+        "attempts": 0,
+        "escalated": false,
+        "failures": [],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.736
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.006485,
+            "latency_s": 1.919,
+            "output": {
+              "patient_name": "DOYLE, TYLER M",
+              "patient_dob": "1957-08-26",
+              "insured_id": "C168791410",
+              "diagnosis_codes": [
+                "Z13.6",
+                "F32.A",
+                "N39.0"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-08-26",
+                  "place_of_service": "11",
+                  "procedure_code": "99213",
+                  "modifiers": [],
+                  "diagnosis_pointer": "B",
+                  "charge": 107.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 107.0,
+              "billing_provider_name": "SMITH BRITTANY MD",
+              "billing_provider_npi": "1625504117"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": []
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.9576,
+            "signals": {
+              "ocr_mean_word_conf": 0.9576
+            },
+            "threshold": 0.8,
+            "route": "auto_file",
+            "failures": [],
+            "total_cost_usd": 0.021485
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_compact_06",
+      "template": "compact",
+      "degraded": false,
+      "service_lines": 1,
+      "diagnoses": 4,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "RICHMOND, MONIQUE S",
+        "patient_dob": "1960-09-10",
+        "insured_id": "3K46P96EN02",
+        "diagnosis_codes": [
+          "D64.9",
+          "E78.5",
+          "E11.9",
+          "F41.1"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-08-25",
+            "place_of_service": "02",
+            "procedure_code": "81002",
+            "modifiers": [],
+            "diagnosis_pointer": "C",
+            "charge": 13.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 13.0,
+        "billing_provider_name": "DALTON JOHN MD",
+        "billing_provider_npi": "2895489435",
+        "confidence": 0.9893
+      },
+      "call": {
+        "cost_usd": 0.006509000000000001,
+        "latency_s": 2.0600000000000005,
+        "route": "auto_file",
+        "confidence": 0.9893,
+        "attempts": 0,
+        "escalated": false,
+        "failures": [],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.037
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.006509,
+            "latency_s": 2.06,
+            "output": {
+              "patient_name": "RICHMOND, MONIQUE S",
+              "patient_dob": "1960-09-10",
+              "insured_id": "3K46P96EN02",
+              "diagnosis_codes": [
+                "D64.9",
+                "E78.5",
+                "E11.9",
+                "F41.1"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-08-25",
+                  "place_of_service": "02",
+                  "procedure_code": "81002",
+                  "modifiers": [],
+                  "diagnosis_pointer": "C",
+                  "charge": 13.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 13.0,
+              "billing_provider_name": "DALTON JOHN MD",
+              "billing_provider_npi": "2895489435"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": []
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.9893,
+            "signals": {
+              "ocr_mean_word_conf": 0.9893
+            },
+            "threshold": 0.8,
+            "route": "auto_file",
+            "failures": [],
+            "total_cost_usd": 0.021509
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_compact_07",
+      "template": "compact",
+      "degraded": true,
+      "service_lines": 1,
+      "diagnoses": 1,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "BARNETT, JASMINE",
+        "patient_dob": "1979-04-12",
+        "insured_id": "4AT0M29CH95",
+        "diagnosis_codes": [
+          "B34.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-11-09",
+            "place_of_service": "02",
+            "procedure_code": "80053",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 43.99,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 43.99,
+        "billing_provider_name": "DAVIS MADISON MD",
+        "billing_provider_npi": "2277853976",
+        "confidence": 0.964
+      },
+      "call": {
+        "cost_usd": 0.006345,
+        "latency_s": 1.8319999999999999,
+        "route": "auto_file",
+        "confidence": 0.964,
+        "attempts": 0,
+        "escalated": false,
+        "failures": [],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.71
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.006345,
+            "latency_s": 1.832,
+            "output": {
+              "patient_name": "BARNETT, JASMINE",
+              "patient_dob": "1979-04-12",
+              "insured_id": "4AT0M29CH95",
+              "diagnosis_codes": [
+                "B34.9"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-11-09",
+                  "place_of_service": "02",
+                  "procedure_code": "80053",
+                  "modifiers": [],
+                  "diagnosis_pointer": "A",
+                  "charge": 43.99,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 43.99,
+              "billing_provider_name": "DAVIS MADISON MD",
+              "billing_provider_npi": "2277853976"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": []
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.964,
+            "signals": {
+              "ocr_mean_word_conf": 0.964
+            },
+            "threshold": 0.8,
+            "route": "auto_file",
+            "failures": [],
+            "total_cost_usd": 0.021345
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_compact_08",
+      "template": "compact",
+      "degraded": false,
+      "service_lines": 1,
+      "diagnoses": 2,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "LAWRENCE, FELICIA R",
+        "patient_dob": "1986-02-24",
+        "insured_id": "V223771323",
+        "diagnosis_codes": [
+          "N39.0",
+          "G43.909"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-11-07",
+            "place_of_service": "11",
+            "procedure_code": "G0439",
+            "modifiers": [],
+            "diagnosis_pointer": "AB",
+            "charge": 190.75,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 190.75,
+        "billing_provider_name": "NELSON FAMILY PRACTICE",
+        "billing_provider_npi": "1709979078",
+        "confidence": 0.9896
+      },
+      "call": {
+        "cost_usd": 0.006398000000000001,
+        "latency_s": 1.9210000000000003,
+        "route": "auto_file",
+        "confidence": 0.9896,
+        "attempts": 0,
+        "escalated": false,
+        "failures": [],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 4.52
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.006398,
+            "latency_s": 1.921,
+            "output": {
+              "patient_name": "LAWRENCE, FELICIA R",
+              "patient_dob": "1986-02-24",
+              "insured_id": "V223771323",
+              "diagnosis_codes": [
+                "N39.0",
+                "G43.909"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-11-07",
+                  "place_of_service": "11",
+                  "procedure_code": "G0439",
+                  "modifiers": [],
+                  "diagnosis_pointer": "AB",
+                  "charge": 190.75,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 190.75,
+              "billing_provider_name": "NELSON FAMILY PRACTICE",
+              "billing_provider_npi": "1709979078"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": []
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.9896,
+            "signals": {
+              "ocr_mean_word_conf": 0.9896
+            },
+            "threshold": 0.8,
+            "route": "auto_file",
+            "failures": [],
+            "total_cost_usd": 0.021398
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_compact_09",
+      "template": "compact",
+      "degraded": true,
+      "service_lines": 1,
+      "diagnoses": 6,
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "diagnosis_codes: predicted ['M79.18', 'G43.909', 'F41.1', 'K21.9'], expected ['M79.18', 'G43.909', 'F41.1', 'K21.9', 'I10', 'J45.909']"
+      ],
+      "prediction": {
+        "patient_name": "LUCAS, PAUL L",
+        "patient_dob": "1997-12-22",
+        "insured_id": "J027149818",
+        "diagnosis_codes": [
+          "M79.18",
+          "G43.909",
+          "F41.1",
+          "K21.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-09-20",
+            "place_of_service": "11",
+            "procedure_code": "G0008",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 28.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 28.0,
+        "billing_provider_name": "COOK CAMERON MD",
+        "billing_provider_npi": "2258198359",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.013162,
+        "latency_s": 3.968,
+        "route": "review",
+        "confidence": 0.0,
+        "attempts": 1,
+        "escalated": true,
+        "failures": [
+          {
+            "check": "billing_box",
+            "field": "billing_provider_name",
+            "message": "billing_provider_name 'COOK CAMERON MD' is printed left of box 33 (x 404 pt; box 33 starts at about 412), so it is likely box 32 or 31"
+          },
+          {
+            "check": "box21_codes",
+            "field": "diagnosis_codes",
+            "message": "box 21 on the page shows codes ['F411', 'G43909', 'J45909', 'K219', 'M7918'] (without dots); extraction is missing ['J45909'] and has [] that are not printed there"
+          }
+        ],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.336
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.006493,
+            "latency_s": 1.852,
+            "output": {
+              "patient_name": "LUCAS, PAUL L",
+              "patient_dob": "1997-12-22",
+              "insured_id": "J027149818",
+              "diagnosis_codes": [
+                "M79.18",
+                "G43.909",
+                "F41.1",
+                "K21.9"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-09-20",
+                  "place_of_service": "11",
+                  "procedure_code": "G0008",
+                  "modifiers": [],
+                  "diagnosis_pointer": "A",
+                  "charge": 28.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 28.0,
+              "billing_provider_name": "COOK CAMERON MD",
+              "billing_provider_npi": "2258198359"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": [
+              {
+                "check": "billing_box",
+                "field": "billing_provider_name",
+                "message": "billing_provider_name 'COOK CAMERON MD' is printed left of box 33 (x 404 pt; box 33 starts at about 412), so it is likely box 32 or 31"
+              },
+              {
+                "check": "box21_codes",
+                "field": "diagnosis_codes",
+                "message": "box 21 on the page shows codes ['F411', 'G43909', 'J45909', 'K219', 'M7918'] (without dots); extraction is missing ['J45909'] and has [] that are not printed there"
+              }
+            ]
+          },
+          {
+            "step": "correct",
+            "attempt": 1,
+            "action": "escalate_to_human",
+            "cost_usd": 0.006669,
+            "latency_s": 2.116,
+            "reason": "Box 33 billing provider name is not clearly printed on the page. The text \"COOK CAMERON MD\" at x 445 is left of box 33 (which starts at x 412) and appears to be box 31 (signing physician). Box 33 should contain the billing provider name, but the OCR shows only a phone number \"(769) 353-6383\" in that area. Additionally, box 21 shows a fifth diagnosis code \"J45909\" that was not included in the extraction, but it is unclear which slot (A-L) it occupies due to OCR positioning ambiguity at y 510. The page text does not clearly identify the billing provider name or resolve the diagnosis code assignment."
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.0,
+            "signals": {
+              "ocr_mean_word_conf": 0.9786
+            },
+            "threshold": 0.8,
+            "route": "review",
+            "failures": [
+              {
+                "check": "billing_box",
+                "field": "billing_provider_name",
+                "message": "billing_provider_name 'COOK CAMERON MD' is printed left of box 33 (x 404 pt; box 33 starts at about 412), so it is likely box 32 or 31"
+              },
+              {
+                "check": "box21_codes",
+                "field": "diagnosis_codes",
+                "message": "box 21 on the page shows codes ['F411', 'G43909', 'J45909', 'K219', 'M7918'] (without dots); extraction is missing ['J45909'] and has [] that are not printed there"
+              }
+            ],
+            "total_cost_usd": 0.028162
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_compact_10",
+      "template": "compact",
+      "degraded": false,
+      "service_lines": 1,
+      "diagnoses": 6,
+      "split": "heldout",
+      "field_accuracy": 0.7142857142857143,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "billing_provider_name: predicted 'HARDY MEDICAL CENTER', expected 'CHAPMAN WENDY MD'",
+        "diagnosis_codes: predicted ['D64.9', 'Z23', 'E66.9', 'M54.50'], expected ['D64.9', 'Z23', 'E66.9', 'M54.50', 'Z00.00', 'F41.1']"
+      ],
+      "prediction": {
+        "patient_name": "BURTON, ERIK",
+        "patient_dob": "1940-06-23",
+        "insured_id": "PBG590602990",
+        "diagnosis_codes": [
+          "D64.9",
+          "Z23",
+          "E66.9",
+          "M54.50"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-09-10",
+            "place_of_service": "02",
+            "procedure_code": "99204",
+            "modifiers": [],
+            "diagnosis_pointer": "C",
+            "charge": 280.75,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 280.75,
+        "billing_provider_name": "HARDY MEDICAL CENTER",
+        "billing_provider_npi": "1367160334",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.01312,
+        "latency_s": 3.6159999999999997,
+        "route": "review",
+        "confidence": 0.0,
+        "attempts": 1,
+        "escalated": true,
+        "failures": [
+          {
+            "check": "billing_box",
+            "field": "billing_provider_name",
+            "message": "billing_provider_name 'HARDY MEDICAL CENTER' is printed left of box 33 (x 220 pt; box 33 starts at about 412), so it is likely box 32 or 31"
+          },
+          {
+            "check": "box21_codes",
+            "field": "diagnosis_codes",
+            "message": "box 21 on the page shows codes ['D649', 'E669', 'F411', 'M5450', 'Z0000', 'Z23'] (without dots); extraction is missing ['F411', 'Z0000'] and has [] that are not printed there"
+          }
+        ],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.208
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.006501,
+            "latency_s": 1.855,
+            "output": {
+              "patient_name": "BURTON, ERIK",
+              "patient_dob": "1940-06-23",
+              "insured_id": "PBG590602990",
+              "diagnosis_codes": [
+                "D64.9",
+                "Z23",
+                "E66.9",
+                "M54.50"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-09-10",
+                  "place_of_service": "02",
+                  "procedure_code": "99204",
+                  "modifiers": [],
+                  "diagnosis_pointer": "C",
+                  "charge": 280.75,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 280.75,
+              "billing_provider_name": "HARDY MEDICAL CENTER",
+              "billing_provider_npi": "1367160334"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": [
+              {
+                "check": "billing_box",
+                "field": "billing_provider_name",
+                "message": "billing_provider_name 'HARDY MEDICAL CENTER' is printed left of box 33 (x 220 pt; box 33 starts at about 412), so it is likely box 32 or 31"
+              },
+              {
+                "check": "box21_codes",
+                "field": "diagnosis_codes",
+                "message": "box 21 on the page shows codes ['D649', 'E669', 'F411', 'M5450', 'Z0000', 'Z23'] (without dots); extraction is missing ['F411', 'Z0000'] and has [] that are not printed there"
+              }
+            ]
+          },
+          {
+            "step": "correct",
+            "attempt": 1,
+            "action": "escalate_to_human",
+            "cost_usd": 0.006619,
+            "latency_s": 1.761,
+            "reason": "Box 21 diagnosis codes on the page show six codes (D649, Z23, E669, M5450, Z0000, F411) but the extraction is incomplete and includes codes not clearly printed in the labeled slots. Additionally, the billing provider name 'HARDY MEDICAL CENTER' appears at x 270 (left of box 33 which starts at x 412), suggesting it may be box 32 (service facility) rather than box 33 (billing provider). The actual billing provider information in box 33 is unclear from the OCR. Human review needed to clarify which codes belong in box 21 and identify the correct billing provider."
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.0,
+            "signals": {
+              "ocr_mean_word_conf": 0.9896
+            },
+            "threshold": 0.8,
+            "route": "review",
+            "failures": [
+              {
+                "check": "billing_box",
+                "field": "billing_provider_name",
+                "message": "billing_provider_name 'HARDY MEDICAL CENTER' is printed left of box 33 (x 220 pt; box 33 starts at about 412), so it is likely box 32 or 31"
+              },
+              {
+                "check": "box21_codes",
+                "field": "diagnosis_codes",
+                "message": "box 21 on the page shows codes ['D649', 'E669', 'F411', 'M5450', 'Z0000', 'Z23'] (without dots); extraction is missing ['F411', 'Z0000'] and has [] that are not printed there"
+              }
+            ],
+            "total_cost_usd": 0.02812
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_offset_01",
+      "template": "offset",
+      "degraded": true,
+      "service_lines": 4,
+      "diagnoses": 8,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 0.25,
+      "fully_correct": false,
+      "errors": [
+        "service line missing/wrong: {'date_of_service': '2026-10-20', 'place_of_service': '11', 'procedure_code': '83036', 'modifiers': [], 'diagnosis_pointer': 'DE', 'charge': 21.0, 'units': 1.0}",
+        "service line missing/wrong: {'date_of_service': '2026-10-18', 'place_of_service': '22', 'procedure_code': '85025', 'modifiers': [], 'diagnosis_pointer': 'BG', 'charge': 34.0, 'units': 1.0}",
+        "service line missing/wrong: {'date_of_service': '2026-10-18', 'place_of_service': '11', 'procedure_code': '36415', 'modifiers': [], 'diagnosis_pointer': 'BDH', 'charge': 13.0, 'units': 1.0}"
+      ],
+      "prediction": {
+        "patient_name": "JONES, ANGELA",
+        "patient_dob": "1953-12-10",
+        "insured_id": "8F63GT6PF24",
+        "diagnosis_codes": [
+          "R10.9",
+          "R05.9",
+          "S93.401A",
+          "F32.A",
+          "B34.9",
+          "J45.909",
+          "Z13.6",
+          "K21.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-10-18",
+            "place_of_service": "22",
+            "procedure_code": "97110",
+            "modifiers": [
+              "GP"
+            ],
+            "diagnosis_pointer": "H",
+            "charge": 186.0,
+            "units": 3.0
+          },
+          {
+            "date_of_service": "2026-10-20",
+            "place_of_service": "11",
+            "procedure_code": "83036",
+            "modifiers": [
+              "DE"
+            ],
+            "diagnosis_pointer": "DE",
+            "charge": 21.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-18",
+            "place_of_service": "22",
+            "procedure_code": "85025",
+            "modifiers": [
+              "BG"
+            ],
+            "diagnosis_pointer": "BG",
+            "charge": 34.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-18",
+            "place_of_service": "11",
+            "procedure_code": "36415",
+            "modifiers": [
+              "BDH"
+            ],
+            "diagnosis_pointer": "BDH",
+            "charge": 13.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 254.0,
+        "billing_provider_name": "JOHNSON LEE MD",
+        "billing_provider_npi": "1758223220",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.015634000000000002,
+        "latency_s": 5.167,
+        "route": "review",
+        "confidence": 0.0,
+        "attempts": 1,
+        "escalated": true,
+        "failures": [
+          {
+            "check": "modifier_format",
+            "field": "service_lines[4]",
+            "message": "line 4 modifier 'BDH' is not 2 characters"
+          },
+          {
+            "check": "line_columns",
+            "field": "service_lines[2]",
+            "message": "line 2 (83036) modifiers is 'DE', but the modifiers column of that row on the page shows None"
+          },
+          {
+            "check": "line_columns",
+            "field": "service_lines[3]",
+            "message": "line 3 (85025) modifiers is 'BG', but the modifiers column of that row on the page shows None"
+          },
+          {
+            "check": "line_columns",
+            "field": "service_lines[4]",
+            "message": "line 4 (36415) modifiers is 'BDH', but the modifiers column of that row on the page shows None"
+          }
+        ],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 7.583
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.008266,
+            "latency_s": 2.925,
+            "output": {
+              "patient_name": "JONES, ANGELA",
+              "patient_dob": "1953-12-10",
+              "insured_id": "8F63GT6PF24",
+              "diagnosis_codes": [
+                "R10.9",
+                "R05.9",
+                "S93.401A",
+                "F32.A",
+                "B34.9",
+                "J45.909",
+                "Z13.6",
+                "K21.9"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-10-18",
+                  "place_of_service": "22",
+                  "procedure_code": "97110",
+                  "modifiers": [
+                    "GP"
+                  ],
+                  "diagnosis_pointer": "H",
+                  "charge": 186.0,
+                  "units": 3.0
+                },
+                {
+                  "date_of_service": "2026-10-20",
+                  "place_of_service": "11",
+                  "procedure_code": "83036",
+                  "modifiers": [
+                    "DE"
+                  ],
+                  "diagnosis_pointer": "DE",
+                  "charge": 21.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-18",
+                  "place_of_service": "22",
+                  "procedure_code": "85025",
+                  "modifiers": [
+                    "BG"
+                  ],
+                  "diagnosis_pointer": "BG",
+                  "charge": 34.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-18",
+                  "place_of_service": "11",
+                  "procedure_code": "36415",
+                  "modifiers": [
+                    "BDH"
+                  ],
+                  "diagnosis_pointer": "BDH",
+                  "charge": 13.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 254.0,
+              "billing_provider_name": "JOHNSON LEE MD",
+              "billing_provider_npi": "1758223220"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": [
+              {
+                "check": "modifier_format",
+                "field": "service_lines[4]",
+                "message": "line 4 modifier 'BDH' is not 2 characters"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[2]",
+                "message": "line 2 (83036) modifiers is 'DE', but the modifiers column of that row on the page shows None"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[3]",
+                "message": "line 3 (85025) modifiers is 'BG', but the modifiers column of that row on the page shows None"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[4]",
+                "message": "line 4 (36415) modifiers is 'BDH', but the modifiers column of that row on the page shows None"
+              }
+            ]
+          },
+          {
+            "step": "correct",
+            "attempt": 1,
+            "action": "escalate_to_human",
+            "cost_usd": 0.007368,
+            "latency_s": 2.242,
+            "reason": "The diagnosis_pointer values in service lines 2, 3, and 4 are being incorrectly extracted as modifiers. The page text shows diagnosis pointers (DE, BG, BDH) in column 24E (diagnosis pointer), not modifiers in column 24D. These are not valid 2-character modifiers and should not appear in the modifiers field. The modifiers column (24D) on the page shows no actual modifiers for these lines. Additionally, the diagnosis codes extracted include E, F, G, H, I, J, K, L slots that appear to contain procedure codes (B349, J45909, Z136, K219) rather than diagnosis codes. The page structure and OCR output are ambiguous and require human review to correctly parse box 21 and the service line columns."
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.0,
+            "signals": {
+              "ocr_mean_word_conf": 0.9708
+            },
+            "threshold": 0.8,
+            "route": "review",
+            "failures": [
+              {
+                "check": "modifier_format",
+                "field": "service_lines[4]",
+                "message": "line 4 modifier 'BDH' is not 2 characters"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[2]",
+                "message": "line 2 (83036) modifiers is 'DE', but the modifiers column of that row on the page shows None"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[3]",
+                "message": "line 3 (85025) modifiers is 'BG', but the modifiers column of that row on the page shows None"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[4]",
+                "message": "line 4 (36415) modifiers is 'BDH', but the modifiers column of that row on the page shows None"
+              }
+            ],
+            "total_cost_usd": 0.030634
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_offset_02",
+      "template": "offset",
+      "degraded": true,
+      "service_lines": 5,
+      "diagnoses": 1,
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "diagnosis_codes: predicted ['K58.9', 'K58.9'], expected ['K58.9']"
+      ],
+      "prediction": {
+        "patient_name": "BELL, JONATHAN",
+        "patient_dob": "1959-08-20",
+        "insured_id": "L582478706",
+        "diagnosis_codes": [
+          "K58.9",
+          "K58.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-10-07",
+            "place_of_service": "02",
+            "procedure_code": "97110",
+            "modifiers": [
+              "GP"
+            ],
+            "diagnosis_pointer": "A",
+            "charge": 168.0,
+            "units": 3.0
+          },
+          {
+            "date_of_service": "2026-10-07",
+            "place_of_service": "11",
+            "procedure_code": "J1100",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 22.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-07",
+            "place_of_service": "11",
+            "procedure_code": "87880",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 34.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-07",
+            "place_of_service": "11",
+            "procedure_code": "71046",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 117.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-07",
+            "place_of_service": "11",
+            "procedure_code": "80053",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 40.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 381.0,
+        "billing_provider_name": "FISCHER HEALTH CLINIC",
+        "billing_provider_npi": "1561642889",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.015194,
+        "latency_s": 4.442,
+        "route": "review",
+        "confidence": 0.0,
+        "attempts": 1,
+        "escalated": true,
+        "failures": [
+          {
+            "check": "duplicate_diagnosis",
+            "field": "diagnosis_codes[2]",
+            "message": "'K58.9' is listed twice in box 21"
+          }
+        ],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.243
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.008391,
+            "latency_s": 2.908,
+            "output": {
+              "patient_name": "BELL, JONATHAN",
+              "patient_dob": "1959-08-20",
+              "insured_id": "L582478706",
+              "diagnosis_codes": [
+                "K58.9",
+                "K58.9"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-10-07",
+                  "place_of_service": "02",
+                  "procedure_code": "97110",
+                  "modifiers": [
+                    "GP"
+                  ],
+                  "diagnosis_pointer": "A",
+                  "charge": 168.0,
+                  "units": 3.0
+                },
+                {
+                  "date_of_service": "2026-10-07",
+                  "place_of_service": "11",
+                  "procedure_code": "J1100",
+                  "modifiers": [],
+                  "diagnosis_pointer": "A",
+                  "charge": 22.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-07",
+                  "place_of_service": "11",
+                  "procedure_code": "87880",
+                  "modifiers": [],
+                  "diagnosis_pointer": "A",
+                  "charge": 34.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-07",
+                  "place_of_service": "11",
+                  "procedure_code": "71046",
+                  "modifiers": [],
+                  "diagnosis_pointer": "A",
+                  "charge": 117.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-07",
+                  "place_of_service": "11",
+                  "procedure_code": "80053",
+                  "modifiers": [],
+                  "diagnosis_pointer": "A",
+                  "charge": 40.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 381.0,
+              "billing_provider_name": "FISCHER HEALTH CLINIC",
+              "billing_provider_npi": "1561642889"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": [
+              {
+                "check": "duplicate_diagnosis",
+                "field": "diagnosis_codes[2]",
+                "message": "'K58.9' is listed twice in box 21"
+              }
+            ]
+          },
+          {
+            "step": "correct",
+            "attempt": 1,
+            "action": "escalate_to_human",
+            "cost_usd": 0.006803,
+            "latency_s": 1.534,
+            "reason": "Box 21 shows only one diagnosis code (K589) printed on the page at y 517. The previous extraction lists K58.9 twice, but the page text does not support a second distinct diagnosis code. The Textract hints suggest DIAGNOSIS_C is 'A' (a slot label, not a code). Without a second diagnosis code visible on the page, the duplicate cannot be corrected by reading the form."
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.0,
+            "signals": {
+              "ocr_mean_word_conf": 0.9719
+            },
+            "threshold": 0.8,
+            "route": "review",
+            "failures": [
+              {
+                "check": "duplicate_diagnosis",
+                "field": "diagnosis_codes[2]",
+                "message": "'K58.9' is listed twice in box 21"
+              }
+            ],
+            "total_cost_usd": 0.030194
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_offset_03",
+      "template": "offset",
+      "degraded": false,
+      "service_lines": 5,
+      "diagnoses": 3,
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "billing_provider_npi: predicted '1802185872', expected '1802165872'"
+      ],
+      "prediction": {
+        "patient_name": "KRAMER, TARA E",
+        "patient_dob": "1940-10-13",
+        "insured_id": "H859465832",
+        "diagnosis_codes": [
+          "K58.9",
+          "Z00.00",
+          "R51.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-11-11",
+            "place_of_service": "11",
+            "procedure_code": "80053",
+            "modifiers": [],
+            "diagnosis_pointer": "ABC",
+            "charge": 55.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-10",
+            "place_of_service": "11",
+            "procedure_code": "81002",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 13.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-08",
+            "place_of_service": "22",
+            "procedure_code": "99204",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "AB",
+            "charge": 296.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-11",
+            "place_of_service": "11",
+            "procedure_code": "G0008",
+            "modifiers": [],
+            "diagnosis_pointer": "AC",
+            "charge": 35.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-08",
+            "place_of_service": "22",
+            "procedure_code": "G0439",
+            "modifiers": [],
+            "diagnosis_pointer": "AC",
+            "charge": 161.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 560.0,
+        "billing_provider_name": "SPENCER PRIMARY CARE",
+        "billing_provider_npi": "1802185872",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.015296,
+        "latency_s": 3.9510000000000005,
+        "route": "review",
+        "confidence": 0.0,
+        "attempts": 1,
+        "escalated": true,
+        "failures": [
+          {
+            "check": "npi_check",
+            "field": "billing_provider_npi",
+            "message": "NPI '1802185872' is not 10 digits with a valid check digit"
+          }
+        ],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.003
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.008476,
+            "latency_s": 2.577,
+            "output": {
+              "patient_name": "KRAMER, TARA E",
+              "patient_dob": "1940-10-13",
+              "insured_id": "H859465832",
+              "diagnosis_codes": [
+                "K58.9",
+                "Z00.00",
+                "R51.9"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-11-11",
+                  "place_of_service": "11",
+                  "procedure_code": "80053",
+                  "modifiers": [],
+                  "diagnosis_pointer": "ABC",
+                  "charge": 55.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-11-10",
+                  "place_of_service": "11",
+                  "procedure_code": "81002",
+                  "modifiers": [],
+                  "diagnosis_pointer": "A",
+                  "charge": 13.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-11-08",
+                  "place_of_service": "22",
+                  "procedure_code": "99204",
+                  "modifiers": [
+                    "25"
+                  ],
+                  "diagnosis_pointer": "AB",
+                  "charge": 296.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-11-11",
+                  "place_of_service": "11",
+                  "procedure_code": "G0008",
+                  "modifiers": [],
+                  "diagnosis_pointer": "AC",
+                  "charge": 35.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-11-08",
+                  "place_of_service": "22",
+                  "procedure_code": "G0439",
+                  "modifiers": [],
+                  "diagnosis_pointer": "AC",
+                  "charge": 161.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 560.0,
+              "billing_provider_name": "SPENCER PRIMARY CARE",
+              "billing_provider_npi": "1802185872"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": [
+              {
+                "check": "npi_check",
+                "field": "billing_provider_npi",
+                "message": "NPI '1802185872' is not 10 digits with a valid check digit"
+              }
+            ]
+          },
+          {
+            "step": "correct",
+            "attempt": 1,
+            "action": "escalate_to_human",
+            "cost_usd": 0.00682,
+            "latency_s": 1.374,
+            "reason": "The billing provider NPI on the form (1802185872) fails the Luhn check digit validation. The page text at y 784 shows \"1802185872\" but this is not a valid 10-digit NPI with correct check digit. The form may have a printing error, or the OCR may have misread the digits. Cannot correct without knowing the correct NPI."
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.0,
+            "signals": {
+              "ocr_mean_word_conf": 0.9873
+            },
+            "threshold": 0.8,
+            "route": "review",
+            "failures": [
+              {
+                "check": "npi_check",
+                "field": "billing_provider_npi",
+                "message": "NPI '1802185872' is not 10 digits with a valid check digit"
+              }
+            ],
+            "total_cost_usd": 0.030296
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_offset_04",
+      "template": "offset",
+      "degraded": false,
+      "service_lines": 3,
+      "diagnoses": 4,
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "patient_name: predicted 'SCHROEDER ASHLEY J', expected 'SCHROEDER, ASHLEY J'"
+      ],
+      "prediction": {
+        "patient_name": "SCHROEDER ASHLEY J",
+        "patient_dob": "2024-05-24",
+        "insured_id": "TAJ432384123",
+        "diagnosis_codes": [
+          "E78.5",
+          "E66.9",
+          "B34.9",
+          "F41.1"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-08-29",
+            "place_of_service": "11",
+            "procedure_code": "99214",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "BD",
+            "charge": 201.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-08-29",
+            "place_of_service": "22",
+            "procedure_code": "87880",
+            "modifiers": [],
+            "diagnosis_pointer": "B",
+            "charge": 36.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-08-29",
+            "place_of_service": "11",
+            "procedure_code": "71046",
+            "modifiers": [],
+            "diagnosis_pointer": "C",
+            "charge": 104.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 341.0,
+        "billing_provider_name": "REYNOLDS MEDICAL GROUP",
+        "billing_provider_npi": "2928989732",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.024345,
+        "latency_s": 5.821000000000001,
+        "route": "review",
+        "confidence": 0.0,
+        "attempts": 2,
+        "escalated": false,
+        "failures": [
+          {
+            "check": "line_columns",
+            "field": "service_lines[2]",
+            "message": "line 2 (87880) diagnosis pointer is 'B', but the diagnosis pointer column of that row on the page shows None"
+          },
+          {
+            "check": "line_columns",
+            "field": "service_lines[3]",
+            "message": "line 3 (71046) diagnosis pointer is 'C', but the diagnosis pointer column of that row on the page shows None"
+          }
+        ],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 4.729
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.007595,
+            "latency_s": 2.287,
+            "output": {
+              "patient_name": "SCHROEDER ASHLEY J",
+              "patient_dob": "2024-05-24",
+              "insured_id": "TAJ432384123",
+              "diagnosis_codes": [
+                "E78.5",
+                "E66.9",
+                "B34.9",
+                "F41.1"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-08-29",
+                  "place_of_service": "11",
+                  "procedure_code": "99214",
+                  "modifiers": [
+                    "25"
+                  ],
+                  "diagnosis_pointer": "BD",
+                  "charge": 201.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-08-29",
+                  "place_of_service": "22",
+                  "procedure_code": "87880",
+                  "modifiers": [],
+                  "diagnosis_pointer": "B",
+                  "charge": 36.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-08-29",
+                  "place_of_service": "11",
+                  "procedure_code": "71046",
+                  "modifiers": [],
+                  "diagnosis_pointer": "C",
+                  "charge": 104.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 341.0,
+              "billing_provider_name": "REYNOLDS MEDICAL GROUP",
+              "billing_provider_npi": "2928989732"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": [
+              {
+                "check": "line_columns",
+                "field": "service_lines[2]",
+                "message": "line 2 (87880) diagnosis pointer is 'B', but the diagnosis pointer column of that row on the page shows None"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[3]",
+                "message": "line 3 (71046) diagnosis pointer is 'C', but the diagnosis pointer column of that row on the page shows None"
+              }
+            ]
+          },
+          {
+            "step": "correct",
+            "attempt": 1,
+            "action": "submit_corrected_claim",
+            "cost_usd": 0.008374,
+            "latency_s": 1.827,
+            "allowed_fields": [
+              "service_lines"
+            ],
+            "discarded_changes": [],
+            "failures_after": [
+              {
+                "check": "pointer",
+                "field": "service_lines[2]",
+                "message": "line 2 diagnosis pointer '' does not point at codes in box 21 (letters ABCD)"
+              },
+              {
+                "check": "pointer",
+                "field": "service_lines[3]",
+                "message": "line 3 diagnosis pointer '' does not point at codes in box 21 (letters ABCD)"
+              }
+            ],
+            "output": {
+              "patient_name": "SCHROEDER ASHLEY J",
+              "patient_dob": "2024-05-24",
+              "insured_id": "TAJ432384123",
+              "diagnosis_codes": [
+                "E78.5",
+                "E66.9",
+                "B34.9",
+                "F41.1"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-08-29",
+                  "place_of_service": "11",
+                  "procedure_code": "99214",
+                  "modifiers": [
+                    "25"
+                  ],
+                  "diagnosis_pointer": "BD",
+                  "charge": 201.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-08-29",
+                  "place_of_service": "22",
+                  "procedure_code": "87880",
+                  "modifiers": [],
+                  "diagnosis_pointer": "",
+                  "charge": 36.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-08-29",
+                  "place_of_service": "11",
+                  "procedure_code": "71046",
+                  "modifiers": [],
+                  "diagnosis_pointer": "",
+                  "charge": 104.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 341.0,
+              "billing_provider_name": "REYNOLDS MEDICAL GROUP",
+              "billing_provider_npi": "2928989732"
+            }
+          },
+          {
+            "step": "correct",
+            "attempt": 2,
+            "action": "submit_corrected_claim",
+            "cost_usd": 0.008376,
+            "latency_s": 1.707,
+            "allowed_fields": [
+              "diagnosis_codes",
+              "service_lines"
+            ],
+            "discarded_changes": [],
+            "failures_after": [
+              {
+                "check": "line_columns",
+                "field": "service_lines[2]",
+                "message": "line 2 (87880) diagnosis pointer is 'B', but the diagnosis pointer column of that row on the page shows None"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[3]",
+                "message": "line 3 (71046) diagnosis pointer is 'C', but the diagnosis pointer column of that row on the page shows None"
+              }
+            ],
+            "output": {
+              "patient_name": "SCHROEDER ASHLEY J",
+              "patient_dob": "2024-05-24",
+              "insured_id": "TAJ432384123",
+              "diagnosis_codes": [
+                "E78.5",
+                "E66.9",
+                "B34.9",
+                "F41.1"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-08-29",
+                  "place_of_service": "11",
+                  "procedure_code": "99214",
+                  "modifiers": [
+                    "25"
+                  ],
+                  "diagnosis_pointer": "BD",
+                  "charge": 201.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-08-29",
+                  "place_of_service": "22",
+                  "procedure_code": "87880",
+                  "modifiers": [],
+                  "diagnosis_pointer": "B",
+                  "charge": 36.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-08-29",
+                  "place_of_service": "11",
+                  "procedure_code": "71046",
+                  "modifiers": [],
+                  "diagnosis_pointer": "C",
+                  "charge": 104.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 341.0,
+              "billing_provider_name": "REYNOLDS MEDICAL GROUP",
+              "billing_provider_npi": "2928989732"
+            }
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.0,
+            "signals": {
+              "ocr_mean_word_conf": 0.9882
+            },
+            "threshold": 0.8,
+            "route": "review",
+            "failures": [
+              {
+                "check": "line_columns",
+                "field": "service_lines[2]",
+                "message": "line 2 (87880) diagnosis pointer is 'B', but the diagnosis pointer column of that row on the page shows None"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[3]",
+                "message": "line 3 (71046) diagnosis pointer is 'C', but the diagnosis pointer column of that row on the page shows None"
+              }
+            ],
+            "total_cost_usd": 0.039345
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_offset_05",
+      "template": "offset",
+      "degraded": true,
+      "service_lines": 3,
+      "diagnoses": 3,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "SMITH, SELENA R",
+        "patient_dob": "1975-05-24",
+        "insured_id": "2MP1F40AF48",
+        "diagnosis_codes": [
+          "I10",
+          "F41.1",
+          "Z00.00"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-09-30",
+            "place_of_service": "22",
+            "procedure_code": "87880",
+            "modifiers": [],
+            "diagnosis_pointer": "B",
+            "charge": 43.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-30",
+            "place_of_service": "11",
+            "procedure_code": "99204",
+            "modifiers": [],
+            "diagnosis_pointer": "ABC",
+            "charge": 267.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-30",
+            "place_of_service": "11",
+            "procedure_code": "G0008",
+            "modifiers": [],
+            "diagnosis_pointer": "B",
+            "charge": 28.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 338.0,
+        "billing_provider_name": "HALL ANNA MD",
+        "billing_provider_npi": "1081951364",
+        "confidence": 0.927
+      },
+      "call": {
+        "cost_usd": 0.007467999999999999,
+        "latency_s": 2.4030000000000005,
+        "route": "auto_file",
+        "confidence": 0.927,
+        "attempts": 0,
+        "escalated": false,
+        "failures": [],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.499
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.007468,
+            "latency_s": 2.403,
+            "output": {
+              "patient_name": "SMITH, SELENA R",
+              "patient_dob": "1975-05-24",
+              "insured_id": "2MP1F40AF48",
+              "diagnosis_codes": [
+                "I10",
+                "F41.1",
+                "Z00.00"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-09-30",
+                  "place_of_service": "22",
+                  "procedure_code": "87880",
+                  "modifiers": [],
+                  "diagnosis_pointer": "B",
+                  "charge": 43.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-09-30",
+                  "place_of_service": "11",
+                  "procedure_code": "99204",
+                  "modifiers": [],
+                  "diagnosis_pointer": "ABC",
+                  "charge": 267.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-09-30",
+                  "place_of_service": "11",
+                  "procedure_code": "G0008",
+                  "modifiers": [],
+                  "diagnosis_pointer": "B",
+                  "charge": 28.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 338.0,
+              "billing_provider_name": "HALL ANNA MD",
+              "billing_provider_npi": "1081951364"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": []
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.927,
+            "signals": {
+              "ocr_mean_word_conf": 0.927
+            },
+            "threshold": 0.8,
+            "route": "auto_file",
+            "failures": [],
+            "total_cost_usd": 0.022468
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_offset_06",
+      "template": "offset",
+      "degraded": false,
+      "service_lines": 1,
+      "diagnoses": 3,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "FARMER, CHERYL M",
+        "patient_dob": "1996-09-11",
+        "insured_id": "2JH2H04CA81",
+        "diagnosis_codes": [
+          "Z13.6",
+          "Z79.4",
+          "F41.1"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-10-22",
+            "place_of_service": "11",
+            "procedure_code": "99203",
+            "modifiers": [],
+            "diagnosis_pointer": "C",
+            "charge": 193.99,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 193.99,
+        "billing_provider_name": "RODRIGUEZ DAVID MD",
+        "billing_provider_npi": "1532203761",
+        "confidence": 0.989
+      },
+      "call": {
+        "cost_usd": 0.013484,
+        "latency_s": 3.202000000000001,
+        "route": "auto_file",
+        "confidence": 0.989,
+        "attempts": 1,
+        "escalated": false,
+        "failures": [],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.774
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.00641,
+            "latency_s": 1.96,
+            "output": {
+              "patient_name": "FARMER, CHERYL M",
+              "patient_dob": "1996-09-11",
+              "insured_id": "2JH2H04CA81",
+              "diagnosis_codes": [
+                "Z136",
+                "Z794",
+                "F411"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-10-22",
+                  "place_of_service": "11",
+                  "procedure_code": "99203",
+                  "modifiers": [],
+                  "diagnosis_pointer": "C",
+                  "charge": 193.99,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 193.99,
+              "billing_provider_name": "RODRIGUEZ DAVID MD",
+              "billing_provider_npi": "1532203761"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": [
+              {
+                "check": "icd10_format",
+                "field": "diagnosis_codes[1]",
+                "message": "'Z136' is not a well-formed ICD-10 code"
+              },
+              {
+                "check": "icd10_format",
+                "field": "diagnosis_codes[2]",
+                "message": "'Z794' is not a well-formed ICD-10 code"
+              },
+              {
+                "check": "icd10_format",
+                "field": "diagnosis_codes[3]",
+                "message": "'F411' is not a well-formed ICD-10 code"
+              }
+            ]
+          },
+          {
+            "step": "correct",
+            "attempt": 1,
+            "action": "submit_corrected_claim",
+            "cost_usd": 0.007074,
+            "latency_s": 1.242,
+            "allowed_fields": [
+              "diagnosis_codes"
+            ],
+            "discarded_changes": [],
+            "failures_after": [],
+            "output": {
+              "patient_name": "FARMER, CHERYL M",
+              "patient_dob": "1996-09-11",
+              "insured_id": "2JH2H04CA81",
+              "diagnosis_codes": [
+                "Z13.6",
+                "Z79.4",
+                "F41.1"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-10-22",
+                  "place_of_service": "11",
+                  "procedure_code": "99203",
+                  "modifiers": [],
+                  "diagnosis_pointer": "C",
+                  "charge": 193.99,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 193.99,
+              "billing_provider_name": "RODRIGUEZ DAVID MD",
+              "billing_provider_npi": "1532203761"
+            }
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.989,
+            "signals": {
+              "ocr_mean_word_conf": 0.989
+            },
+            "threshold": 0.8,
+            "route": "auto_file",
+            "failures": [],
+            "total_cost_usd": 0.028484
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_offset_07",
+      "template": "offset",
+      "degraded": true,
+      "service_lines": 5,
+      "diagnoses": 1,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 0.8,
+      "fully_correct": false,
+      "errors": [
+        "service line missing/wrong: {'date_of_service': '2026-10-29', 'place_of_service': '22', 'procedure_code': 'J1100', 'modifiers': [], 'diagnosis_pointer': 'A', 'charge': 66.0, 'units': 3.0}"
+      ],
+      "prediction": {
+        "patient_name": "PARRISH, BRENDA M",
+        "patient_dob": "1982-07-09",
+        "insured_id": "5N67GJ8DT11",
+        "diagnosis_codes": [
+          "F32.A"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-10-30",
+            "place_of_service": "11",
+            "procedure_code": "90686",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 50.75,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-29",
+            "place_of_service": "11",
+            "procedure_code": "71046",
+            "modifiers": [
+              "59"
+            ],
+            "diagnosis_pointer": "A",
+            "charge": 97.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-29",
+            "place_of_service": "22",
+            "procedure_code": "J1100",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 616.0,
+            "units": 3.0
+          },
+          {
+            "date_of_service": "2026-10-29",
+            "place_of_service": "11",
+            "procedure_code": "99204",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "A",
+            "charge": 293.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-29",
+            "place_of_service": "22",
+            "procedure_code": "85025",
+            "modifiers": [
+              "59"
+            ],
+            "diagnosis_pointer": "A",
+            "charge": 35.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 541.75,
+        "billing_provider_name": "BAKER NICHOLAS MD",
+        "billing_provider_npi": "1047529833",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.015662,
+        "latency_s": 4.446999999999999,
+        "route": "review",
+        "confidence": 0.0,
+        "attempts": 1,
+        "escalated": true,
+        "failures": [
+          {
+            "check": "lines_sum_total",
+            "field": "total_charge",
+            "message": "service line charges add up to 1091.75, total charge is 541.75"
+          },
+          {
+            "check": "line_columns",
+            "field": "service_lines[5]",
+            "message": "line 5 (85025) diagnosis pointer is 'A', but the diagnosis pointer column of that row on the page shows None"
+          }
+        ],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 4.929
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.008501,
+            "latency_s": 2.873,
+            "output": {
+              "patient_name": "PARRISH, BRENDA M",
+              "patient_dob": "1982-07-09",
+              "insured_id": "5N67GJ8DT11",
+              "diagnosis_codes": [
+                "F32.A"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-10-30",
+                  "place_of_service": "11",
+                  "procedure_code": "90686",
+                  "modifiers": [],
+                  "diagnosis_pointer": "A",
+                  "charge": 50.75,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-29",
+                  "place_of_service": "11",
+                  "procedure_code": "71046",
+                  "modifiers": [
+                    "59"
+                  ],
+                  "diagnosis_pointer": "A",
+                  "charge": 97.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-29",
+                  "place_of_service": "22",
+                  "procedure_code": "J1100",
+                  "modifiers": [],
+                  "diagnosis_pointer": "A",
+                  "charge": 616.0,
+                  "units": 3.0
+                },
+                {
+                  "date_of_service": "2026-10-29",
+                  "place_of_service": "11",
+                  "procedure_code": "99204",
+                  "modifiers": [
+                    "25"
+                  ],
+                  "diagnosis_pointer": "A",
+                  "charge": 293.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-10-29",
+                  "place_of_service": "22",
+                  "procedure_code": "85025",
+                  "modifiers": [
+                    "59"
+                  ],
+                  "diagnosis_pointer": "A",
+                  "charge": 35.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 541.75,
+              "billing_provider_name": "BAKER NICHOLAS MD",
+              "billing_provider_npi": "1047529833"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": [
+              {
+                "check": "lines_sum_total",
+                "field": "total_charge",
+                "message": "service line charges add up to 1091.75, total charge is 541.75"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[5]",
+                "message": "line 5 (85025) diagnosis pointer is 'A', but the diagnosis pointer column of that row on the page shows None"
+              }
+            ]
+          },
+          {
+            "step": "correct",
+            "attempt": 1,
+            "action": "escalate_to_human",
+            "cost_usd": 0.007161,
+            "latency_s": 1.574,
+            "reason": "The page text shows line 5 (85025) has diagnosis pointer 'A' at y 686, x 394, but the charge column shows \"35 00\" (35.00) at y 684, x 470. The service line charges (50.75 + 97.00 + 616.00 + 293.00 + 35.00 = 1091.75) do not match the total charge printed on the page (541.75 at y 734, x 475). The printed numbers on the form itself disagree, requiring human review to determine the correct values."
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.0,
+            "signals": {
+              "ocr_mean_word_conf": 0.9617
+            },
+            "threshold": 0.8,
+            "route": "review",
+            "failures": [
+              {
+                "check": "lines_sum_total",
+                "field": "total_charge",
+                "message": "service line charges add up to 1091.75, total charge is 541.75"
+              },
+              {
+                "check": "line_columns",
+                "field": "service_lines[5]",
+                "message": "line 5 (85025) diagnosis pointer is 'A', but the diagnosis pointer column of that row on the page shows None"
+              }
+            ],
+            "total_cost_usd": 0.030662
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_offset_08",
+      "template": "offset",
+      "degraded": false,
+      "service_lines": 5,
+      "diagnoses": 2,
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "billing_provider_name: predicted \"JOHNSON PHYSICIANS' ( LLC )\", expected 'JOHNSON PHYSICIANS LLC'"
+      ],
+      "prediction": {
+        "patient_name": "MCMILLAN, JOHN N",
+        "patient_dob": "1983-09-11",
+        "insured_id": "1XQ3X00TW14",
+        "diagnosis_codes": [
+          "J06.9",
+          "S93.401A"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-09-28",
+            "place_of_service": "11",
+            "procedure_code": "99214",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "A",
+            "charge": 213.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-28",
+            "place_of_service": "11",
+            "procedure_code": "83036",
+            "modifiers": [],
+            "diagnosis_pointer": "B",
+            "charge": 20.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-28",
+            "place_of_service": "11",
+            "procedure_code": "80053",
+            "modifiers": [],
+            "diagnosis_pointer": "AB",
+            "charge": 54.75,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-28",
+            "place_of_service": "11",
+            "procedure_code": "99203",
+            "modifiers": [],
+            "diagnosis_pointer": "AB",
+            "charge": 169.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-28",
+            "place_of_service": "11",
+            "procedure_code": "93000",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 64.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 520.75,
+        "billing_provider_name": "JOHNSON PHYSICIANS' ( LLC )",
+        "billing_provider_npi": "2613247487",
+        "confidence": 0.987
+      },
+      "call": {
+        "cost_usd": 0.008509,
+        "latency_s": 2.7440000000000007,
+        "route": "auto_file",
+        "confidence": 0.987,
+        "attempts": 0,
+        "escalated": false,
+        "failures": [],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.672
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.008509,
+            "latency_s": 2.744,
+            "output": {
+              "patient_name": "MCMILLAN, JOHN N",
+              "patient_dob": "1983-09-11",
+              "insured_id": "1XQ3X00TW14",
+              "diagnosis_codes": [
+                "J06.9",
+                "S93.401A"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-09-28",
+                  "place_of_service": "11",
+                  "procedure_code": "99214",
+                  "modifiers": [
+                    "25"
+                  ],
+                  "diagnosis_pointer": "A",
+                  "charge": 213.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-09-28",
+                  "place_of_service": "11",
+                  "procedure_code": "83036",
+                  "modifiers": [],
+                  "diagnosis_pointer": "B",
+                  "charge": 20.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-09-28",
+                  "place_of_service": "11",
+                  "procedure_code": "80053",
+                  "modifiers": [],
+                  "diagnosis_pointer": "AB",
+                  "charge": 54.75,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-09-28",
+                  "place_of_service": "11",
+                  "procedure_code": "99203",
+                  "modifiers": [],
+                  "diagnosis_pointer": "AB",
+                  "charge": 169.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-09-28",
+                  "place_of_service": "11",
+                  "procedure_code": "93000",
+                  "modifiers": [],
+                  "diagnosis_pointer": "A",
+                  "charge": 64.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 520.75,
+              "billing_provider_name": "JOHNSON PHYSICIANS' ( LLC )",
+              "billing_provider_npi": "2613247487"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": []
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.987,
+            "signals": {
+              "ocr_mean_word_conf": 0.987
+            },
+            "threshold": 0.8,
+            "route": "auto_file",
+            "failures": [],
+            "total_cost_usd": 0.023509
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_offset_09",
+      "template": "offset",
+      "degraded": false,
+      "service_lines": 1,
+      "diagnoses": 6,
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "billing_provider_npi: predicted '7299912869', expected '1541030080'"
+      ],
+      "prediction": {
+        "patient_name": "MARTINEZ, CHRISTOPHER W",
+        "patient_dob": "2011-03-09",
+        "insured_id": "MZL656629469",
+        "diagnosis_codes": [
+          "M54.50",
+          "R51.9",
+          "Z79.4",
+          "S93.401A",
+          "E11.9",
+          "B34.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-10-19",
+            "place_of_service": "22",
+            "procedure_code": "G0439",
+            "modifiers": [],
+            "diagnosis_pointer": "ACF",
+            "charge": 178.25,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 178.25,
+        "billing_provider_name": "MARTINEZ CHRISTOPHER MD",
+        "billing_provider_npi": "7299912869",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.012776,
+        "latency_s": 3.567,
+        "route": "review",
+        "confidence": 0.0,
+        "attempts": 1,
+        "escalated": true,
+        "failures": [
+          {
+            "check": "npi_check",
+            "field": "billing_provider_npi",
+            "message": "NPI '7299912869' is not 10 digits with a valid check digit"
+          }
+        ],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 4.621
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.006579,
+            "latency_s": 1.982,
+            "output": {
+              "patient_name": "MARTINEZ, CHRISTOPHER W",
+              "patient_dob": "2011-03-09",
+              "insured_id": "MZL656629469",
+              "diagnosis_codes": [
+                "M54.50",
+                "R51.9",
+                "Z79.4",
+                "S93.401A",
+                "E11.9",
+                "B34.9"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-10-19",
+                  "place_of_service": "22",
+                  "procedure_code": "G0439",
+                  "modifiers": [],
+                  "diagnosis_pointer": "ACF",
+                  "charge": 178.25,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 178.25,
+              "billing_provider_name": "MARTINEZ CHRISTOPHER MD",
+              "billing_provider_npi": "7299912869"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": [
+              {
+                "check": "npi_check",
+                "field": "billing_provider_npi",
+                "message": "NPI '7299912869' is not 10 digits with a valid check digit"
+              }
+            ]
+          },
+          {
+            "step": "correct",
+            "attempt": 1,
+            "action": "escalate_to_human",
+            "cost_usd": 0.006197,
+            "latency_s": 1.585,
+            "reason": "The billing provider NPI on the form is printed as \"729 991-2869\" which is only 9 digits (729-991-2869), not the required 10 digits. The page text shows this incomplete NPI at y 736 and y 788. Cannot correct to a valid 10-digit NPI based on page content alone."
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.0,
+            "signals": {
+              "ocr_mean_word_conf": 0.9902
+            },
+            "threshold": 0.8,
+            "route": "review",
+            "failures": [
+              {
+                "check": "npi_check",
+                "field": "billing_provider_npi",
+                "message": "NPI '7299912869' is not 10 digits with a valid check digit"
+              }
+            ],
+            "total_cost_usd": 0.027776
+          }
+        ]
+      }
+    },
+    {
+      "doc_id": "cms_offset_10",
+      "template": "offset",
+      "degraded": true,
+      "service_lines": 4,
+      "diagnoses": 4,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 0.75,
+      "fully_correct": false,
+      "errors": [
+        "service line missing/wrong: {'date_of_service': '2026-11-15', 'place_of_service': '02', 'procedure_code': '99204', 'modifiers': ['25'], 'diagnosis_pointer': 'BCD', 'charge': 247.0, 'units': 1.0}"
+      ],
+      "prediction": {
+        "patient_name": "MILLER, REBECCA",
+        "patient_dob": "2006-06-10",
+        "insured_id": "XMB637163348",
+        "diagnosis_codes": [
+          "D64.9",
+          "Z23",
+          "K58.9",
+          "H10.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-11-15",
+            "place_of_service": "02",
+            "procedure_code": "99204",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "BCD",
+            "charge": 24.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-15",
+            "place_of_service": "11",
+            "procedure_code": "90686",
+            "modifiers": [],
+            "diagnosis_pointer": "C",
+            "charge": 45.25,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-15",
+            "place_of_service": "11",
+            "procedure_code": "G0008",
+            "modifiers": [
+              "59"
+            ],
+            "diagnosis_pointer": "BD",
+            "charge": 32.25,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-15",
+            "place_of_service": "11",
+            "procedure_code": "90471",
+            "modifiers": [],
+            "diagnosis_pointer": "C",
+            "charge": 33.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 357.5,
+        "billing_provider_name": "MARTINEZ PHYSICIANS LLC",
+        "billing_provider_npi": "1382392680",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.014969,
+        "latency_s": 4.369,
+        "route": "review",
+        "confidence": 0.0,
+        "attempts": 1,
+        "escalated": true,
+        "failures": [
+          {
+            "check": "lines_sum_total",
+            "field": "total_charge",
+            "message": "service line charges add up to 134.50, total charge is 357.50"
+          }
+        ],
+        "review_fields": [],
+        "trace": [
+          {
+            "step": "textract",
+            "cost_usd": 0.015,
+            "latency_s": 5.693
+          },
+          {
+            "step": "structure",
+            "prompt_version": "cms-v2",
+            "cost_usd": 0.008032,
+            "latency_s": 2.711,
+            "output": {
+              "patient_name": "MILLER, REBECCA",
+              "patient_dob": "2006-06-10",
+              "insured_id": "XMB637163348",
+              "diagnosis_codes": [
+                "D64.9",
+                "Z23",
+                "K58.9",
+                "H10.9"
+              ],
+              "service_lines": [
+                {
+                  "date_of_service": "2026-11-15",
+                  "place_of_service": "02",
+                  "procedure_code": "99204",
+                  "modifiers": [
+                    "25"
+                  ],
+                  "diagnosis_pointer": "BCD",
+                  "charge": 24.0,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-11-15",
+                  "place_of_service": "11",
+                  "procedure_code": "90686",
+                  "modifiers": [],
+                  "diagnosis_pointer": "C",
+                  "charge": 45.25,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-11-15",
+                  "place_of_service": "11",
+                  "procedure_code": "G0008",
+                  "modifiers": [
+                    "59"
+                  ],
+                  "diagnosis_pointer": "BD",
+                  "charge": 32.25,
+                  "units": 1.0
+                },
+                {
+                  "date_of_service": "2026-11-15",
+                  "place_of_service": "11",
+                  "procedure_code": "90471",
+                  "modifiers": [],
+                  "diagnosis_pointer": "C",
+                  "charge": 33.0,
+                  "units": 1.0
+                }
+              ],
+              "total_charge": 357.5,
+              "billing_provider_name": "MARTINEZ PHYSICIANS LLC",
+              "billing_provider_npi": "1382392680"
+            }
+          },
+          {
+            "step": "validate",
+            "failures": [
+              {
+                "check": "lines_sum_total",
+                "field": "total_charge",
+                "message": "service line charges add up to 134.50, total charge is 357.50"
+              }
+            ]
+          },
+          {
+            "step": "correct",
+            "attempt": 1,
+            "action": "escalate_to_human",
+            "cost_usd": 0.006937,
+            "latency_s": 1.658,
+            "reason": "Service line charges (24F) sum to 134.50 but total charge (box 28) is 357.50. The page text shows charges of 24.00, 45.25, 32.25, and 33.00 for the four visible service lines, but there appear to be two additional blank service line rows (5 and 6) with no visible charge amounts printed. The discrepancy of 223.00 cannot be resolved from the OCR text, and it is unclear whether charges are missing from rows 5-6 or if the total charge value itself is incorrect on the form."
+          },
+          {
+            "step": "route",
+            "version": "cms-agent-v1",
+            "confidence": 0.0,
+            "signals": {
+              "ocr_mean_word_conf": 0.9739
+            },
+            "threshold": 0.8,
+            "route": "review",
+            "failures": [
+              {
+                "check": "lines_sum_total",
+                "field": "total_charge",
+                "message": "service line charges add up to 134.50, total charge is 357.50"
+              }
+            ],
+            "total_cost_usd": 0.029969
+          }
+        ]
+      }
+    }
+  ]
+}
