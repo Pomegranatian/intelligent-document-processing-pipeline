@@ -24,8 +24,9 @@ import time
 from pathlib import Path
 
 from src.config.settings import BEDROCK_MODEL_ID, DATA_DIR
+from src.config.model_prices import cost_usd, inference_config
 from src.eval.score import norm_text
-from src.extract.bedrock_structure import USD_PER_M_INPUT, USD_PER_M_OUTPUT, _client
+from src.extract.bedrock_structure import _client
 from src.extract.pdf_utils import render_png
 from src.schema.invoice import Invoice
 
@@ -81,7 +82,7 @@ def read_image(doc_id: str, pdf_path: Path, *, allow_call: bool = False) -> dict
             {"text": VISION_PROMPT},
         ]}],
         toolConfig={"tools": [READING_SPEC], "toolChoice": {"tool": {"name": "record_reading"}}},
-        inferenceConfig={"maxTokens": 2000, "temperature": 0},
+        inferenceConfig=inference_config(BEDROCK_MODEL_ID, 2000),
     )
     latency = time.perf_counter() - start
     usage = resp.get("usage", {})
@@ -89,10 +90,11 @@ def read_image(doc_id: str, pdf_path: Path, *, allow_call: bool = False) -> dict
     record = {
         "doc_id": doc_id, "vision_version": VISION_VERSION, "model_id": BEDROCK_MODEL_ID,
         "reading": reading,
-        "input_tokens": usage.get("inputTokens", 0), "output_tokens": usage.get("outputTokens", 0),
+        "input_tokens": usage.get("inputTokens", 0), "cache_read_input_tokens": usage.get("cacheReadInputTokens", 0),
+        "cache_write_input_tokens": usage.get("cacheWriteInputTokens", 0), "output_tokens": usage.get("outputTokens", 0),
         "latency_s": round(latency, 3),
-        "cost_usd": round(usage.get("inputTokens", 0) / 1e6 * USD_PER_M_INPUT
-                          + usage.get("outputTokens", 0) / 1e6 * USD_PER_M_OUTPUT, 6),
+        "cost_usd": cost_usd(BEDROCK_MODEL_ID, usage.get("inputTokens", 0), usage.get("outputTokens", 0),
+                             usage.get("cacheReadInputTokens", 0), usage.get("cacheWriteInputTokens", 0)),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
@@ -154,6 +156,14 @@ def compare(inv: Invoice, reading: dict) -> list[dict]:
     flags.extend(_pairing_flags(inv, img_rows))
     for f in (reading or {}).get("unclear_fields") or []:
         if not any(x["field"].startswith(f) for x in flags):
-            flags.append({"field": f, "ocr_value": getattr(inv, f, None) if hasattr(inv, f) else None,
+            flags.append({"field": f, "ocr_value": _plain(getattr(inv, f, None)) if hasattr(inv, f) else None,
                           "image_value": "(marked unclear by the image reader)"})
     return flags
+
+
+def _plain(value):
+    """Flags are saved as JSON (eval results, DynamoDB, the review app): turn schema objects into dicts.
+    Needed when the image reader marks a whole list field such as line_items as unclear."""
+    if isinstance(value, list):
+        return [_plain(v) for v in value]
+    return value.model_dump() if hasattr(value, "model_dump") else value
