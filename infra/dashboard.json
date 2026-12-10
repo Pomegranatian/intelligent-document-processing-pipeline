@@ -1,14 +1,14 @@
 {
-  "start": "-P7D",
+  "start": "-PT3H",
   "widgets": [
     {
       "type": "metric",
       "x": 0,
       "y": 0,
-      "width": 12,
+      "width": 24,
       "height": 4,
       "properties": {
-        "title": "Documents (total over the selected time range)",
+        "title": "All documents, invoices + claims (total over the selected time range)",
         "view": "singleValue",
         "region": "us-east-1",
         "stat": "Sum",
@@ -16,12 +16,37 @@
         "setPeriodToTimeRange": true,
         "metrics": [
           [
+            {
+              "expression": "FILL(proc_inv,0) + FILL(proc_cms,0)",
+              "label": "Processed",
+              "id": "proc"
+            }
+          ],
+          [
             "IDP",
             "DocumentsProcessed",
             "DocType",
             "invoice",
             {
-              "label": "Processed"
+              "id": "proc_inv",
+              "visible": false
+            }
+          ],
+          [
+            "IDP",
+            "DocumentsProcessed",
+            "DocType",
+            "cms1500",
+            {
+              "id": "proc_cms",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "FILL(auto_inv,0) + FILL(auto_cms,0)",
+              "label": "Auto-filed",
+              "id": "auto"
             }
           ],
           [
@@ -30,7 +55,25 @@
             "DocType",
             "invoice",
             {
-              "label": "Auto-filed"
+              "id": "auto_inv",
+              "visible": false
+            }
+          ],
+          [
+            "IDP",
+            "AutoFiled",
+            "DocType",
+            "cms1500",
+            {
+              "id": "auto_cms",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "FILL(rev_inv,0) + FILL(rev_cms,0)",
+              "label": "Sent to review",
+              "id": "rev"
             }
           ],
           [
@@ -39,7 +82,25 @@
             "DocType",
             "invoice",
             {
-              "label": "Sent to review"
+              "id": "rev_inv",
+              "visible": false
+            }
+          ],
+          [
+            "IDP",
+            "NeedsReview",
+            "DocType",
+            "cms1500",
+            {
+              "id": "rev_cms",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "FILL(fail_inv,0) + FILL(fail_cms,0)",
+              "label": "Failed (error recorded)",
+              "id": "fail"
             }
           ],
           [
@@ -48,7 +109,25 @@
             "DocType",
             "invoice",
             {
-              "label": "Failed (error recorded)"
+              "id": "fail_inv",
+              "visible": false
+            }
+          ],
+          [
+            "IDP",
+            "Failed",
+            "DocType",
+            "cms1500",
+            {
+              "id": "fail_cms",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "FILL(cap_inv,0) + FILL(cap_cms,0)",
+              "label": "Gave up after retries",
+              "id": "cap"
             }
           ],
           [
@@ -57,7 +136,25 @@
             "DocType",
             "invoice",
             {
-              "label": "Gave up after retries"
+              "id": "cap_inv",
+              "visible": false
+            }
+          ],
+          [
+            "IDP",
+            "AttemptCapReached",
+            "DocType",
+            "cms1500",
+            {
+              "id": "cap_cms",
+              "visible": false
+            }
+          ],
+          [
+            {
+              "expression": "FILL(reuse_inv,0) + FILL(reuse_cms,0)",
+              "label": "Textract reused on retry",
+              "id": "reuse"
             }
           ],
           [
@@ -66,7 +163,18 @@
             "DocType",
             "invoice",
             {
-              "label": "Textract reused on retry"
+              "id": "reuse_inv",
+              "visible": false
+            }
+          ],
+          [
+            "IDP",
+            "TextractReused",
+            "DocType",
+            "cms1500",
+            {
+              "id": "reuse_cms",
+              "visible": false
             }
           ]
         ]
@@ -74,12 +182,12 @@
     },
     {
       "type": "metric",
-      "x": 12,
-      "y": 0,
+      "x": 0,
+      "y": 4,
       "width": 12,
       "height": 4,
       "properties": {
-        "title": "Auto-file rate, cost per document, p95 latency",
+        "title": "Invoices: auto-file rate, cost per document, p95 Lambda run time",
         "view": "singleValue",
         "region": "us-east-1",
         "period": 300,
@@ -87,16 +195,16 @@
         "metrics": [
           [
             {
-              "expression": "100 * auto / processed",
+              "expression": "100 * invauto / invproc",
               "label": "Auto-file rate (%)",
-              "id": "rate"
+              "id": "invrate"
             }
           ],
           [
             {
-              "expression": "cost / processed",
+              "expression": "invcost / invproc",
               "label": "Avg cost per document (USD)",
-              "id": "cpd"
+              "id": "invcpd"
             }
           ],
           [
@@ -105,7 +213,7 @@
             "DocType",
             "invoice",
             {
-              "id": "auto",
+              "id": "invauto",
               "stat": "Sum",
               "visible": false
             }
@@ -116,7 +224,7 @@
             "DocType",
             "invoice",
             {
-              "id": "processed",
+              "id": "invproc",
               "stat": "Sum",
               "visible": false
             }
@@ -127,7 +235,7 @@
             "DocType",
             "invoice",
             {
-              "id": "cost",
+              "id": "invcost",
               "stat": "Sum",
               "visible": false
             }
@@ -138,44 +246,9 @@
             "DocType",
             "invoice",
             {
-              "id": "p95",
+              "id": "invp95",
               "stat": "p95",
-              "label": "p95 latency (s)"
-            }
-          ]
-        ]
-      }
-    },
-    {
-      "type": "metric",
-      "x": 0,
-      "y": 4,
-      "width": 12,
-      "height": 6,
-      "properties": {
-        "title": "Documents per hour",
-        "view": "timeSeries",
-        "stacked": true,
-        "region": "us-east-1",
-        "stat": "Sum",
-        "period": 3600,
-        "metrics": [
-          [
-            "IDP",
-            "AutoFiled",
-            "DocType",
-            "invoice",
-            {
-              "label": "Auto-filed"
-            }
-          ],
-          [
-            "IDP",
-            "NeedsReview",
-            "DocType",
-            "invoice",
-            {
-              "label": "Sent to review"
+              "label": "p95 Lambda run time (s)"
             }
           ]
         ]
@@ -185,6 +258,138 @@
       "type": "metric",
       "x": 12,
       "y": 4,
+      "width": 12,
+      "height": 4,
+      "properties": {
+        "title": "Claims: auto-file rate, cost per document, p95 Lambda run time",
+        "view": "singleValue",
+        "region": "us-east-1",
+        "period": 300,
+        "setPeriodToTimeRange": true,
+        "metrics": [
+          [
+            {
+              "expression": "100 * cmsauto / cmsproc",
+              "label": "Auto-file rate (%)",
+              "id": "cmsrate"
+            }
+          ],
+          [
+            {
+              "expression": "cmscost / cmsproc",
+              "label": "Avg cost per document (USD)",
+              "id": "cmscpd"
+            }
+          ],
+          [
+            "IDP",
+            "AutoFiled",
+            "DocType",
+            "cms1500",
+            {
+              "id": "cmsauto",
+              "stat": "Sum",
+              "visible": false
+            }
+          ],
+          [
+            "IDP",
+            "DocumentsProcessed",
+            "DocType",
+            "cms1500",
+            {
+              "id": "cmsproc",
+              "stat": "Sum",
+              "visible": false
+            }
+          ],
+          [
+            "IDP",
+            "CostUSD",
+            "DocType",
+            "cms1500",
+            {
+              "id": "cmscost",
+              "stat": "Sum",
+              "visible": false
+            }
+          ],
+          [
+            "IDP",
+            "LatencySeconds",
+            "DocType",
+            "cms1500",
+            {
+              "id": "cmsp95",
+              "stat": "p95",
+              "label": "p95 Lambda run time (s)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 8,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Documents per 5 minutes, by type and route",
+        "view": "timeSeries",
+        "stacked": true,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 300,
+        "yAxis": {
+          "left": {
+            "min": 0
+          }
+        },
+        "metrics": [
+          [
+            "IDP",
+            "AutoFiled",
+            "DocType",
+            "invoice",
+            {
+              "label": "Invoices auto-filed"
+            }
+          ],
+          [
+            "IDP",
+            "NeedsReview",
+            "DocType",
+            "invoice",
+            {
+              "label": "Invoices sent to review"
+            }
+          ],
+          [
+            "IDP",
+            "AutoFiled",
+            "DocType",
+            "cms1500",
+            {
+              "label": "Claims auto-filed"
+            }
+          ],
+          [
+            "IDP",
+            "NeedsReview",
+            "DocType",
+            "cms1500",
+            {
+              "label": "Claims sent to review"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 8,
       "width": 12,
       "height": 6,
       "properties": {
