@@ -72,8 +72,8 @@ def read_image(doc_id: str, pdf_path: Path, *, allow_call: bool = False) -> dict
         return json.loads(path.read_text())
     if not allow_call:
         raise RuntimeError(f"No cached image reading for {doc_id} and allow_call=False")
+    start = time.perf_counter()  # includes rendering the page, so timed steps add up to the Lambda run
     png = render_png(pdf_path)
-    start = time.perf_counter()
     resp = _client().converse(
         modelId=BEDROCK_MODEL_ID,
         messages=[{"role": "user", "content": [

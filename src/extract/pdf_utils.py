@@ -34,5 +34,7 @@ def render_png(pdf_path: Path, dpi: int = 150) -> bytes:
         finally:
             pdf.close()
     buf = io.BytesIO()
-    img.save(buf, "PNG", optimize=True)
+    # No optimize=True: it changes only the compression (decoded pixels are identical, checked on all 20
+    # dev scans; file about 4% larger) and is the suspected cause of 3-8 s untimed per scan in Lambda (2026-12-10).
+    img.save(buf, "PNG")
     return buf.getvalue()
