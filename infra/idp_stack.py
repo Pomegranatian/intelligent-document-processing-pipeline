@@ -1,13 +1,13 @@
 """The whole IDP pipeline as one CDK stack (CDK = Python code that generates the CloudFormation
 template AWS uses to create the resources).
 
-Same resources and settings as the manual deployment (infra/manual/, scripts/teardown.sh):
+Same resources and settings as the earlier hand-built deployment (console + CLI), which it replaced:
 - S3 bucket for uploads (public access blocked, SSE-S3, TLS only), name chosen by CloudFormation
 - DynamoDB tables idp-documents and idp-audit (on-demand)
 - Lambda idp-process-document (Python 3.12, 1 GB, 120 s) from the prebuilt build/lambda.zip
   (scripts/build_lambda.sh; no Docker needed), triggered by *.pdf uploads
 - 1 async retry, events older than 1 h dropped, failures sent to the SQS queue idp-failed-documents
-- least-privilege role: the same statements as infra/manual/lambda-permissions.template.json
+- least-privilege role (statements below)
 - log group with 14-day retention, CloudWatch dashboard idp-pipeline
 Everything is tagged project=idp and is deleted by `cdk destroy` (RemovalPolicy.DESTROY, and the
 bucket empties itself first), so one command removes the whole system.
@@ -112,7 +112,7 @@ class IdpStack(Stack):
         bucket.add_event_notification(s3.EventType.OBJECT_CREATED, s3n.LambdaDestination(fn),
                                       s3.NotificationKeyFilter(suffix=".pdf"))
 
-        dashboard_body = (REPO_ROOT / "infra" / "manual" / "dashboard.json").read_text()
+        dashboard_body = (REPO_ROOT / "infra" / "dashboard.json").read_text()
         json.loads(dashboard_body)  # fail at synth time, not deploy time, if the file is broken
         cloudwatch.CfnDashboard(self, "Dashboard", dashboard_name="idp-pipeline", dashboard_body=dashboard_body)
 

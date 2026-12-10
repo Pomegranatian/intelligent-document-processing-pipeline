@@ -270,7 +270,7 @@ Review app (Streamlit, local, your own AWS credentials)
 - **Failed documents are visible, not lost.** If an attempt crashes, the record is set to `failed` with the error type and message, and the review app lists it. Errors that cannot succeed on a retry (Textract rejecting the file as unsupported, corrupt or too large) stop there. Anything else (throttling, timeouts, bugs) is retried once and then sent to the SQS dead-letter queue with the original event and the error.
 - **Human edits are never overwritten.** Every pipeline write to DynamoDB is conditional, so a late retry cannot replace a record a person has approved or rejected.
 - **Audit log.** Approve and reject are one DynamoDB transaction: the document update and the audit entry both happen or neither does. The reviewer name is required; the AWS identity is recorded alongside it.
-- **Metrics.** The Lambda writes one CloudWatch metric line per document (processed, auto-filed, needs review, failed, cost, latency, Textract reused, attempt cap reached), shown with Lambda errors and dead-letter queue depth on the `idp-pipeline` dashboard (`infra/manual/dashboard.json`, deployed by the stack).
+- **Metrics.** The Lambda writes one CloudWatch metric line per document (processed, auto-filed, needs review, failed, cost, latency, Textract reused, attempt cap reached), shown with Lambda errors and dead-letter queue depth on the `idp-pipeline` dashboard (`infra/dashboard.json`, deployed by the stack).
 - **Per-document cost cap.** The agent stops correcting once a document's Bedrock + Textract cost passes $0.05 and sends it to review.
 
 **Cloud tests (2026-12-07):**
@@ -295,12 +295,33 @@ The first version left failed documents stuck in `processing`, where no reviewer
 - **Deploy permissions:** the developer user can bootstrap CDK and assume CDK's roles, nothing more (`infra/cdk_permissions/`). CloudFormation deploys with a scoped policy (`idp-cfn-exec`: only `idp-*` / `IdpStack-*` resources) instead of CDK's default AdministratorAccess. Bootstrap uses the AWS-managed KMS key, so no customer key is created.
 - **Checked in CI:** `cdk synth` runs on every push with no AWS credentials, so broken infrastructure code fails the build.
 
+**Deploy it yourself** (Python venv from Setup below, Node.js for the CDK CLI; no Docker):
+
 ```bash
-./scripts/build_lambda.sh                    # build/lambda.zip (Linux wheels, no AWS calls)
-cd infra && npx aws-cdk@2.1149.0 deploy      # create or update everything; put the BucketName output in .env as IDP_BUCKET
+# 1. One time per account: deploy permissions. render.py fills in your account id (read-only call) and writes
+#    build/idp-dev-cdk.json (inline policy for your deploy user) and build/idp-cfn-exec.json (create it as the
+#    customer-managed policy idp-cfn-exec). Add both in the IAM console as an admin.
+python infra/cdk_permissions/render.py
+
+# 2. One time per account and region: CDK bootstrap (staging bucket and CDK roles). CloudFormation gets the
+#    scoped idp-cfn-exec policy instead of AdministratorAccess; the AWS-managed key avoids creating a KMS key.
+ACC=$(aws sts get-caller-identity --query Account --output text)
+cd infra && npx aws-cdk@2.1149.0 bootstrap "aws://$ACC/us-east-1" \
+  --cloudformation-execution-policies "arn:aws:iam::$ACC:policy/idp-cfn-exec" \
+  --tags project=idp --bootstrap-kms-key-id AWS_MANAGED_KEY && cd ..
+
+# 3. Build the Lambda package: Linux wheels downloaded by pip, zipped with the code (no Docker, no AWS calls)
+./scripts/build_lambda.sh                    # -> build/lambda.zip
+
+# 4. Deploy (creates or updates everything). Put the BucketName output in .env as IDP_BUCKET.
+cd infra && npx aws-cdk@2.1149.0 deploy --outputs-file ../build/cdk-outputs.json && cd ..
+
+# 5. Use it
 aws s3 cp invoice.pdf s3://$IDP_BUCKET/demo-customer/invoice/invoice.pdf   # triggers the pipeline
 streamlit run src/ui/app.py                  # local review app (upload, review queue, all documents, audit log)
-./scripts/cdk_destroy.sh                     # deletes every resource above, including all documents and records
+
+# 6. Remove everything (all documents, records and audit entries are deleted; CDKToolkit is kept)
+./scripts/cdk_destroy.sh
 ```
 
 ## Tests and the CI eval gate
