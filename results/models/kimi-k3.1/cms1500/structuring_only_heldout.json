@@ -1,0 +1,1271 @@
+{
+  "summary": {
+    "docs": 20,
+    "field_accuracy": 0.95,
+    "line_accuracy": 0.9875,
+    "fully_correct_rate": 0.6,
+    "per_field": {
+      "patient_name": 0.95,
+      "patient_dob": 1.0,
+      "insured_id": 1.0,
+      "total_charge": 1.0,
+      "billing_provider_name": 0.95,
+      "billing_provider_npi": 0.75,
+      "diagnosis_codes": 1.0
+    },
+    "approach": "haiku",
+    "split": "heldout",
+    "missing": 0,
+    "cost_per_doc_usd": 0.0824404,
+    "p95_latency_s": 45.774,
+    "llm_cost_total_usd": 1.3488,
+    "llm_parse_errors": 0
+  },
+  "docs": [
+    {
+      "doc_id": "cms_compact_01",
+      "template": "compact",
+      "degraded": false,
+      "service_lines": 3,
+      "diagnoses": 8,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "ERICKSON, VICTORIA G",
+        "patient_dob": "1947-10-30",
+        "insured_id": "Z732079510",
+        "diagnosis_codes": [
+          "R51.9",
+          "Z79.4",
+          "D64.9",
+          "F41.1",
+          "Z23",
+          "E78.5",
+          "R50.9",
+          "I10"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-09-17",
+            "place_of_service": "22",
+            "procedure_code": "87880",
+            "modifiers": [],
+            "diagnosis_pointer": "G",
+            "charge": 35.5,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-17",
+            "place_of_service": "11",
+            "procedure_code": "99203",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "AEF",
+            "charge": 180.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-17",
+            "place_of_service": "02",
+            "procedure_code": "99213",
+            "modifiers": [],
+            "diagnosis_pointer": "BD",
+            "charge": 114.99,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 330.49,
+        "billing_provider_name": "MORGAN PRIMARY CARE",
+        "billing_provider_npi": "2729143752",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.097528,
+        "latency_s": 25.791,
+        "input_tokens": 43,
+        "output_tokens": 3353,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_compact_02",
+      "template": "compact",
+      "degraded": true,
+      "service_lines": 3,
+      "diagnoses": 3,
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "billing_provider_npi: predicted None, expected '2101282442'"
+      ],
+      "prediction": {
+        "patient_name": "LAWSON, JOHN L",
+        "patient_dob": "1958-11-04",
+        "insured_id": "X645073218",
+        "diagnosis_codes": [
+          "F32.A",
+          "R50.9",
+          "J45.909"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-09-01",
+            "place_of_service": "02",
+            "procedure_code": "71046",
+            "modifiers": [],
+            "diagnosis_pointer": "AC",
+            "charge": 117.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-08-31",
+            "place_of_service": "22",
+            "procedure_code": "80053",
+            "modifiers": [],
+            "diagnosis_pointer": "ABC",
+            "charge": 41.25,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-08-31",
+            "place_of_service": "11",
+            "procedure_code": "99213",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "B",
+            "charge": 124.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 282.25,
+        "billing_provider_name": "LEE MELISSA MD",
+        "billing_provider_npi": null,
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.058355,
+        "latency_s": 13.84,
+        "input_tokens": 43,
+        "output_tokens": 1910,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_compact_03",
+      "template": "compact",
+      "degraded": false,
+      "service_lines": 2,
+      "diagnoses": 3,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "ROBERTS, MARK N",
+        "patient_dob": "1983-01-14",
+        "insured_id": "8TE4U86GU27",
+        "diagnosis_codes": [
+          "Z13.6",
+          "R10.9",
+          "G43.909"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-11-05",
+            "place_of_service": "11",
+            "procedure_code": "99204",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "AB",
+            "charge": 273.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-05",
+            "place_of_service": "11",
+            "procedure_code": "99213",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "ABC",
+            "charge": 111.25,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 384.25,
+        "billing_provider_name": "PORTER KIMBERLY MD",
+        "billing_provider_npi": "2461874929",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.089204,
+        "latency_s": 16.228,
+        "input_tokens": 43,
+        "output_tokens": 3324,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_compact_04",
+      "template": "compact",
+      "degraded": false,
+      "service_lines": 4,
+      "diagnoses": 4,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "THOMPSON, CHARLES M",
+        "patient_dob": "1945-09-01",
+        "insured_id": "3J55P84RP66",
+        "diagnosis_codes": [
+          "I10",
+          "J45.909",
+          "R73.03",
+          "E11.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-10-13",
+            "place_of_service": "02",
+            "procedure_code": "99214",
+            "modifiers": [],
+            "diagnosis_pointer": "D",
+            "charge": 186.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-09",
+            "place_of_service": "11",
+            "procedure_code": "36415",
+            "modifiers": [],
+            "diagnosis_pointer": "ACD",
+            "charge": 13.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-09",
+            "place_of_service": "11",
+            "procedure_code": "G0439",
+            "modifiers": [],
+            "diagnosis_pointer": "ACD",
+            "charge": 180.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-11",
+            "place_of_service": "11",
+            "procedure_code": "99203",
+            "modifiers": [],
+            "diagnosis_pointer": "ACD",
+            "charge": 151.5,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 530.5,
+        "billing_provider_name": "TORRES STEVEN MD",
+        "billing_provider_npi": "2679826430",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.04911,
+        "latency_s": 10.141,
+        "input_tokens": 43,
+        "output_tokens": 1465,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_compact_05",
+      "template": "compact",
+      "degraded": true,
+      "service_lines": 1,
+      "diagnoses": 3,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "DOYLE, TYLER M",
+        "patient_dob": "1957-08-26",
+        "insured_id": "C168791410",
+        "diagnosis_codes": [
+          "Z13.6",
+          "F32.A",
+          "N39.0"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-08-26",
+            "place_of_service": "11",
+            "procedure_code": "99213",
+            "modifiers": [],
+            "diagnosis_pointer": "B",
+            "charge": 107.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 107.0,
+        "billing_provider_name": "SMITH BRITTANY MD",
+        "billing_provider_npi": "1625504117",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.080261,
+        "latency_s": 20.284,
+        "input_tokens": 43,
+        "output_tokens": 2924,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_compact_06",
+      "template": "compact",
+      "degraded": false,
+      "service_lines": 1,
+      "diagnoses": 4,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "RICHMOND, MONIQUE S",
+        "patient_dob": "1960-09-10",
+        "insured_id": "3K46P96EN02",
+        "diagnosis_codes": [
+          "D64.9",
+          "E78.5",
+          "E11.9",
+          "F41.1"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-08-25",
+            "place_of_service": "02",
+            "procedure_code": "81002",
+            "modifiers": [],
+            "diagnosis_pointer": "C",
+            "charge": 13.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 13.0,
+        "billing_provider_name": "DALTON JOHN MD",
+        "billing_provider_npi": "2895489435",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.032555,
+        "latency_s": 5.932,
+        "input_tokens": 43,
+        "output_tokens": 762,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_compact_07",
+      "template": "compact",
+      "degraded": true,
+      "service_lines": 1,
+      "diagnoses": 1,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "BARNETT, JASMINE",
+        "patient_dob": "1979-04-12",
+        "insured_id": "4AT0M29CH95",
+        "diagnosis_codes": [
+          "B34.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-11-09",
+            "place_of_service": "02",
+            "procedure_code": "80053",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 43.99,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 43.99,
+        "billing_provider_name": "DAVIS MADISON MD",
+        "billing_provider_npi": "2277853976",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.051359,
+        "latency_s": 12.089,
+        "input_tokens": 43,
+        "output_tokens": 1620,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_compact_08",
+      "template": "compact",
+      "degraded": false,
+      "service_lines": 1,
+      "diagnoses": 2,
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "billing_provider_npi: predicted None, expected '1709979078'"
+      ],
+      "prediction": {
+        "patient_name": "LAWRENCE, FELICIA R",
+        "patient_dob": "1986-02-24",
+        "insured_id": "V223771323",
+        "diagnosis_codes": [
+          "N39.0",
+          "G43.909"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-11-07",
+            "place_of_service": "11",
+            "procedure_code": "G0439",
+            "modifiers": [],
+            "diagnosis_pointer": "AB",
+            "charge": 190.75,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 190.75,
+        "billing_provider_name": "NELSON FAMILY PRACTICE",
+        "billing_provider_npi": null,
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.041459,
+        "latency_s": 10.149,
+        "input_tokens": 43,
+        "output_tokens": 1173,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_compact_09",
+      "template": "compact",
+      "degraded": true,
+      "service_lines": 1,
+      "diagnoses": 6,
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "billing_provider_npi: predicted None, expected '2258198359'"
+      ],
+      "prediction": {
+        "patient_name": "LUCAS, PAUL L",
+        "patient_dob": "1997-12-22",
+        "insured_id": "J027149818",
+        "diagnosis_codes": [
+          "M79.18",
+          "G43.909",
+          "F41.1",
+          "K21.9",
+          "I10",
+          "J45.909"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-09-20",
+            "place_of_service": "11",
+            "procedure_code": "G0008",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 28.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 28.0,
+        "billing_provider_name": "COOK CAMERON MD",
+        "billing_provider_npi": null,
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.087857,
+        "latency_s": 33.736,
+        "input_tokens": 43,
+        "output_tokens": 3274,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_compact_10",
+      "template": "compact",
+      "degraded": false,
+      "service_lines": 1,
+      "diagnoses": 6,
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "billing_provider_npi: predicted None, expected '1367160334'"
+      ],
+      "prediction": {
+        "patient_name": "BURTON, ERIK",
+        "patient_dob": "1940-06-23",
+        "insured_id": "PBG590602990",
+        "diagnosis_codes": [
+          "D64.9",
+          "Z23",
+          "E66.9",
+          "M54.50",
+          "Z00.00",
+          "F41.1"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-09-10",
+            "place_of_service": "02",
+            "procedure_code": "99204",
+            "modifiers": [],
+            "diagnosis_pointer": "C",
+            "charge": 280.75,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 280.75,
+        "billing_provider_name": "CHAPMAN WENDY MD",
+        "billing_provider_npi": null,
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.088044,
+        "latency_s": 23.483,
+        "input_tokens": 43,
+        "output_tokens": 3278,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_offset_01",
+      "template": "offset",
+      "degraded": true,
+      "service_lines": 4,
+      "diagnoses": 8,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "JONES, ANGELA",
+        "patient_dob": "1953-12-10",
+        "insured_id": "8F63GT6PF24",
+        "diagnosis_codes": [
+          "R10.9",
+          "R05.9",
+          "S93.401A",
+          "F32.A",
+          "B34.9",
+          "J45.909",
+          "Z13.6",
+          "K21.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-10-18",
+            "place_of_service": "22",
+            "procedure_code": "97110",
+            "modifiers": [
+              "GP"
+            ],
+            "diagnosis_pointer": "H",
+            "charge": 186.0,
+            "units": 3.0
+          },
+          {
+            "date_of_service": "2026-10-20",
+            "place_of_service": "11",
+            "procedure_code": "83036",
+            "modifiers": [],
+            "diagnosis_pointer": "DE",
+            "charge": 21.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-18",
+            "place_of_service": "22",
+            "procedure_code": "85025",
+            "modifiers": [],
+            "diagnosis_pointer": "BG",
+            "charge": 34.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-18",
+            "place_of_service": "11",
+            "procedure_code": "36415",
+            "modifiers": [],
+            "diagnosis_pointer": "BDH",
+            "charge": 13.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 254.0,
+        "billing_provider_name": "JOHNSON LEE MD",
+        "billing_provider_npi": "1758223220",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.060616,
+        "latency_s": 18.779,
+        "input_tokens": 43,
+        "output_tokens": 1971,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_offset_02",
+      "template": "offset",
+      "degraded": true,
+      "service_lines": 5,
+      "diagnoses": 1,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "BELL, JONATHAN",
+        "patient_dob": "1959-08-20",
+        "insured_id": "L582478706",
+        "diagnosis_codes": [
+          "K58.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-10-07",
+            "place_of_service": "02",
+            "procedure_code": "97110",
+            "modifiers": [
+              "GP"
+            ],
+            "diagnosis_pointer": "A",
+            "charge": 168.0,
+            "units": 3.0
+          },
+          {
+            "date_of_service": "2026-10-07",
+            "place_of_service": "11",
+            "procedure_code": "J1100",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 22.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-07",
+            "place_of_service": "11",
+            "procedure_code": "87880",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 34.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-07",
+            "place_of_service": "11",
+            "procedure_code": "71046",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 117.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-07",
+            "place_of_service": "11",
+            "procedure_code": "80053",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 40.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 381.0,
+        "billing_provider_name": "FISCHER HEALTH CLINIC",
+        "billing_provider_npi": "1561642889",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.082203,
+        "latency_s": 22.43,
+        "input_tokens": 43,
+        "output_tokens": 2963,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_offset_03",
+      "template": "offset",
+      "degraded": false,
+      "service_lines": 5,
+      "diagnoses": 3,
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "billing_provider_npi: predicted '1802185872', expected '1802165872'"
+      ],
+      "prediction": {
+        "patient_name": "KRAMER, TARA E",
+        "patient_dob": "1940-10-13",
+        "insured_id": "H859465832",
+        "diagnosis_codes": [
+          "K58.9",
+          "Z00.00",
+          "R51.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-11-11",
+            "place_of_service": "11",
+            "procedure_code": "80053",
+            "modifiers": [],
+            "diagnosis_pointer": "ABC",
+            "charge": 55.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-10",
+            "place_of_service": "11",
+            "procedure_code": "81002",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 13.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-08",
+            "place_of_service": "22",
+            "procedure_code": "99204",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "AB",
+            "charge": 296.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-11",
+            "place_of_service": "11",
+            "procedure_code": "G0008",
+            "modifiers": [],
+            "diagnosis_pointer": "AC",
+            "charge": 35.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-08",
+            "place_of_service": "22",
+            "procedure_code": "G0439",
+            "modifiers": [],
+            "diagnosis_pointer": "AC",
+            "charge": 161.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 560.0,
+        "billing_provider_name": "SPENCER PRIMARY CARE",
+        "billing_provider_npi": "1802185872",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.045859,
+        "latency_s": 9.708,
+        "input_tokens": 43,
+        "output_tokens": 1304,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_offset_04",
+      "template": "offset",
+      "degraded": false,
+      "service_lines": 3,
+      "diagnoses": 4,
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "patient_name: predicted 'SCHROEDER ASHLEY J', expected 'SCHROEDER, ASHLEY J'"
+      ],
+      "prediction": {
+        "patient_name": "SCHROEDER ASHLEY J",
+        "patient_dob": "2024-05-24",
+        "insured_id": "TAJ432384123",
+        "diagnosis_codes": [
+          "E78.5",
+          "E66.9",
+          "B34.9",
+          "F41.1"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-08-29",
+            "place_of_service": "11",
+            "procedure_code": "99214",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "BD",
+            "charge": 201.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-08-29",
+            "place_of_service": "22",
+            "procedure_code": "87880",
+            "modifiers": [],
+            "diagnosis_pointer": "B",
+            "charge": 36.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-08-29",
+            "place_of_service": "11",
+            "procedure_code": "71046",
+            "modifiers": [],
+            "diagnosis_pointer": "C",
+            "charge": 104.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 341.0,
+        "billing_provider_name": "REYNOLDS MEDICAL GROUP",
+        "billing_provider_npi": "2928989732",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.038594,
+        "latency_s": 6.357,
+        "input_tokens": 43,
+        "output_tokens": 991,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_offset_05",
+      "template": "offset",
+      "degraded": true,
+      "service_lines": 3,
+      "diagnoses": 3,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "SMITH, SELENA R",
+        "patient_dob": "1975-05-24",
+        "insured_id": "2MP1F40AF48",
+        "diagnosis_codes": [
+          "I10",
+          "F41.1",
+          "Z00.00"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-09-30",
+            "place_of_service": "22",
+            "procedure_code": "87880",
+            "modifiers": [],
+            "diagnosis_pointer": "B",
+            "charge": 43.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-30",
+            "place_of_service": "11",
+            "procedure_code": "99204",
+            "modifiers": [],
+            "diagnosis_pointer": "ABC",
+            "charge": 267.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-30",
+            "place_of_service": "11",
+            "procedure_code": "G0008",
+            "modifiers": [],
+            "diagnosis_pointer": "B",
+            "charge": 28.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 338.0,
+        "billing_provider_name": "HALL ANNA MD",
+        "billing_provider_npi": "1081951364",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.081505,
+        "latency_s": 21.69,
+        "input_tokens": 43,
+        "output_tokens": 2964,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_offset_06",
+      "template": "offset",
+      "degraded": false,
+      "service_lines": 1,
+      "diagnoses": 3,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "FARMER, CHERYL M",
+        "patient_dob": "1996-09-11",
+        "insured_id": "2JH2H04CA81",
+        "diagnosis_codes": [
+          "Z13.6",
+          "Z79.4",
+          "F41.1"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-10-22",
+            "place_of_service": "11",
+            "procedure_code": "99203",
+            "modifiers": [],
+            "diagnosis_pointer": "C",
+            "charge": 193.99,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 193.99,
+        "billing_provider_name": "RODRIGUEZ DAVID MD",
+        "billing_provider_npi": "1532203761",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.044226,
+        "latency_s": 9.809,
+        "input_tokens": 43,
+        "output_tokens": 1290,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_offset_07",
+      "template": "offset",
+      "degraded": true,
+      "service_lines": 5,
+      "diagnoses": 1,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "PARRISH, BRENDA M",
+        "patient_dob": "1982-07-09",
+        "insured_id": "5N67GJ8DT11",
+        "diagnosis_codes": [
+          "F32.A"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-10-30",
+            "place_of_service": "11",
+            "procedure_code": "90686",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 50.75,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-29",
+            "place_of_service": "11",
+            "procedure_code": "71046",
+            "modifiers": [
+              "59"
+            ],
+            "diagnosis_pointer": "A",
+            "charge": 97.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-29",
+            "place_of_service": "22",
+            "procedure_code": "J1100",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 66.0,
+            "units": 3.0
+          },
+          {
+            "date_of_service": "2026-10-29",
+            "place_of_service": "11",
+            "procedure_code": "99204",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "A",
+            "charge": 293.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-10-29",
+            "place_of_service": "22",
+            "procedure_code": "85025",
+            "modifiers": [
+              "59"
+            ],
+            "diagnosis_pointer": "A",
+            "charge": 35.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 541.75,
+        "billing_provider_name": "BAKER NICHOLAS MD",
+        "billing_provider_npi": "1047529833",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.093896,
+        "latency_s": 40.845,
+        "input_tokens": 43,
+        "output_tokens": 3478,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_offset_08",
+      "template": "offset",
+      "degraded": false,
+      "service_lines": 5,
+      "diagnoses": 2,
+      "split": "heldout",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "billing_provider_name: predicted \"JOHNSON PHYSICIANS' ( LLC )\", expected 'JOHNSON PHYSICIANS LLC'"
+      ],
+      "prediction": {
+        "patient_name": "MCMILLAN, JOHN N",
+        "patient_dob": "1983-09-11",
+        "insured_id": "1XQ3X00TW14",
+        "diagnosis_codes": [
+          "J06.9",
+          "S93.401A"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-09-28",
+            "place_of_service": "11",
+            "procedure_code": "99214",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "A",
+            "charge": 213.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-28",
+            "place_of_service": "11",
+            "procedure_code": "83036",
+            "modifiers": [],
+            "diagnosis_pointer": "B",
+            "charge": 20.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-28",
+            "place_of_service": "11",
+            "procedure_code": "80053",
+            "modifiers": [],
+            "diagnosis_pointer": "AB",
+            "charge": 54.75,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-28",
+            "place_of_service": "11",
+            "procedure_code": "99203",
+            "modifiers": [],
+            "diagnosis_pointer": "AB",
+            "charge": 169.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-09-28",
+            "place_of_service": "11",
+            "procedure_code": "93000",
+            "modifiers": [],
+            "diagnosis_pointer": "A",
+            "charge": 64.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 520.75,
+        "billing_provider_name": "JOHNSON PHYSICIANS' ( LLC )",
+        "billing_provider_npi": "2613247487",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.060242,
+        "latency_s": 13.456,
+        "input_tokens": 43,
+        "output_tokens": 1951,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_offset_09",
+      "template": "offset",
+      "degraded": false,
+      "service_lines": 1,
+      "diagnoses": 6,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "patient_name": "MARTINEZ, CHRISTOPHER W",
+        "patient_dob": "2011-03-09",
+        "insured_id": "MZL656629469",
+        "diagnosis_codes": [
+          "M54.50",
+          "R51.9",
+          "Z79.4",
+          "S93.401A",
+          "E11.9",
+          "B34.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-10-19",
+            "place_of_service": "22",
+            "procedure_code": "G0439",
+            "modifiers": [],
+            "diagnosis_pointer": "ACF",
+            "charge": 178.25,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 178.25,
+        "billing_provider_name": "MARTINEZ CHRISTOPHER MD",
+        "billing_provider_npi": "1541030080",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.073409,
+        "latency_s": 19.84,
+        "input_tokens": 43,
+        "output_tokens": 2615,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "cms_offset_10",
+      "template": "offset",
+      "degraded": true,
+      "service_lines": 4,
+      "diagnoses": 4,
+      "split": "heldout",
+      "field_accuracy": 1.0,
+      "line_accuracy": 0.75,
+      "fully_correct": false,
+      "errors": [
+        "service line missing/wrong: {'date_of_service': '2026-11-15', 'place_of_service': '02', 'procedure_code': '99204', 'modifiers': ['25'], 'diagnosis_pointer': 'BCD', 'charge': 247.0, 'units': 1.0}"
+      ],
+      "prediction": {
+        "patient_name": "MILLER, REBECCA",
+        "patient_dob": "2006-06-10",
+        "insured_id": "XMB637163348",
+        "diagnosis_codes": [
+          "D64.9",
+          "Z23",
+          "K58.9",
+          "H10.9"
+        ],
+        "service_lines": [
+          {
+            "date_of_service": "2026-11-15",
+            "place_of_service": "02",
+            "procedure_code": "99204",
+            "modifiers": [
+              "25"
+            ],
+            "diagnosis_pointer": "BCD",
+            "charge": 24.0,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-15",
+            "place_of_service": "11",
+            "procedure_code": "90686",
+            "modifiers": [],
+            "diagnosis_pointer": "C",
+            "charge": 45.25,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-15",
+            "place_of_service": "11",
+            "procedure_code": "G0008",
+            "modifiers": [
+              "59"
+            ],
+            "diagnosis_pointer": "BD",
+            "charge": 32.25,
+            "units": 1.0
+          },
+          {
+            "date_of_service": "2026-11-15",
+            "place_of_service": "11",
+            "procedure_code": "90471",
+            "modifiers": [],
+            "diagnosis_pointer": "C",
+            "charge": 33.0,
+            "units": 1.0
+          }
+        ],
+        "total_charge": 357.5,
+        "billing_provider_name": "MARTINEZ PHYSICIANS LLC",
+        "billing_provider_npi": "1382392680",
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.092526,
+        "latency_s": 43.855,
+        "input_tokens": 43,
+        "output_tokens": 3439,
+        "parse_error": null
+      }
+    }
+  ]
+}

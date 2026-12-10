@@ -1,11 +1,13 @@
 # Intelligent Document Processing Pipeline
 
+[![tests and eval gate](https://github.com/Pomegranatian/intelligent-document-processing-pipeline/actions/workflows/eval.yml/badge.svg)](https://github.com/Pomegranatian/intelligent-document-processing-pipeline/actions/workflows/eval.yml)
+
 > **TL;DR**
 > - **What:** an AWS pipeline (S3, Lambda, Textract, Claude Haiku 4.5 on Bedrock, DynamoDB) that extracts structured fields from invoices and CMS-1500 medical claims; a small validation agent auto-files confident results and sends the rest to a human review queue.
 > - **For:** teams that process invoices or medical claims and want only checked, confident extractions filed without a person, with every number measured on labeled data.
 > - **Result (held-out, never used for tuning):** invoices 93.2% fully correct with Haiku and 97.7% auto-filed by the agent, 1 of them wrong (0 wrong of 43 after post-hoc guards); claims 40% fully correct (8 of 20) with the agent, 9 of 20 auto-filed, of which 1 was wrong.
 
-**Status (2026-12-09):** invoices and CMS-1500 claims both run end to end on AWS, and the whole system is defined in CDK (one command to deploy, one to remove; round trip tested). The eval numbers below come from cached Textract output (all three approaches, dev and held-out, held-out run once). Document types are config-driven.
+**Status (2026-12-10):** invoices and CMS-1500 claims both run end to end on AWS, and the whole system is defined in CDK (one command to deploy, one to remove; round trip tested). The eval numbers below come from cached Textract output (all three approaches, dev and held-out, held-out run once). Document types are config-driven. Haiku 4.5 was also compared with Kimi K3.1 and Amazon Nova Pro on dev, plus one post-hoc Kimi run on the held-out claims; Haiku stays the default ([Comparing other models](#comparing-other-models-dev-plus-one-held-out-claims-run)).
 
 **Invoices (held-out: 44 synthetic documents, 2 layouts never used for tuning):**
 - Fully correct: **70.5%** with Textract alone, **93.2%** with Textract + Claude Haiku 4.5.
@@ -82,7 +84,7 @@ The refactor was checked by running the code before and after it on every approa
 
 Threshold rule (fixed before looking at held-out): the lowest confidence threshold that auto-files no wrong document on the dev set.
 
-Baseline measured 2026-11-29, Haiku 2026-12-02. 90 invoices show USD or no currency; 20 are in EUR (`1.234,56 €`), GBP, INR (`Rs. 1,23,456.78`) and JPY (no decimals). Field accuracy covers vendor, date, invoice number, currency, subtotal, tax, total. Currency is scored as shown on the document (None when amounts have no symbol or code). Latency is per document: the Textract call, plus the Haiku call for the Haiku rows. Cost: Textract at $0.01/page plus Haiku tokens at $1 / $5 per million input / output tokens (about 2,500 in and 300 out per invoice).
+Baseline measured 2026-11-29, Haiku 2026-12-02. 90 invoices show USD or no currency; 20 are in EUR (`1.234,56 €`), GBP, INR (`Rs. 1,23,456.78`) and JPY (no decimals). Field accuracy covers vendor, date, invoice number, currency, subtotal, tax, total. Currency is scored as shown on the document (None when amounts have no symbol or code). Latency is per document: the Textract call, plus the Haiku call for the Haiku rows. Cost: Textract at $0.01/page plus Haiku tokens at $1 / $5 per million input / output tokens (about 2,900 in and 380 out per invoice for the structuring call).
 Caveat: the baseline's date parser knows the 6 date formats the generator uses, so its date accuracy (100%) is optimistic.
 
 <details>
@@ -204,9 +206,9 @@ On dev, all the checks together flag all 15 claims Haiku got wrong and 1 of 15 i
 
 **By print style (agent, held-out):** compact 60% fully correct, offset 20%. Scanned-looking forms: 3 of 9 fully correct, vs 5 of 11 clean ones.
 
-## Comparing other models (dev only)
+## Comparing other models (dev, plus one held-out claims run)
 
-Haiku 4.5 compared with Kimi K3.1 (`us.moonshotai.kimi-k3.1`, US cross-region profile) and Amazon Nova Pro (`amazon.nova-pro-v1:0`, in-region) on the dev sets only (2026-12-10): same frozen prompts, same agent and checks (image check included; both models accept images), cached Textract output, so only the model calls are new. No per-model prompt tuning. Held-out was not run for Kimi or Nova; the Haiku column is the frozen dev result from the tables above. Full pipeline (invoices: agent v2, claims: agent):
+Haiku 4.5 compared with Kimi K3.1 (`us.moonshotai.kimi-k3.1`, US cross-region profile) and Amazon Nova Pro (`amazon.nova-pro-v1:0`, in-region) on the dev sets (2026-12-10): same frozen prompts, same agent and checks (image check included; both models accept images), cached Textract output, so only the model calls are new. No per-model prompt tuning. The Haiku column is the frozen dev result from the tables above. Kimi was then run once on the held-out claims (below); Nova Pro was not run on held-out. Full pipeline (invoices: agent v2, claims: agent):
 
 | | Haiku 4.5 | Kimi K3.1 | Nova Pro |
 |---|---|---|---|
@@ -239,6 +241,27 @@ Haiku 4.5 compared with Kimi K3.1 (`us.moonshotai.kimi-k3.1`, US cross-region pr
 - **Kimi's prompt caching is automatic on Bedrock:** most of its input comes back as cache reads or cache writes rather than normal input, so its cost depends on what was sent shortly before. This project did not enable prompt caching for Haiku or Nova, so their input is all normal input.
 - **Kimi does not accept a temperature setting** through Converse, so its calls run without `temperature: 0` and its answers can vary between runs. Haiku and Nova run at temperature 0.
 
+**Held-out claims, Kimi K3.1 (post-hoc, run once):** the 20 held-out claims, same frozen prompt (`cms-v2`), agent (`cms-agent-v1`), threshold (0.80) and cached Textract output as the Haiku held-out run. Run after the dev comparison above, so it is labeled post-hoc; the Haiku column is the original held-out run. Held-out invoices were not run for Kimi: the Haiku held-out invoice row used the first image check (vision-v1), and the current code runs only vision-v2, so the two would not be the same system.
+
+| 20 held-out claims | Haiku 4.5 | Kimi K3.1 (post-hoc) |
+|---|---|---|
+| Field / service-line accuracy | 92.9% / 90.7% | 95.0% / 98.8% |
+| Fully correct | 8 of 20 | 12 of 20 |
+| Fully correct, offset print style | 2 of 10 | 6 of 10 |
+| Fully correct, compact print style | 6 of 10 | 6 of 10 |
+| Auto-filed | 9 | 12 |
+| Wrong auto-filed | 1 of 9 | 1 of 12 |
+| Sent to review (of which actually correct) | 11 (0) | 8 (1) |
+| Per-document $0.05 cost cap fired | 0 | 8 |
+| Cost per claim (incl. Textract) | $0.0274 | $0.0824 |
+| Median / p95 latency | 3.8 / 11.5 s | 17.5 / 45.8 s |
+
+- Model-call spend: $1.35. No crashes and no malformed outputs.
+- Kimi's gain is almost all on the offset print style (6 of 10 fully correct vs 2 of 10); on the compact style both got 6 of 10.
+- Both models auto-filed the same wrong claim, `cms_offset_08`, whose billing name Textract merged with the phone number's parentheses (see the claims failure analysis above). The error is in the OCR text, so a stronger model did not avoid it.
+- The $0.05 cost cap, set with Haiku prices, fired on all 8 claims Kimi sent to review, so Kimi made no correction attempts: its held-out result is its structuring call plus the checks.
+- 20 claims and one run, and Kimi runs without temperature 0: one claim moves a percentage by 5 points, so a gap of 4 fully correct claims is suggestive, not conclusive.
+
 ## Limitations
 
 - **Synthetic data only.** Every invoice and claim was generated for this project; no real document has been tested.
@@ -248,7 +271,7 @@ Haiku 4.5 compared with Kimi K3.1 (`us.moonshotai.kimi-k3.1`, US cross-region pr
 - **Confidence is effectively binary.** Any failed check sets it to 0; otherwise it is Textract's mean word confidence, which is high on these documents. On claims dev, every threshold from 0.50 to 0.95 routed the same way, so the threshold mostly separates "all checks passed" from "a check failed" and cannot rank how likely a passing document is to be wrong.
 - **Open issues listed above:** no image cross-check for claims, the unfixed claims row-grouping bug, and row shifts on strongly tilted invoice scans.
 - **Claims row grouping (unfixed):** text lines are grouped into rows by comparing each line with the row's first item, so a value printed slightly lower can start a new row. It caused the held-out `cms_offset_04` false alarm. On the 30 dev claims it moves no service-line value (0 of 101 lines) and explains none of the 13 claims sent to review; the offset print style, where it shows up, is held-out only.
-- **One known false alarm on dev claims:** `cms_software_05` was sent to review although its extraction is correct: the value-on-page check reported the patient's date of birth as not printed, while the same check finds it on the other 29 dev claims. Safe direction (review, not a wrong auto-file); cause not investigated yet.
+- **One known false alarm on dev claims:** `cms_software_05` was sent to review although its extraction is correct. The value-on-page check reads Textract's raw line order; on this one dev claim the date-of-birth boxes sit at slightly different heights, so Textract returned the month after the day and year and the check flagged a correct date. The failure is in the safe direction (a correct claim goes to review, not a wrong auto-file). The fix would be to run the date checks on the row-grouped text; I did not apply it, to keep the evaluated system frozen. Service-line dates are checked against the same text, though all 30 dev claims passed that check.
 
 ## Reproduce the evals
 
@@ -271,7 +294,7 @@ python -m src.eval.ci_gate                              # the CI gate on data/ci
 
 Held-out was run once for each frozen version. Reruns reproduce results; don't tune on them.
 
-Approaches: `textract`, `haiku`, `agent` (invoice v1 / cms-agent-v1), `agent_v2` (invoices). Splits: `dev`, `heldout`, `all`. Per-document results go to `results/<doc_type>/<approach>_<split>.json`.
+Approaches: `textract`, `haiku`, `agent` (invoice v1 / cms-agent-v1), `agent_v2` (invoices). Splits: `dev`, `heldout`, `all`. Per-document results go to `results/<doc_type>/<approach>_<split>.json`. The other models' runs are in `results/models/<model>/<doc_type>/` (see `results/models/README.md`).
 
 ## Running on AWS
 
@@ -299,7 +322,7 @@ Review app (Streamlit, local, your own AWS credentials)
 - **Data separation:** the customer id is the first part of every S3 key and the DynamoDB partition key.
 - **Bucket:** public access blocked, default encryption (SSE-S3), TLS-only bucket policy. Everything in the stack is tagged `project=idp`. Logs are kept 14 days.
 
-**First end-to-end run (2026-12-03):** a scanned invoice (`inv_classic_15`) uploaded to S3 was processed in 8.6 s (Lambda duration; 148 MB memory used) for $0.0187 (Textract $0.010, Haiku structuring $0.0055, image check $0.0033). It was saved as `needs_review` with the disputed field `vendor_name`: OCR "Dodson and Vance", image "Larson, Dodson and Vance" (correct). The record also had 5 of 6 line descriptions on the wrong rows (the tilted-scan problem; the local run of the same file had 2), so Textract's output for the same file varies between calls. Routing was right here only because the vendor dispute sent the document to review: row shifts on tilted scans are still a blind spot, since the image check compares descriptions in order but not which numbers they are paired with.
+**First end-to-end run (2026-12-03):** a scanned invoice (`inv_classic_15`) uploaded to S3 was processed in 8.6 s (Lambda duration; 148 MB memory used) for $0.0187 (Textract $0.010, Haiku structuring $0.0055, image check $0.0033). It was saved as `needs_review` with the disputed field `vendor_name`: OCR "Dodson and Vance", image "Larson, Dodson and Vance" (correct). The record also had 5 of 6 line descriptions on the wrong rows (the tilted-scan problem; the local run of the same file had 2), so Textract's output for the same file varies between calls. Routing was right here only because the vendor dispute sent the document to review: at the time, the image check compared descriptions in order but not which numbers they were paired with. The row-pairing check (vision-v2) was added after this run; strongly tilted scans remain a blind spot (see Known limit above).
 
 ### Failure handling and human review
 
@@ -323,7 +346,7 @@ Review app (Streamlit, local, your own AWS credentials)
 
 The first version left failed documents stuck in `processing`, where no reviewer would ever see them; the table shows that run and the fixed one.
 
-### Infrastructure as code (CDK)
+### Cloud dev run and latency
 
 **Cloud dev run (2026-12-09):** all 96 dev documents (66 invoices, 30 claims; held-out not uploaded) went through the CDK stack in batches of 5 every 20 s, for $1.88 in total. Invoices: 61 auto-filed, 5 to review, 63 of 66 fully correct, $0.0164 per document. Claims: 18 auto-filed, 12 to review, 19 of 30 fully correct, $0.0265 per document. 0 wrong of 79 auto-filed in this 96-document cloud dev run; every document finished on its first attempt, with no Lambda errors or throttling and an empty dead-letter queue. Each document got a fresh Textract call, so the results differ slightly from the cached local dev run (claims: one more auto-filed, one more fully correct). A repeat upload of an already processed claim was skipped before any paid call.
 
@@ -339,6 +362,8 @@ The first version left failed documents stuck in `processing`, where no reviewer
 5 of the 97 runs in the dev run were cold starts, each adding about 0.6 s of startup; all the slow runs were warm. The invoice p95 came from scanned invoices: clean invoices ran in about 4 s. On scans the Lambda took a median 3.6 s (up to 8.3 s) longer than the pipeline's own timed steps. The logs put all of it just before the image-check call, where the page was rendered and saved as a PNG with `optimize=True` before the timer started. That option only changes the compression: the decoded pixels were identical on all 20 dev scans, with and without it. Locally it took 0.38 s per page against 0.07 s without; on the Lambda (1 GB, roughly half a CPU) it took seconds.
 
 **Fix (post-hoc, after the dev run):** save the PNG without `optimize`, and start the image-check timer before the render so the timed steps cover it. The cached dev results did not change, and in the cloud re-run of the 20 scans routing was identical document for document (15 auto-filed, 5 to review), 17 of 20 were fully correct (as before), and the cost was the same ($0.374). The Lambda took a median 0.3 s longer than the timed steps afterwards. The fix touches only scanned invoices; clean invoices and claims were not re-run, so their numbers above are unchanged, and the invoice-wide p95 after the fix is not measured. Claims still spend about 0.9 s per document outside the timed steps (not investigated).
+
+### Infrastructure as code (CDK)
 
 **Round trip (2026-12-09):** the system was first built by hand (console and CLI) and then moved to CDK: the manual resources were deleted, `cdk deploy` created the stack in 85 s, a dev invoice (`inv_classic_02`) was auto-filed fully correct 11 s after upload ($0.0151, the same result as on the manual stack), `cdk destroy` removed it all, and `cdk deploy` rebuilt it. The first destroy left two log groups behind: CDK's helper functions (bucket notifications, bucket auto-empty) create them on first run, outside the stack. `scripts/cdk_destroy.sh` deletes those after `cdk destroy`.
 
@@ -415,3 +440,7 @@ cp .env.example .env
 ```
 
 AWS credentials come from `~/.aws` (`aws configure`) and are never stored in this repo.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The blank CMS-1500 form is not included (see Data).
