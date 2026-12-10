@@ -23,14 +23,12 @@ from botocore.config import Config
 from pydantic import ValidationError
 
 from src.config.settings import AWS_REGION, BEDROCK_MODEL_ID, DATA_DIR
+from src.config.model_prices import cost_usd, inference_config
 from src.schema.invoice import Invoice, LineItem
 
 PROMPT_VERSION = "inv-v2"  # v2: tilt-corrected page text, stricter currency rule (from dev errors)
 
-# Claude Haiku 4.5 list price per 1M tokens (Anthropic list price, which Bedrock on-demand matched
-# when checked 2026-12-02). Used only to compute per-document cost from measured token counts.
-USD_PER_M_INPUT = 1.00
-USD_PER_M_OUTPUT = 5.00
+# Prices per model and route: src/config/model_prices.py (cost = reported tokens x that price).
 
 LLM_CACHE = DATA_DIR / "llm_cache"
 
@@ -197,7 +195,7 @@ def structure_invoice(doc_id: str, textract_response: dict, *, allow_call: bool 
             system=[{"text": SYSTEM_PROMPT}],
             messages=[{"role": "user", "content": [{"text": user_text}]}],
             toolConfig={"tools": [TOOL_SPEC], "toolChoice": {"tool": {"name": "record_invoice"}}},
-            inferenceConfig={"maxTokens": 4000, "temperature": 0},
+            inferenceConfig=inference_config(BEDROCK_MODEL_ID, 4000),
         )
         latency = time.perf_counter() - start
         usage = resp.get("usage", {})
@@ -211,11 +209,12 @@ def structure_invoice(doc_id: str, textract_response: dict, *, allow_call: bool 
             "input_text": user_text,
             "output": tool_input,
             "stop_reason": resp.get("stopReason"),
-            "input_tokens": usage.get("inputTokens", 0),
+            "input_tokens": usage.get("inputTokens", 0), "cache_read_input_tokens": usage.get("cacheReadInputTokens", 0),
+        "cache_write_input_tokens": usage.get("cacheWriteInputTokens", 0),
             "output_tokens": usage.get("outputTokens", 0),
             "latency_s": round(latency, 3),
-            "cost_usd": round(usage.get("inputTokens", 0) / 1e6 * USD_PER_M_INPUT
-                              + usage.get("outputTokens", 0) / 1e6 * USD_PER_M_OUTPUT, 6),
+            "cost_usd": cost_usd(BEDROCK_MODEL_ID, usage.get("inputTokens", 0), usage.get("outputTokens", 0),
+                             usage.get("cacheReadInputTokens", 0), usage.get("cacheWriteInputTokens", 0)),
         }
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")

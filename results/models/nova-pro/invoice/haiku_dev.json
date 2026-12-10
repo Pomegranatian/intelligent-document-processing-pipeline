@@ -1,0 +1,3885 @@
+{
+  "summary": {
+    "docs": 66,
+    "field_accuracy": 0.9632034632034632,
+    "line_accuracy": 0.9772727272727273,
+    "fully_correct_rate": 0.7272727272727273,
+    "per_field": {
+      "vendor_name": 0.9696969696969697,
+      "invoice_date": 0.9696969696969697,
+      "invoice_number": 1.0,
+      "currency": 0.803030303030303,
+      "subtotal": 1.0,
+      "tax": 1.0,
+      "total": 1.0
+    },
+    "approach": "haiku",
+    "split": "dev",
+    "missing": 0,
+    "cost_per_doc_usd": 0.01318980303030303,
+    "p95_latency_s": 6.732,
+    "llm_cost_total_usd": 0.2105,
+    "llm_parse_errors": 0
+  },
+  "docs": [
+    {
+      "doc_id": "inv_banded_01",
+      "template": "banded",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Hamilton LLC",
+        "invoice_date": "2026-11-16",
+        "invoice_number": "M885-WX",
+        "currency": "USD",
+        "subtotal": 5036.65,
+        "tax": 314.79,
+        "total": 5351.44,
+        "line_items": [
+          {
+            "description": "Cloud hosting (monthly)",
+            "quantity": 2.5,
+            "unit_price": 668.02,
+            "amount": 1670.05
+          },
+          {
+            "description": "Wireless keyboard",
+            "quantity": 4.0,
+            "unit_price": 285.42,
+            "amount": 1141.68
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 5.0,
+            "unit_price": 148.45,
+            "amount": 742.25
+          },
+          {
+            "description": "SEO report",
+            "quantity": 3.0,
+            "unit_price": 188.9,
+            "amount": 566.7
+          },
+          {
+            "description": "Logo design",
+            "quantity": 1.0,
+            "unit_price": 314.67,
+            "amount": 314.67
+          },
+          {
+            "description": "Copywriting",
+            "quantity": 7.5,
+            "unit_price": 7.84,
+            "amount": 58.8
+          },
+          {
+            "description": "USB-C dock",
+            "quantity": 2.0,
+            "unit_price": 271.25,
+            "amount": 542.5
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003585,
+        "latency_s": 3.499,
+        "input_tokens": 3089,
+        "output_tokens": 348,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_02",
+      "template": "banded",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "currency: predicted 'USD', expected None"
+      ],
+      "prediction": {
+        "vendor_name": "Vaughan, Miller and Cortez",
+        "invoice_date": "2025-04-21",
+        "invoice_number": "206851",
+        "currency": "USD",
+        "subtotal": 2376.28,
+        "tax": 118.81,
+        "total": 2495.09,
+        "line_items": [
+          {
+            "description": "Network switch 24-port",
+            "quantity": 2.0,
+            "unit_price": 1188.14,
+            "amount": 2376.28
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002282,
+        "latency_s": 1.357,
+        "input_tokens": 2313,
+        "output_tokens": 135,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_03",
+      "template": "banded",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Lawrence, Wolf and Carlson",
+        "invoice_date": "2026-08-03",
+        "invoice_number": "T208-QA",
+        "currency": "USD",
+        "subtotal": 1634.43,
+        "tax": 0.0,
+        "total": 1634.43,
+        "line_items": [
+          {
+            "description": "Installation labor",
+            "quantity": 3.0,
+            "unit_price": 544.81,
+            "amount": 1634.43
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002238,
+        "latency_s": 1.438,
+        "input_tokens": 2297,
+        "output_tokens": 125,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_04",
+      "template": "banded",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Vasquez-Ray",
+        "invoice_date": "2026-06-19",
+        "invoice_number": "824156",
+        "currency": "USD",
+        "subtotal": 11357.55,
+        "tax": 1135.75,
+        "total": 12493.3,
+        "line_items": [
+          {
+            "description": "Server maintenance",
+            "quantity": 12.0,
+            "unit_price": 242.98,
+            "amount": 2915.76
+          },
+          {
+            "description": "Copywriting",
+            "quantity": 3.0,
+            "unit_price": 342.45,
+            "amount": 1027.35
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 5.0,
+            "unit_price": 287.18,
+            "amount": 1435.9
+          },
+          {
+            "description": "Server maintenance",
+            "quantity": 1.0,
+            "unit_price": 180.64,
+            "amount": 180.64
+          },
+          {
+            "description": "Project management",
+            "quantity": 10.0,
+            "unit_price": 579.79,
+            "amount": 5797.9
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003217,
+        "latency_s": 2.453,
+        "input_tokens": 2901,
+        "output_tokens": 280,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_05",
+      "template": "banded",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "currency: predicted 'USD', expected None"
+      ],
+      "prediction": {
+        "vendor_name": "Hayes-Wheeler",
+        "invoice_date": "2025-04-06",
+        "invoice_number": "410636",
+        "currency": "USD",
+        "subtotal": 7850.82,
+        "tax": 392.54,
+        "total": 8243.36,
+        "line_items": [
+          {
+            "description": "Mobile app QA testing",
+            "quantity": 2.0,
+            "unit_price": 142.72,
+            "amount": 285.44
+          },
+          {
+            "description": "Annual domain renewal",
+            "quantity": 10.0,
+            "unit_price": 204.67,
+            "amount": 2046.7
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 2.5,
+            "unit_price": 884.13,
+            "amount": 2210.32
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 3.0,
+            "unit_price": 10.7,
+            "amount": 32.1
+          },
+          {
+            "description": "Backup storage 1TB",
+            "quantity": 2.0,
+            "unit_price": 1638.13,
+            "amount": 3276.26
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003249,
+        "latency_s": 2.405,
+        "input_tokens": 2865,
+        "output_tokens": 299,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_06",
+      "template": "banded",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Hayden PLC",
+        "invoice_date": "2026-07-01",
+        "invoice_number": "C690-US",
+        "currency": "USD",
+        "subtotal": 326.35,
+        "tax": 28.56,
+        "total": 354.91,
+        "line_items": [
+          {
+            "description": "Market research survey",
+            "quantity": 2.0,
+            "unit_price": 6.55,
+            "amount": 13.1
+          },
+          {
+            "description": "Installation labor",
+            "quantity": 1.0,
+            "unit_price": 255.18,
+            "amount": 255.18
+          },
+          {
+            "description": "Data migration",
+            "quantity": 1.0,
+            "unit_price": 58.07,
+            "amount": 58.07
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002608,
+        "latency_s": 1.628,
+        "input_tokens": 2504,
+        "output_tokens": 189,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_07",
+      "template": "banded",
+      "degraded": true,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Bryan, Smith and Booth",
+        "invoice_date": "2025-03-29",
+        "invoice_number": "INV-63545",
+        "currency": "USD",
+        "subtotal": 12086.6,
+        "tax": 725.2,
+        "total": 12811.8,
+        "line_items": [
+          {
+            "description": "Logo design",
+            "quantity": 1.0,
+            "unit_price": 1651.87,
+            "amount": 1651.87
+          },
+          {
+            "description": "Paper (case of 10 reams)",
+            "quantity": 10.0,
+            "unit_price": 1024.44,
+            "amount": 10244.4
+          },
+          {
+            "description": "Security audit",
+            "quantity": 2.0,
+            "unit_price": 35.84,
+            "amount": 71.68
+          },
+          {
+            "description": "Data migration",
+            "quantity": 7.5,
+            "unit_price": 15.82,
+            "amount": 118.65
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003037,
+        "latency_s": 2.461,
+        "input_tokens": 2780,
+        "output_tokens": 254,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_08",
+      "template": "banded",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Collier, Jimenez and Moran",
+        "invoice_date": "2025-09-28",
+        "invoice_number": "INV-40005",
+        "currency": "USD",
+        "subtotal": 4033.85,
+        "tax": 0.0,
+        "total": 4033.85,
+        "line_items": [
+          {
+            "description": "27in monitor",
+            "quantity": 4.0,
+            "unit_price": 136.44,
+            "amount": 545.76
+          },
+          {
+            "description": "Backup storage 1TB",
+            "quantity": 1.0,
+            "unit_price": 1649.59,
+            "amount": 1649.59
+          },
+          {
+            "description": "Market research survey",
+            "quantity": 5.0,
+            "unit_price": 294.15,
+            "amount": 1470.75
+          },
+          {
+            "description": "SEO report",
+            "quantity": 5.0,
+            "unit_price": 73.55,
+            "amount": 367.75
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002953,
+        "latency_s": 2.166,
+        "input_tokens": 2719,
+        "output_tokens": 243,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_09",
+      "template": "banded",
+      "degraded": true,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Kennedy, Mcintyre and James",
+        "invoice_date": "2025-06-29",
+        "invoice_number": "844261",
+        "currency": null,
+        "subtotal": 20251.63,
+        "tax": 0.0,
+        "total": 20251.63,
+        "line_items": [
+          {
+            "description": "Paper (case of 10 reams)",
+            "quantity": 10.0,
+            "unit_price": 781.13,
+            "amount": 7811.3
+          },
+          {
+            "description": "Installation labor",
+            "quantity": 7.5,
+            "unit_price": 389.48,
+            "amount": 2921.1
+          },
+          {
+            "description": "Market research survey",
+            "quantity": 3.0,
+            "unit_price": 1092.59,
+            "amount": 3277.77
+          },
+          {
+            "description": "HDMI cable 2m",
+            "quantity": 2.0,
+            "unit_price": 41.1,
+            "amount": 82.2
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 1.0,
+            "unit_price": 169.91,
+            "amount": 169.91
+          },
+          {
+            "description": "SSL certificate",
+            "quantity": 7.5,
+            "unit_price": 513.83,
+            "amount": 3853.73
+          },
+          {
+            "description": "Server maintenance",
+            "quantity": 12.0,
+            "unit_price": 46.36,
+            "amount": 556.32
+          },
+          {
+            "description": "USB-C dock",
+            "quantity": 10.0,
+            "unit_price": 157.93,
+            "amount": 1579.3
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003981,
+        "latency_s": 3.376,
+        "input_tokens": 3300,
+        "output_tokens": 419,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_10",
+      "template": "banded",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Williamson and Sons",
+        "invoice_date": "2026-10-26",
+        "invoice_number": "A-2026-4892",
+        "currency": "USD",
+        "subtotal": 8095.18,
+        "tax": 0.0,
+        "total": 8095.18,
+        "line_items": [
+          {
+            "description": "Mobile app QA testing",
+            "quantity": 5.0,
+            "unit_price": 159.23,
+            "amount": 796.15
+          },
+          {
+            "description": "Wireless keyboard",
+            "quantity": 5.0,
+            "unit_price": 1205.53,
+            "amount": 6027.65
+          },
+          {
+            "description": "Server maintenance",
+            "quantity": 1.0,
+            "unit_price": 1271.38,
+            "amount": 1271.38
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.00275,
+        "latency_s": 1.815,
+        "input_tokens": 2613,
+        "output_tokens": 206,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_11",
+      "template": "banded",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Smith, Ballard and Santana",
+        "invoice_date": "2026-05-11",
+        "invoice_number": "INV-53065",
+        "currency": "USD",
+        "subtotal": 3312.48,
+        "tax": 289.84,
+        "total": 3602.32,
+        "line_items": [
+          {
+            "description": "Network switch 24-port",
+            "quantity": 3.0,
+            "unit_price": 244.77,
+            "amount": 734.31
+          },
+          {
+            "description": "Support plan",
+            "quantity": 2.5,
+            "unit_price": 190.21,
+            "amount": 475.53
+          },
+          {
+            "description": "27in monitor",
+            "quantity": 3.0,
+            "unit_price": 299.78,
+            "amount": 899.34
+          },
+          {
+            "description": "Laptop stand",
+            "quantity": 5.0,
+            "unit_price": 102.92,
+            "amount": 514.6
+          },
+          {
+            "description": "Project management",
+            "quantity": 5.0,
+            "unit_price": 9.58,
+            "amount": 47.9
+          },
+          {
+            "description": "Installation labor",
+            "quantity": 7.5,
+            "unit_price": 85.44,
+            "amount": 640.8
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003477,
+        "latency_s": 2.632,
+        "input_tokens": 3054,
+        "output_tokens": 323,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_12",
+      "template": "banded",
+      "degraded": true,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Becker, Taylor and Davis",
+        "invoice_date": "2026-05-15",
+        "invoice_number": "INV-93066",
+        "currency": "USD",
+        "subtotal": 93.96,
+        "tax": 8.22,
+        "total": 102.18,
+        "line_items": [
+          {
+            "description": "Onboarding workshop",
+            "quantity": 12.0,
+            "unit_price": 7.83,
+            "amount": 93.96
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002186,
+        "latency_s": 1.191,
+        "input_tokens": 2240,
+        "output_tokens": 123,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_13",
+      "template": "banded",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Richardson-Curry",
+        "invoice_date": "2026-01-19",
+        "invoice_number": "INV-84177",
+        "currency": "USD",
+        "subtotal": 14777.71,
+        "tax": 1034.44,
+        "total": 15812.15,
+        "line_items": [
+          {
+            "description": "Printer toner cartridge",
+            "quantity": 1.0,
+            "unit_price": 17.68,
+            "amount": 17.68
+          },
+          {
+            "description": "Market research survey",
+            "quantity": 1.0,
+            "unit_price": 8.42,
+            "amount": 8.42
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 12.0,
+            "unit_price": 216.79,
+            "amount": 2601.48
+          },
+          {
+            "description": "Annual domain renewal",
+            "quantity": 5.0,
+            "unit_price": 290.39,
+            "amount": 1451.95
+          },
+          {
+            "description": "Training session",
+            "quantity": 12.0,
+            "unit_price": 387.09,
+            "amount": 4645.08
+          },
+          {
+            "description": "Annual domain renewal",
+            "quantity": 2.0,
+            "unit_price": 350.13,
+            "amount": 700.26
+          },
+          {
+            "description": "Database tuning",
+            "quantity": 12.0,
+            "unit_price": 446.07,
+            "amount": 5352.84
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003654,
+        "latency_s": 2.881,
+        "input_tokens": 3136,
+        "output_tokens": 358,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_14",
+      "template": "banded",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "currency: predicted 'USD', expected None"
+      ],
+      "prediction": {
+        "vendor_name": "Wood, Ramos and Sampson",
+        "invoice_date": "2025-10-21",
+        "invoice_number": "A-2025-7895",
+        "currency": "USD",
+        "subtotal": 5247.14,
+        "tax": 314.83,
+        "total": 5561.97,
+        "line_items": [
+          {
+            "description": "Wireless keyboard",
+            "quantity": 12.0,
+            "unit_price": 134.46,
+            "amount": 1613.52
+          },
+          {
+            "description": "Support plan",
+            "quantity": 7.5,
+            "unit_price": 273.34,
+            "amount": 2050.05
+          },
+          {
+            "description": "Project management",
+            "quantity": 12.0,
+            "unit_price": 104.68,
+            "amount": 1256.16
+          },
+          {
+            "description": "Server maintenance",
+            "quantity": 1.0,
+            "unit_price": 327.41,
+            "amount": 327.41
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002977,
+        "latency_s": 2.109,
+        "input_tokens": 2729,
+        "output_tokens": 248,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_15",
+      "template": "banded",
+      "degraded": true,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Lindsey-Rodriguez",
+        "invoice_date": "2025-03-19",
+        "invoice_number": "594379",
+        "currency": null,
+        "subtotal": 13981.61,
+        "tax": 699.08,
+        "total": 14680.69,
+        "line_items": [
+          {
+            "description": "SSL certificate",
+            "quantity": 2.0,
+            "unit_price": 2457.88,
+            "amount": 4915.76
+          },
+          {
+            "description": "SSL certificate",
+            "quantity": 1.0,
+            "unit_price": 64.73,
+            "amount": 64.73
+          },
+          {
+            "description": "SSL certificate",
+            "quantity": 7.5,
+            "unit_price": 1200.15,
+            "amount": 9001.12
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002703,
+        "latency_s": 2.152,
+        "input_tokens": 2539,
+        "output_tokens": 210,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_16",
+      "template": "banded",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "currency: predicted 'USD', expected None"
+      ],
+      "prediction": {
+        "vendor_name": "Joseph-Wallace",
+        "invoice_date": "2025-04-30",
+        "invoice_number": "A-2025-0537",
+        "currency": "USD",
+        "subtotal": 18684.03,
+        "tax": 1634.85,
+        "total": 20318.88,
+        "line_items": [
+          {
+            "description": "Copywriting",
+            "quantity": 1.0,
+            "unit_price": 56.99,
+            "amount": 56.99
+          },
+          {
+            "description": "Project management",
+            "quantity": 10.0,
+            "unit_price": 1808.02,
+            "amount": 18080.2
+          },
+          {
+            "description": "Market research survey",
+            "quantity": 12.0,
+            "unit_price": 45.57,
+            "amount": 546.84
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002725,
+        "latency_s": 2.475,
+        "input_tokens": 2574,
+        "output_tokens": 208,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_17",
+      "template": "banded",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Leblanc, Jones and Decker",
+        "invoice_date": "2025-08-30",
+        "invoice_number": "INV-27275",
+        "currency": null,
+        "subtotal": 4610.51,
+        "tax": 230.53,
+        "total": 4841.04,
+        "line_items": [
+          {
+            "description": "Annual domain renewal",
+            "quantity": 1.0,
+            "unit_price": 2293.56,
+            "amount": 2293.56
+          },
+          {
+            "description": "Onboarding workshop",
+            "quantity": 1.0,
+            "unit_price": 124.53,
+            "amount": 124.53
+          },
+          {
+            "description": "Installation labor",
+            "quantity": 7.5,
+            "unit_price": 15.88,
+            "amount": 119.1
+          },
+          {
+            "description": "Security audit",
+            "quantity": 2.0,
+            "unit_price": 830.93,
+            "amount": 1661.86
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 12.0,
+            "unit_price": 16.09,
+            "amount": 193.08
+          },
+          {
+            "description": "Office chair",
+            "quantity": 2.0,
+            "unit_price": 109.19,
+            "amount": 218.38
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.00341,
+        "latency_s": 2.699,
+        "input_tokens": 2951,
+        "output_tokens": 328,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_18",
+      "template": "banded",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Bruce-Villegas",
+        "invoice_date": "2025-01-17",
+        "invoice_number": "INV-17972",
+        "currency": "USD",
+        "subtotal": 30572.93,
+        "tax": 3057.29,
+        "total": 33630.22,
+        "line_items": [
+          {
+            "description": "Data migration",
+            "quantity": 2.0,
+            "unit_price": 1504.78,
+            "amount": 3009.56
+          },
+          {
+            "description": "Logo design",
+            "quantity": 5.0,
+            "unit_price": 183.09,
+            "amount": 915.45
+          },
+          {
+            "description": "Training session",
+            "quantity": 12.0,
+            "unit_price": 2220.66,
+            "amount": 26647.92
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002717,
+        "latency_s": 2.156,
+        "input_tokens": 2564,
+        "output_tokens": 208,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_c01",
+      "template": "banded",
+      "degraded": false,
+      "currency": "INR",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Swamy-Bhakta",
+        "invoice_date": "2025-06-13",
+        "invoice_number": "640139",
+        "currency": "INR",
+        "subtotal": 1307925.13,
+        "tax": 130792.51,
+        "total": 1438717.64,
+        "line_items": [
+          {
+            "description": "Cloud hosting (monthly)",
+            "quantity": 10.0,
+            "unit_price": 1678.27,
+            "amount": 16782.7
+          },
+          {
+            "description": "Laptop stand",
+            "quantity": 2.0,
+            "unit_price": 18157.67,
+            "amount": 36315.34
+          },
+          {
+            "description": "HDMI cable 2m",
+            "quantity": 12.0,
+            "unit_price": 67367.88,
+            "amount": 808414.56
+          },
+          {
+            "description": "Security audit",
+            "quantity": 7.5,
+            "unit_price": 31585.71,
+            "amount": 236892.82
+          },
+          {
+            "description": "Mobile app QA testing",
+            "quantity": 1.0,
+            "unit_price": 2162.62,
+            "amount": 2162.62
+          },
+          {
+            "description": "Custom API integration",
+            "quantity": 12.0,
+            "unit_price": 1875.2,
+            "amount": 22502.4
+          },
+          {
+            "description": "Office chair",
+            "quantity": 5.0,
+            "unit_price": 3291.21,
+            "amount": 16456.05
+          },
+          {
+            "description": "Data migration",
+            "quantity": 12.0,
+            "unit_price": 14033.22,
+            "amount": 168398.64
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.004338,
+        "latency_s": 4.216,
+        "input_tokens": 3618,
+        "output_tokens": 451,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_c02",
+      "template": "banded",
+      "degraded": false,
+      "currency": "JPY",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Cruz-Watts",
+        "invoice_date": "2025-07-26",
+        "invoice_number": "INV-14717",
+        "currency": "JPY",
+        "subtotal": 280162.0,
+        "tax": 22413.0,
+        "total": 302575.0,
+        "line_items": [
+          {
+            "description": "Printer toner cartridge",
+            "quantity": 7.5,
+            "unit_price": 8091.0,
+            "amount": 60682.0
+          },
+          {
+            "description": "Server maintenance",
+            "quantity": 12.0,
+            "unit_price": 18290.0,
+            "amount": 219480.0
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002453,
+        "latency_s": 1.884,
+        "input_tokens": 2426,
+        "output_tokens": 160,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_c03",
+      "template": "banded",
+      "degraded": false,
+      "currency": "EUR",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Rohleder Stiftung & Co. KG",
+        "invoice_date": "2026-05-28",
+        "invoice_number": "INV-18555",
+        "currency": "EUR",
+        "subtotal": 10839.08,
+        "tax": 650.34,
+        "total": 11489.42,
+        "line_items": [
+          {
+            "description": "Software license",
+            "quantity": 12.0,
+            "unit_price": 32.85,
+            "amount": 394.2
+          },
+          {
+            "description": "Project management",
+            "quantity": 2.0,
+            "unit_price": 2155.24,
+            "amount": 4310.48
+          },
+          {
+            "description": "Training session",
+            "quantity": 2.5,
+            "unit_price": 2286.33,
+            "amount": 5715.82
+          },
+          {
+            "description": "Copywriting",
+            "quantity": 7.5,
+            "unit_price": 55.81,
+            "amount": 418.58
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002993,
+        "latency_s": 2.145,
+        "input_tokens": 2733,
+        "output_tokens": 252,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_banded_c04",
+      "template": "banded",
+      "degraded": false,
+      "currency": "GBP",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "invoice_date: predicted '2026-01-09', expected '2026-09-01'"
+      ],
+      "prediction": {
+        "vendor_name": "Wilkins-Begum",
+        "invoice_date": "2026-01-09",
+        "invoice_number": "229556",
+        "currency": "GBP",
+        "subtotal": 6499.34,
+        "tax": 568.69,
+        "total": 7068.03,
+        "line_items": [
+          {
+            "description": "HDMI cable 2m",
+            "quantity": 2.0,
+            "unit_price": 1417.87,
+            "amount": 2835.74
+          },
+          {
+            "description": "Printer toner cartridge",
+            "quantity": 1.0,
+            "unit_price": 57.57,
+            "amount": 57.57
+          },
+          {
+            "description": "Office chair",
+            "quantity": 3.0,
+            "unit_price": 166.87,
+            "amount": 500.61
+          },
+          {
+            "description": "Custom API integration",
+            "quantity": 5.0,
+            "unit_price": 588.42,
+            "amount": 2942.1
+          },
+          {
+            "description": "SEO report",
+            "quantity": 3.0,
+            "unit_price": 54.44,
+            "amount": 163.32
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.00319,
+        "latency_s": 2.652,
+        "input_tokens": 2828,
+        "output_tokens": 290,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_01",
+      "template": "classic",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Rodriguez, Figueroa and Sanchez",
+        "invoice_date": "2026-10-17",
+        "invoice_number": "K559-WX",
+        "currency": "USD",
+        "subtotal": 10355.21,
+        "tax": 647.2,
+        "total": 11002.41,
+        "line_items": [
+          {
+            "description": "Onboarding workshop",
+            "quantity": 1.0,
+            "unit_price": 45.53,
+            "amount": 45.53
+          },
+          {
+            "description": "Cloud hosting (monthly)",
+            "quantity": 12.0,
+            "unit_price": 859.14,
+            "amount": 10309.68
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002666,
+        "latency_s": 1.59,
+        "input_tokens": 2641,
+        "output_tokens": 173,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_02",
+      "template": "classic",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Blair PLC",
+        "invoice_date": "2025-12-15",
+        "invoice_number": "A-2025-3433",
+        "currency": null,
+        "subtotal": 11722.58,
+        "tax": 937.81,
+        "total": 12660.39,
+        "line_items": [
+          {
+            "description": "Laptop stand",
+            "quantity": 1.0,
+            "unit_price": 319.59,
+            "amount": 319.59
+          },
+          {
+            "description": "HDMI cable 2m",
+            "quantity": 3.0,
+            "unit_price": 2094.97,
+            "amount": 6284.91
+          },
+          {
+            "description": "SSL certificate",
+            "quantity": 10.0,
+            "unit_price": 373.58,
+            "amount": 3735.8
+          },
+          {
+            "description": "Onboarding workshop",
+            "quantity": 12.0,
+            "unit_price": 83.65,
+            "amount": 1003.8
+          },
+          {
+            "description": "Printer toner cartridge",
+            "quantity": 2.0,
+            "unit_price": 189.24,
+            "amount": 378.48
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.00334,
+        "latency_s": 2.428,
+        "input_tokens": 3023,
+        "output_tokens": 288,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_03",
+      "template": "classic",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "currency: predicted 'USD', expected None"
+      ],
+      "prediction": {
+        "vendor_name": "Underwood LLC",
+        "invoice_date": "2026-10-26",
+        "invoice_number": "961722",
+        "currency": "USD",
+        "subtotal": 6038.5,
+        "tax": 0.0,
+        "total": 6038.5,
+        "line_items": [
+          {
+            "description": "Custom API integration",
+            "quantity": 12.0,
+            "unit_price": 241.61,
+            "amount": 2899.32
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 2.0,
+            "unit_price": 1569.59,
+            "amount": 3139.18
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002617,
+        "latency_s": 1.522,
+        "input_tokens": 2611,
+        "output_tokens": 165,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_04",
+      "template": "classic",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "currency: predicted 'USD', expected None"
+      ],
+      "prediction": {
+        "vendor_name": "Rice-Maddox",
+        "invoice_date": "2025-03-09",
+        "invoice_number": "S710-QA",
+        "currency": "USD",
+        "subtotal": 32132.01,
+        "tax": 1606.6,
+        "total": 33738.61,
+        "line_items": [
+          {
+            "description": "HDMI cable 2m",
+            "quantity": 12.0,
+            "unit_price": 166.99,
+            "amount": 2003.88
+          },
+          {
+            "description": "Paper (case of 10 reams)",
+            "quantity": 1.0,
+            "unit_price": 143.85,
+            "amount": 143.85
+          },
+          {
+            "description": "Market research survey",
+            "quantity": 12.0,
+            "unit_price": 2494.83,
+            "amount": 29937.96
+          },
+          {
+            "description": "Paper (case of 10 reams)",
+            "quantity": 1.0,
+            "unit_price": 46.32,
+            "amount": 46.32
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003171,
+        "latency_s": 2.212,
+        "input_tokens": 2908,
+        "output_tokens": 264,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_05",
+      "template": "classic",
+      "degraded": true,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Nguyen, Smith and Hickman",
+        "invoice_date": "2025-01-12",
+        "invoice_number": "INV-91959",
+        "currency": "USD",
+        "subtotal": 7170.77,
+        "tax": 430.25,
+        "total": 7601.02,
+        "line_items": [
+          {
+            "description": "USB-C dock",
+            "quantity": 7.5,
+            "unit_price": 315.3,
+            "amount": 2364.75
+          },
+          {
+            "description": "SEO report",
+            "quantity": 2.0,
+            "unit_price": 2403.01,
+            "amount": 4806.02
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002671,
+        "latency_s": 1.532,
+        "input_tokens": 2647,
+        "output_tokens": 173,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_06",
+      "template": "classic",
+      "degraded": true,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Hall, Robinson and Jones",
+        "invoice_date": "2026-09-06",
+        "invoice_number": "INV-19305",
+        "currency": "USD",
+        "subtotal": 4681.49,
+        "tax": 292.59,
+        "total": 4974.08,
+        "line_items": [
+          {
+            "description": "Copywriting",
+            "quantity": 5.0,
+            "unit_price": 375.89,
+            "amount": 1879.45
+          },
+          {
+            "description": "Market research survey",
+            "quantity": 1.0,
+            "unit_price": 565.39,
+            "amount": 565.39
+          },
+          {
+            "description": "Mobile app QA testing",
+            "quantity": 1.0,
+            "unit_price": 664.1,
+            "amount": 664.1
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 10.0,
+            "unit_price": 13.25,
+            "amount": 132.5
+          },
+          {
+            "description": "Desk lamp",
+            "quantity": 2.5,
+            "unit_price": 398.35,
+            "amount": 995.88
+          },
+          {
+            "description": "Logo design",
+            "quantity": 1.0,
+            "unit_price": 444.17,
+            "amount": 444.17
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.00369,
+        "latency_s": 3.219,
+        "input_tokens": 3324,
+        "output_tokens": 322,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_07",
+      "template": "classic",
+      "degraded": true,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 0.5,
+      "fully_correct": false,
+      "errors": [
+        "line missing/wrong: {'description': 'Laptop stand', 'quantity': 4.0, 'unit_price': 513.76, 'amount': 2055.04}",
+        "line missing/wrong: {'description': 'Network switch 24-port', 'quantity': 1.0, 'unit_price': 26.55, 'amount': 26.55}"
+      ],
+      "prediction": {
+        "vendor_name": "Lee PLC",
+        "invoice_date": "2026-05-13",
+        "invoice_number": "D532-NE",
+        "currency": "USD",
+        "subtotal": 6485.99,
+        "tax": 405.37,
+        "total": 6891.36,
+        "line_items": [
+          {
+            "description": "Copywriting",
+            "quantity": 10.0,
+            "unit_price": 378.07,
+            "amount": 3780.7
+          },
+          {
+            "description": "Annual domain renewal",
+            "quantity": 5.0,
+            "unit_price": 124.74,
+            "amount": 623.7
+          },
+          {
+            "description": "Annual domain renewal",
+            "quantity": 4.0,
+            "unit_price": 513.76,
+            "amount": 2055.04
+          },
+          {
+            "description": "Laptop stand",
+            "quantity": 1.0,
+            "unit_price": 26.55,
+            "amount": 26.55
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003128,
+        "latency_s": 2.446,
+        "input_tokens": 2974,
+        "output_tokens": 234,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_08",
+      "template": "classic",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Fitzgerald, Brown and Edwards",
+        "invoice_date": "2026-10-30",
+        "invoice_number": "B268-QA",
+        "currency": "USD",
+        "subtotal": 348.56,
+        "tax": 21.79,
+        "total": 370.35,
+        "line_items": [
+          {
+            "description": "Mobile app QA testing",
+            "quantity": 1.0,
+            "unit_price": 348.56,
+            "amount": 348.56
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002382,
+        "latency_s": 1.607,
+        "input_tokens": 2462,
+        "output_tokens": 129,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_09",
+      "template": "classic",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "currency: predicted 'USD', expected None"
+      ],
+      "prediction": {
+        "vendor_name": "Allen-Foster",
+        "invoice_date": "2026-04-11",
+        "invoice_number": "INV-64948",
+        "currency": "USD",
+        "subtotal": 30826.55,
+        "tax": 0.0,
+        "total": 30826.55,
+        "line_items": [
+          {
+            "description": "Market research survey",
+            "quantity": 4.0,
+            "unit_price": 2045.06,
+            "amount": 8180.24
+          },
+          {
+            "description": "Software license",
+            "quantity": 1.0,
+            "unit_price": 522.81,
+            "amount": 522.81
+          },
+          {
+            "description": "Printer toner cartridge",
+            "quantity": 2.5,
+            "unit_price": 1401.26,
+            "amount": 3503.15
+          },
+          {
+            "description": "Data migration",
+            "quantity": 1.0,
+            "unit_price": 790.23,
+            "amount": 790.23
+          },
+          {
+            "description": "Copywriting",
+            "quantity": 7.5,
+            "unit_price": 2377.35,
+            "amount": 17830.12
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003381,
+        "latency_s": 2.986,
+        "input_tokens": 3062,
+        "output_tokens": 291,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_10",
+      "template": "classic",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "currency: predicted 'USD', expected None"
+      ],
+      "prediction": {
+        "vendor_name": "Harris-Walters",
+        "invoice_date": "2025-07-29",
+        "invoice_number": "820892",
+        "currency": "USD",
+        "subtotal": 1685.48,
+        "tax": 134.84,
+        "total": 1820.32,
+        "line_items": [
+          {
+            "description": "Shipping and handling",
+            "quantity": 2.0,
+            "unit_price": 104.5,
+            "amount": 209.0
+          },
+          {
+            "description": "Data migration",
+            "quantity": 1.0,
+            "unit_price": 4.52,
+            "amount": 4.52
+          },
+          {
+            "description": "Copywriting",
+            "quantity": 10.0,
+            "unit_price": 15.94,
+            "amount": 159.4
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 3.0,
+            "unit_price": 208.98,
+            "amount": 626.94
+          },
+          {
+            "description": "SEO report",
+            "quantity": 7.5,
+            "unit_price": 49.76,
+            "amount": 373.2
+          },
+          {
+            "description": "Security audit",
+            "quantity": 1.0,
+            "unit_price": 312.42,
+            "amount": 312.42
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003477,
+        "latency_s": 3.023,
+        "input_tokens": 3130,
+        "output_tokens": 304,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_11",
+      "template": "classic",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Fleming Ltd",
+        "invoice_date": "2025-09-15",
+        "invoice_number": "877236",
+        "currency": "USD",
+        "subtotal": 341.98,
+        "tax": 23.94,
+        "total": 365.92,
+        "line_items": [
+          {
+            "description": "Wireless keyboard",
+            "quantity": 1.0,
+            "unit_price": 341.98,
+            "amount": 341.98
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002345,
+        "latency_s": 1.302,
+        "input_tokens": 2439,
+        "output_tokens": 123,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_12",
+      "template": "classic",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "currency: predicted 'USD', expected None"
+      ],
+      "prediction": {
+        "vendor_name": "Lee, Murphy and Lin",
+        "invoice_date": "2025-04-25",
+        "invoice_number": "799330",
+        "currency": "USD",
+        "subtotal": 5426.18,
+        "tax": 339.14,
+        "total": 5765.32,
+        "line_items": [
+          {
+            "description": "27in monitor",
+            "quantity": 2.5,
+            "unit_price": 2152.65,
+            "amount": 5381.62
+          },
+          {
+            "description": "Annual domain renewal",
+            "quantity": 4.0,
+            "unit_price": 11.14,
+            "amount": 44.56
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002642,
+        "latency_s": 1.653,
+        "input_tokens": 2626,
+        "output_tokens": 169,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_13",
+      "template": "classic",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Parker, Ortiz and Powell",
+        "invoice_date": "2026-02-21",
+        "invoice_number": "956253",
+        "currency": null,
+        "subtotal": 3164.37,
+        "tax": 197.77,
+        "total": 3362.14,
+        "line_items": [
+          {
+            "description": "Cloud hosting (monthly)",
+            "quantity": 2.0,
+            "unit_price": 391.91,
+            "amount": 783.82
+          },
+          {
+            "description": "Copywriting",
+            "quantity": 1.0,
+            "unit_price": 2354.71,
+            "amount": 2354.71
+          },
+          {
+            "description": "Mobile app QA testing",
+            "quantity": 2.0,
+            "unit_price": 12.92,
+            "amount": 25.84
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.00285,
+        "latency_s": 1.828,
+        "input_tokens": 2750,
+        "output_tokens": 203,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_14",
+      "template": "classic",
+      "degraded": true,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Drake and Sons",
+        "invoice_date": "2025-08-22",
+        "invoice_number": "367095",
+        "currency": "USD",
+        "subtotal": 7989.66,
+        "tax": 699.1,
+        "total": 8688.76,
+        "line_items": [
+          {
+            "description": "Server maintenance",
+            "quantity": 1.0,
+            "unit_price": 40.96,
+            "amount": 40.96
+          },
+          {
+            "description": "Installation labor",
+            "quantity": 3.0,
+            "unit_price": 2460.41,
+            "amount": 7381.23
+          },
+          {
+            "description": "Support plan",
+            "quantity": 1.0,
+            "unit_price": 389.94,
+            "amount": 389.94
+          },
+          {
+            "description": "USB-C dock",
+            "quantity": 1.0,
+            "unit_price": 177.53,
+            "amount": 177.53
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003109,
+        "latency_s": 2.365,
+        "input_tokens": 2910,
+        "output_tokens": 244,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_15",
+      "template": "classic",
+      "degraded": true,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 0.0,
+      "fully_correct": false,
+      "errors": [
+        "vendor_name: predicted 'Dodson and Vance', expected 'Larson, Dodson and Vance'",
+        "line missing/wrong: {'description': 'USB-C dock', 'quantity': 4.0, 'unit_price': 285.84, 'amount': 1143.36}",
+        "line missing/wrong: {'description': 'Database tuning', 'quantity': 2.5, 'unit_price': 232.42, 'amount': 581.05}",
+        "line missing/wrong: {'description': 'Office chair', 'quantity': 2.5, 'unit_price': 103.28, 'amount': 258.2}",
+        "line missing/wrong: {'description': 'Backup storage 1TB', 'quantity': 12.0, 'unit_price': 198.07, 'amount': 2376.84}",
+        "line missing/wrong: {'description': 'Desk lamp', 'quantity': 2.0, 'unit_price': 257.19, 'amount': 514.38}",
+        "line missing/wrong: {'description': 'Printer toner cartridge', 'quantity': 5.0, 'unit_price': 2066.84, 'amount': 10334.2}"
+      ],
+      "prediction": {
+        "vendor_name": "Dodson and Vance",
+        "invoice_date": "2025-07-21",
+        "invoice_number": "A-2025-8446",
+        "currency": null,
+        "subtotal": 15208.03,
+        "tax": 760.4,
+        "total": 15968.43,
+        "line_items": [
+          {
+            "description": "USB-C dock",
+            "quantity": 2.5,
+            "unit_price": 232.42,
+            "amount": 581.05
+          },
+          {
+            "description": "Database tuning",
+            "quantity": 2.5,
+            "unit_price": 103.28,
+            "amount": 258.2
+          },
+          {
+            "description": "Office chair",
+            "quantity": 12.0,
+            "unit_price": 198.07,
+            "amount": 2376.84
+          },
+          {
+            "description": "Backup storage 1TB",
+            "quantity": 2.0,
+            "unit_price": 257.19,
+            "amount": 514.38
+          },
+          {
+            "description": "Desk lamp\nPrinter toner cartridge",
+            "quantity": 5.0,
+            "unit_price": 2066.84,
+            "amount": 10334.2
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003503,
+        "latency_s": 2.506,
+        "input_tokens": 3191,
+        "output_tokens": 297,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_16",
+      "template": "classic",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Stein-Silva",
+        "invoice_date": "2025-01-26",
+        "invoice_number": "T509-NE",
+        "currency": "USD",
+        "subtotal": 535.66,
+        "tax": 33.48,
+        "total": 569.14,
+        "line_items": [
+          {
+            "description": "Project management",
+            "quantity": 2.0,
+            "unit_price": 267.83,
+            "amount": 535.66
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002349,
+        "latency_s": 1.494,
+        "input_tokens": 2448,
+        "output_tokens": 122,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_17",
+      "template": "classic",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Williams Group",
+        "invoice_date": "2025-04-20",
+        "invoice_number": "S163-NE",
+        "currency": "USD",
+        "subtotal": 22675.04,
+        "tax": 1814.0,
+        "total": 24489.04,
+        "line_items": [
+          {
+            "description": "Copywriting",
+            "quantity": 2.0,
+            "unit_price": 13.85,
+            "amount": 27.7
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 1.0,
+            "unit_price": 1801.91,
+            "amount": 1801.91
+          },
+          {
+            "description": "Desk lamp",
+            "quantity": 5.0,
+            "unit_price": 1460.03,
+            "amount": 7300.15
+          },
+          {
+            "description": "Server maintenance",
+            "quantity": 1.0,
+            "unit_price": 45.64,
+            "amount": 45.64
+          },
+          {
+            "description": "Backup storage 1TB",
+            "quantity": 10.0,
+            "unit_price": 1323.73,
+            "amount": 13237.3
+          },
+          {
+            "description": "27in monitor",
+            "quantity": 2.0,
+            "unit_price": 19.22,
+            "amount": 38.44
+          },
+          {
+            "description": "Project management",
+            "quantity": 2.0,
+            "unit_price": 111.95,
+            "amount": 223.9
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003882,
+        "latency_s": 3.621,
+        "input_tokens": 3393,
+        "output_tokens": 365,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_18",
+      "template": "classic",
+      "degraded": false,
+      "currency": "USD",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Stuart, Higgins and Strickland",
+        "invoice_date": "2026-08-22",
+        "invoice_number": "K379-QA",
+        "currency": "USD",
+        "subtotal": 744.0,
+        "tax": 46.5,
+        "total": 790.5,
+        "line_items": [
+          {
+            "description": "Project management",
+            "quantity": 12.0,
+            "unit_price": 62.0,
+            "amount": 744.0
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002314,
+        "latency_s": 1.602,
+        "input_tokens": 2417,
+        "output_tokens": 119,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_c01",
+      "template": "classic",
+      "degraded": true,
+      "currency": "GBP",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Evans, Jones and Holmes",
+        "invoice_date": "2025-09-13",
+        "invoice_number": "313071",
+        "currency": "GBP",
+        "subtotal": 2396.59,
+        "tax": 149.79,
+        "total": 2546.38,
+        "line_items": [
+          {
+            "description": "Backup storage 1TB",
+            "quantity": 3.0,
+            "unit_price": 172.44,
+            "amount": 517.32
+          },
+          {
+            "description": "Market research survey",
+            "quantity": 1.0,
+            "unit_price": 1715.03,
+            "amount": 1715.03
+          },
+          {
+            "description": "Mobile app QA testing",
+            "quantity": 2.0,
+            "unit_price": 82.12,
+            "amount": 164.24
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002773,
+        "latency_s": 1.926,
+        "input_tokens": 2638,
+        "output_tokens": 207,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_c02",
+      "template": "classic",
+      "degraded": false,
+      "currency": "INR",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Parikh Group",
+        "invoice_date": "2026-08-04",
+        "invoice_number": "760009",
+        "currency": "INR",
+        "subtotal": 3394396.43,
+        "tax": 339439.64,
+        "total": 3733836.07,
+        "line_items": [
+          {
+            "description": "Network switch 24-port",
+            "quantity": 1.0,
+            "unit_price": 19797.66,
+            "amount": 19797.66
+          },
+          {
+            "description": "Software license",
+            "quantity": 1.0,
+            "unit_price": 3682.67,
+            "amount": 3682.67
+          },
+          {
+            "description": "Backup storage 1TB",
+            "quantity": 10.0,
+            "unit_price": 147256.09,
+            "amount": 1472560.9
+          },
+          {
+            "description": "Copywriting",
+            "quantity": 1.0,
+            "unit_price": 108358.42,
+            "amount": 108358.42
+          },
+          {
+            "description": "Laptop stand",
+            "quantity": 1.0,
+            "unit_price": 30013.88,
+            "amount": 30013.88
+          },
+          {
+            "description": "Backup storage 1TB",
+            "quantity": 10.0,
+            "unit_price": 138168.92,
+            "amount": 1381689.2
+          },
+          {
+            "description": "Annual domain renewal",
+            "quantity": 3.0,
+            "unit_price": 126097.9,
+            "amount": 378293.7
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.004149,
+        "latency_s": 3.489,
+        "input_tokens": 3586,
+        "output_tokens": 400,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_c03",
+      "template": "classic",
+      "degraded": false,
+      "currency": "JPY",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "Macias, Cabrera and Johnson",
+        "invoice_date": "2025-10-31",
+        "invoice_number": "INV-98017",
+        "currency": "JPY",
+        "subtotal": 3397398.0,
+        "tax": 203844.0,
+        "total": 3601242.0,
+        "line_items": [
+          {
+            "description": "Data migration",
+            "quantity": 4.0,
+            "unit_price": 19212.0,
+            "amount": 76848.0
+          },
+          {
+            "description": "Cloud hosting (monthly)",
+            "quantity": 7.5,
+            "unit_price": 302150.0,
+            "amount": 2266125.0
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 1.0,
+            "unit_price": 608.0,
+            "amount": 608.0
+          },
+          {
+            "description": "Desk lamp",
+            "quantity": 2.0,
+            "unit_price": 50775.0,
+            "amount": 101550.0
+          },
+          {
+            "description": "Data migration",
+            "quantity": 5.0,
+            "unit_price": 21290.0,
+            "amount": 106450.0
+          },
+          {
+            "description": "Security audit",
+            "quantity": 3.0,
+            "unit_price": 281939.0,
+            "amount": 845817.0
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.00364,
+        "latency_s": 2.595,
+        "input_tokens": 3302,
+        "output_tokens": 312,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_classic_c04",
+      "template": "classic",
+      "degraded": true,
+      "currency": "EUR",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "invoice_date: predicted '2025-03-11', expected '2025-11-03'"
+      ],
+      "prediction": {
+        "vendor_name": "Fiebig GmbH",
+        "invoice_date": "2025-03-11",
+        "invoice_number": "D274-WX",
+        "currency": "EUR",
+        "subtotal": 5684.67,
+        "tax": 397.93,
+        "total": 6082.6,
+        "line_items": [
+          {
+            "description": "Shipping and handling",
+            "quantity": 3.0,
+            "unit_price": 138.84,
+            "amount": 416.52
+          },
+          {
+            "description": "Desk lamp",
+            "quantity": 12.0,
+            "unit_price": 31.13,
+            "amount": 373.56
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 1.0,
+            "unit_price": 36.89,
+            "amount": 36.89
+          },
+          {
+            "description": "Market research survey",
+            "quantity": 2.0,
+            "unit_price": 797.75,
+            "amount": 1595.5
+          },
+          {
+            "description": "Mobile app QA testing",
+            "quantity": 3.0,
+            "unit_price": 1087.4,
+            "amount": 3262.2
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003329,
+        "latency_s": 2.526,
+        "input_tokens": 3049,
+        "output_tokens": 278,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_01",
+      "template": "typewriter",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "MOORE PLC",
+        "invoice_date": "2026-05-18",
+        "invoice_number": "INV-47700",
+        "currency": null,
+        "subtotal": 25899.41,
+        "tax": 2266.2,
+        "total": 28165.61,
+        "line_items": [
+          {
+            "description": "SERVER MAINTENANCE",
+            "quantity": 1.0,
+            "unit_price": 54.36,
+            "amount": 54.36
+          },
+          {
+            "description": "BACKUP STORAGE 1TB",
+            "quantity": 12.0,
+            "unit_price": 1082.89,
+            "amount": 12994.68
+          },
+          {
+            "description": "SECURITY AUDIT",
+            "quantity": 5.0,
+            "unit_price": 32.31,
+            "amount": 161.55
+          },
+          {
+            "description": "DATABASE TUNING",
+            "quantity": 4.0,
+            "unit_price": 137.69,
+            "amount": 550.76
+          },
+          {
+            "description": "SSL CERTIFICATE",
+            "quantity": 4.0,
+            "unit_price": 166.27,
+            "amount": 665.08
+          },
+          {
+            "description": "ONBOARDING WORKSHOP",
+            "quantity": 1.0,
+            "unit_price": 42.46,
+            "amount": 42.46
+          },
+          {
+            "description": "SOFTWARE LICENSE",
+            "quantity": 4.0,
+            "unit_price": 2104.72,
+            "amount": 8418.88
+          },
+          {
+            "description": "ANNUAL DOMAIN RENEWAL",
+            "quantity": 12.0,
+            "unit_price": 250.97,
+            "amount": 3011.64
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003979,
+        "latency_s": 3.353,
+        "input_tokens": 3278,
+        "output_tokens": 424,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_02",
+      "template": "typewriter",
+      "degraded": true,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "JIMENEZ GROUP",
+        "invoice_date": "2025-04-17",
+        "invoice_number": "514463",
+        "currency": null,
+        "subtotal": 5750.91,
+        "tax": 0.0,
+        "total": 5750.91,
+        "line_items": [
+          {
+            "description": "ANNUAL DOMAIN RENEWAL",
+            "quantity": 10.0,
+            "unit_price": 15.91,
+            "amount": 159.1
+          },
+          {
+            "description": "CLOUD HOSTING (MONTHLY)",
+            "quantity": 10.0,
+            "unit_price": 319.29,
+            "amount": 3192.9
+          },
+          {
+            "description": "SERVER MAINTENANCE",
+            "quantity": 12.0,
+            "unit_price": 56.03,
+            "amount": 672.36
+          },
+          {
+            "description": "27IN MONITOR",
+            "quantity": 2.5,
+            "unit_price": 46.69,
+            "amount": 116.72
+          },
+          {
+            "description": "ONBOARDING WORKSHOP",
+            "quantity": 12.0,
+            "unit_price": 40.81,
+            "amount": 489.72
+          },
+          {
+            "description": "SSL CERTIFICATE",
+            "quantity": 2.5,
+            "unit_price": 33.71,
+            "amount": 84.28
+          },
+          {
+            "description": "SOFTWARE LICENSE",
+            "quantity": 2.0,
+            "unit_price": 44.41,
+            "amount": 88.82
+          },
+          {
+            "description": "DESK LAMP",
+            "quantity": 1.0,
+            "unit_price": 270.06,
+            "amount": 270.06
+          },
+          {
+            "description": "USB-C DOCK",
+            "quantity": 7.5,
+            "unit_price": 27.74,
+            "amount": 208.05
+          },
+          {
+            "description": "TRAINING SESSION",
+            "quantity": 3.0,
+            "unit_price": 156.3,
+            "amount": 468.9
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.004431,
+        "latency_s": 4.16,
+        "input_tokens": 3563,
+        "output_tokens": 494,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_03",
+      "template": "typewriter",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "REESE-WALKER",
+        "invoice_date": "2025-12-02",
+        "invoice_number": "INV-70260",
+        "currency": null,
+        "subtotal": 3542.69,
+        "tax": 309.99,
+        "total": 3852.68,
+        "line_items": [
+          {
+            "description": "LOGO DESIGN",
+            "quantity": 1.0,
+            "unit_price": 671.29,
+            "amount": 671.29
+          },
+          {
+            "description": "SUPPORT PLAN",
+            "quantity": 10.0,
+            "unit_price": 287.14,
+            "amount": 2871.4
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.00243,
+        "latency_s": 1.602,
+        "input_tokens": 2365,
+        "output_tokens": 168,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_04",
+      "template": "typewriter",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "TURNER, HILL AND BROWN",
+        "invoice_date": "2026-08-13",
+        "invoice_number": "T872-QA",
+        "currency": null,
+        "subtotal": 14278.54,
+        "tax": 856.71,
+        "total": 15135.25,
+        "line_items": [
+          {
+            "description": "CLOUD HOSTING (MONTHLY)",
+            "quantity": 12.0,
+            "unit_price": 277.65,
+            "amount": 3331.8
+          },
+          {
+            "description": "SSL CERTIFICATE",
+            "quantity": 3.0,
+            "unit_price": 1366.2,
+            "amount": 4098.6
+          },
+          {
+            "description": "ONBOARDING WORKSHOP",
+            "quantity": 1.0,
+            "unit_price": 95.99,
+            "amount": 95.99
+          },
+          {
+            "description": "DATA MIGRATION",
+            "quantity": 4.0,
+            "unit_price": 52.75,
+            "amount": 211.0
+          },
+          {
+            "description": "ANNUAL DOMAIN RENEWAL",
+            "quantity": 10.0,
+            "unit_price": 240.41,
+            "amount": 2404.1
+          },
+          {
+            "description": "27IN MONITOR",
+            "quantity": 2.5,
+            "unit_price": 57.66,
+            "amount": 144.15
+          },
+          {
+            "description": "DATA MIGRATION",
+            "quantity": 2.0,
+            "unit_price": 1996.45,
+            "amount": 3992.9
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003718,
+        "latency_s": 3.243,
+        "input_tokens": 3120,
+        "output_tokens": 382,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_05",
+      "template": "typewriter",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "WILLIAMS LTD",
+        "invoice_date": "2026-08-02",
+        "invoice_number": "A-2026-9875",
+        "currency": null,
+        "subtotal": 26607.62,
+        "tax": 1862.53,
+        "total": 28470.15,
+        "line_items": [
+          {
+            "description": "MOBILE APP QA TESTING",
+            "quantity": 3.0,
+            "unit_price": 52.4,
+            "amount": 157.2
+          },
+          {
+            "description": "DATA MIGRATION",
+            "quantity": 5.0,
+            "unit_price": 330.75,
+            "amount": 1653.75
+          },
+          {
+            "description": "DATA MIGRATION",
+            "quantity": 2.0,
+            "unit_price": 72.79,
+            "amount": 145.58
+          },
+          {
+            "description": "CUSTOM API INTEGRATION",
+            "quantity": 7.5,
+            "unit_price": 1691.52,
+            "amount": 12686.4
+          },
+          {
+            "description": "DESK LAMP",
+            "quantity": 5.0,
+            "unit_price": 36.5,
+            "amount": 182.5
+          },
+          {
+            "description": "SOFTWARE LICENSE",
+            "quantity": 12.0,
+            "unit_price": 40.5,
+            "amount": 486.0
+          },
+          {
+            "description": "ONBOARDING WORKSHOP",
+            "quantity": 5.0,
+            "unit_price": 1121.22,
+            "amount": 5606.1
+          },
+          {
+            "description": "PRINTER TONER CARTRIDGE",
+            "quantity": 10.0,
+            "unit_price": 73.31,
+            "amount": 733.1
+          },
+          {
+            "description": "SOFTWARE LICENSE",
+            "quantity": 3.0,
+            "unit_price": 156.18,
+            "amount": 468.54
+          },
+          {
+            "description": "CUSTOM API INTEGRATION",
+            "quantity": 7.5,
+            "unit_price": 598.46,
+            "amount": 4488.45
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.004463,
+        "latency_s": 6.312,
+        "input_tokens": 3555,
+        "output_tokens": 506,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_06",
+      "template": "typewriter",
+      "degraded": true,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "WARNER, VALENTINE AND OSBORN",
+        "invoice_date": "2026-08-20",
+        "invoice_number": "A-2026-7968",
+        "currency": null,
+        "subtotal": 1881.38,
+        "tax": 117.59,
+        "total": 1998.97,
+        "line_items": [
+          {
+            "description": "ONBOARDING WORKSHOP",
+            "quantity": 3.0,
+            "unit_price": 21.37,
+            "amount": 64.11
+          },
+          {
+            "description": "ONBOARDING WORKSHOP",
+            "quantity": 2.0,
+            "unit_price": 35.3,
+            "amount": 70.6
+          },
+          {
+            "description": "OFFICE CHAIR",
+            "quantity": 7.5,
+            "unit_price": 232.89,
+            "amount": 1746.67
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002709,
+        "latency_s": 1.911,
+        "input_tokens": 2522,
+        "output_tokens": 216,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_07",
+      "template": "typewriter",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "currency: predicted 'USD', expected None"
+      ],
+      "prediction": {
+        "vendor_name": "WISE, LAMB AND MARTIN",
+        "invoice_date": "2026-07-07",
+        "invoice_number": "INV-61964",
+        "currency": "USD",
+        "subtotal": 28445.6,
+        "tax": 2488.99,
+        "total": 30934.59,
+        "line_items": [
+          {
+            "description": "CUSTOM API INTEGRATION",
+            "quantity": 1.0,
+            "unit_price": 1697.87,
+            "amount": 1697.87
+          },
+          {
+            "description": "DESK LAMP",
+            "quantity": 1.0,
+            "unit_price": 13.09,
+            "amount": 13.09
+          },
+          {
+            "description": "BACKUP STORAGE 1TB",
+            "quantity": 1.0,
+            "unit_price": 289.96,
+            "amount": 289.96
+          },
+          {
+            "description": "NETWORK SWITCH 24-PORT",
+            "quantity": 2.5,
+            "unit_price": 139.56,
+            "amount": 348.9
+          },
+          {
+            "description": "CUSTOM API INTEGRATION",
+            "quantity": 3.0,
+            "unit_price": 253.94,
+            "amount": 761.82
+          },
+          {
+            "description": "WIRELESS KEYBOARD",
+            "quantity": 10.0,
+            "unit_price": 2115.47,
+            "amount": 21154.7
+          },
+          {
+            "description": "USB-C DOCK",
+            "quantity": 2.0,
+            "unit_price": 6.92,
+            "amount": 13.84
+          },
+          {
+            "description": "27IN MONITOR",
+            "quantity": 2.0,
+            "unit_price": 1343.57,
+            "amount": 2687.14
+          },
+          {
+            "description": "CLOUD HOSTING (MONTHLY)",
+            "quantity": 4.0,
+            "unit_price": 369.57,
+            "amount": 1478.28
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.004302,
+        "latency_s": 3.724,
+        "input_tokens": 3473,
+        "output_tokens": 476,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_08",
+      "template": "typewriter",
+      "degraded": true,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "SINGLETON, ROSALES AND MITCHELL",
+        "invoice_date": "2026-01-31",
+        "invoice_number": "B181-US",
+        "currency": null,
+        "subtotal": 3966.71,
+        "tax": 396.67,
+        "total": 4363.38,
+        "line_items": [
+          {
+            "description": "INSTALLATION LABOR",
+            "quantity": 3.0,
+            "unit_price": 608.07,
+            "amount": 1824.21
+          },
+          {
+            "description": "WIRELESS KEYBOARD",
+            "quantity": 1.0,
+            "unit_price": 2142.5,
+            "amount": 2142.5
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.00247,
+        "latency_s": 1.611,
+        "input_tokens": 2392,
+        "output_tokens": 174,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_09",
+      "template": "typewriter",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "currency: predicted 'USD', expected None"
+      ],
+      "prediction": {
+        "vendor_name": "HARRISON, GILBERT AND BULLOCK",
+        "invoice_date": "2025-10-23",
+        "invoice_number": "B750-QA",
+        "currency": "USD",
+        "subtotal": 3565.11,
+        "tax": 311.95,
+        "total": 3877.06,
+        "line_items": [
+          {
+            "description": "HDMI CABLE 2M",
+            "quantity": 2.0,
+            "unit_price": 1741.8,
+            "amount": 3483.6
+          },
+          {
+            "description": "COPYWRITING",
+            "quantity": 1.0,
+            "unit_price": 10.21,
+            "amount": 10.21
+          },
+          {
+            "description": "PROJECT MANAGEMENT",
+            "quantity": 2.5,
+            "unit_price": 12.04,
+            "amount": 30.1
+          },
+          {
+            "description": "CLOUD HOSTING (MONTHLY)",
+            "quantity": 1.0,
+            "unit_price": 41.2,
+            "amount": 41.2
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002952,
+        "latency_s": 2.161,
+        "input_tokens": 2686,
+        "output_tokens": 251,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_10",
+      "template": "typewriter",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "currency: predicted 'USD', expected None"
+      ],
+      "prediction": {
+        "vendor_name": "MILLS LLC",
+        "invoice_date": "2025-01-17",
+        "invoice_number": "INV-58237",
+        "currency": "USD",
+        "subtotal": 19545.1,
+        "tax": 1368.16,
+        "total": 20913.26,
+        "line_items": [
+          {
+            "description": "INSTALLATION LABOR",
+            "quantity": 1.0,
+            "unit_price": 1719.34,
+            "amount": 1719.34
+          },
+          {
+            "description": "HDMI CABLE 2M",
+            "quantity": 1.0,
+            "unit_price": 6.48,
+            "amount": 6.48
+          },
+          {
+            "description": "HDMI CABLE 2M",
+            "quantity": 2.5,
+            "unit_price": 683.19,
+            "amount": 1707.98
+          },
+          {
+            "description": "SHIPPING AND HANDLING",
+            "quantity": 1.0,
+            "unit_price": 20.43,
+            "amount": 20.43
+          },
+          {
+            "description": "SUPPORT PLAN",
+            "quantity": 2.0,
+            "unit_price": 396.3,
+            "amount": 792.6
+          },
+          {
+            "description": "INSTALLATION LABOR",
+            "quantity": 7.5,
+            "unit_price": 2039.77,
+            "amount": 15298.27
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003424,
+        "latency_s": 3.43,
+        "input_tokens": 2936,
+        "output_tokens": 336,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_11",
+      "template": "typewriter",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "HARRIS-MOODY",
+        "invoice_date": "2026-03-27",
+        "invoice_number": "B719-NE",
+        "currency": null,
+        "subtotal": 6715.85,
+        "tax": 537.27,
+        "total": 7253.12,
+        "line_items": [
+          {
+            "description": "SERVER MAINTENANCE",
+            "quantity": 3.0,
+            "unit_price": 1444.8,
+            "amount": 4334.4
+          },
+          {
+            "description": "BACKUP STORAGE 1TB",
+            "quantity": 1.0,
+            "unit_price": 44.72,
+            "amount": 44.72
+          },
+          {
+            "description": "PAPER (CASE OF 10 REAMS)",
+            "quantity": 3.0,
+            "unit_price": 171.49,
+            "amount": 514.47
+          },
+          {
+            "description": "PAPER (CASE OF 10 REAMS)",
+            "quantity": 1.0,
+            "unit_price": 179.53,
+            "amount": 179.53
+          },
+          {
+            "description": "DATABASE TUNING",
+            "quantity": 2.0,
+            "unit_price": 520.45,
+            "amount": 1040.9
+          },
+          {
+            "description": "27IN MONITOR",
+            "quantity": 3.0,
+            "unit_price": 32.73,
+            "amount": 98.19
+          },
+          {
+            "description": "SSL CERTIFICATE",
+            "quantity": 12.0,
+            "unit_price": 41.97,
+            "amount": 503.64
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003652,
+        "latency_s": 2.933,
+        "input_tokens": 3089,
+        "output_tokens": 369,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_12",
+      "template": "typewriter",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "GARCIA-MURPHY",
+        "invoice_date": "2026-01-15",
+        "invoice_number": "A-2026-4915",
+        "currency": null,
+        "subtotal": 7481.01,
+        "tax": 374.05,
+        "total": 7855.06,
+        "line_items": [
+          {
+            "description": "SHIPPING AND HANDLING",
+            "quantity": 5.0,
+            "unit_price": 255.13,
+            "amount": 1275.65
+          },
+          {
+            "description": "MARKET RESEARCH SURVEY",
+            "quantity": 7.5,
+            "unit_price": 19.61,
+            "amount": 147.07
+          },
+          {
+            "description": "DESK LAMP",
+            "quantity": 10.0,
+            "unit_price": 250.97,
+            "amount": 2509.7
+          },
+          {
+            "description": "NETWORK SWITCH 24-PORT",
+            "quantity": 2.0,
+            "unit_price": 157.1,
+            "amount": 314.2
+          },
+          {
+            "description": "DESK LAMP",
+            "quantity": 1.0,
+            "unit_price": 762.58,
+            "amount": 762.58
+          },
+          {
+            "description": "ANNUAL DOMAIN RENEWAL",
+            "quantity": 1.0,
+            "unit_price": 2471.81,
+            "amount": 2471.81
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003566,
+        "latency_s": 3.049,
+        "input_tokens": 3053,
+        "output_tokens": 351,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_13",
+      "template": "typewriter",
+      "degraded": true,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "SANDERS-BANKS",
+        "invoice_date": "2026-10-16",
+        "invoice_number": "C228-WX",
+        "currency": null,
+        "subtotal": 20804.7,
+        "tax": 1820.41,
+        "total": 22625.11,
+        "line_items": [
+          {
+            "description": "COPYWRITING",
+            "quantity": 3.0,
+            "unit_price": 32.49,
+            "amount": 97.47
+          },
+          {
+            "description": "WIRELESS KEYBOARD",
+            "quantity": 5.0,
+            "unit_price": 1174.71,
+            "amount": 5873.55
+          },
+          {
+            "description": "MOBILE APP QA TESTING",
+            "quantity": 12.0,
+            "unit_price": 1236.14,
+            "amount": 14833.68
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.00274,
+        "latency_s": 2.627,
+        "input_tokens": 2549,
+        "output_tokens": 219,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_14",
+      "template": "typewriter",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "TYLER INC",
+        "invoice_date": "2026-10-18",
+        "invoice_number": "D878-WX",
+        "currency": null,
+        "subtotal": 24982.56,
+        "tax": 1998.6,
+        "total": 26981.16,
+        "line_items": [
+          {
+            "description": "USB-C DOCK",
+            "quantity": 1.0,
+            "unit_price": 47.0,
+            "amount": 47.0
+          },
+          {
+            "description": "LOGO DESIGN",
+            "quantity": 10.0,
+            "unit_price": 1077.59,
+            "amount": 10775.9
+          },
+          {
+            "description": "SEO REPORT",
+            "quantity": 3.0,
+            "unit_price": 57.06,
+            "amount": 171.18
+          },
+          {
+            "description": "ONBOARDING WORKSHOP",
+            "quantity": 2.0,
+            "unit_price": 247.29,
+            "amount": 494.58
+          },
+          {
+            "description": "INSTALLATION LABOR",
+            "quantity": 10.0,
+            "unit_price": 39.9,
+            "amount": 399.0
+          },
+          {
+            "description": "SEO REPORT",
+            "quantity": 12.0,
+            "unit_price": 570.57,
+            "amount": 6846.84
+          },
+          {
+            "description": "MARKET RESEARCH SURVEY",
+            "quantity": 7.5,
+            "unit_price": 15.81,
+            "amount": 118.58
+          },
+          {
+            "description": "DATABASE TUNING",
+            "quantity": 7.5,
+            "unit_price": 34.55,
+            "amount": 259.12
+          },
+          {
+            "description": "MOBILE APP QA TESTING",
+            "quantity": 2.0,
+            "unit_price": 294.13,
+            "amount": 588.26
+          },
+          {
+            "description": "SHIPPING AND HANDLING",
+            "quantity": 5.0,
+            "unit_price": 1056.42,
+            "amount": 5282.1
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.004438,
+        "latency_s": 3.919,
+        "input_tokens": 3572,
+        "output_tokens": 494,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_15",
+      "template": "typewriter",
+      "degraded": true,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "SINGLETON-KING",
+        "invoice_date": "2025-11-23",
+        "invoice_number": "711680",
+        "currency": null,
+        "subtotal": 10224.85,
+        "tax": 639.05,
+        "total": 10863.9,
+        "line_items": [
+          {
+            "description": "BACKUP STORAGE 1TB",
+            "quantity": 5.0,
+            "unit_price": 10.86,
+            "amount": 54.3
+          },
+          {
+            "description": "SHIPPING AND HANDLING",
+            "quantity": 4.0,
+            "unit_price": 52.39,
+            "amount": 209.56
+          },
+          {
+            "description": "HDMI CABLE 2M",
+            "quantity": 12.0,
+            "unit_price": 734.62,
+            "amount": 8815.44
+          },
+          {
+            "description": "HDMI CABLE 2M",
+            "quantity": 5.0,
+            "unit_price": 229.11,
+            "amount": 1145.55
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.00301,
+        "latency_s": 2.309,
+        "input_tokens": 2718,
+        "output_tokens": 261,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_16",
+      "template": "typewriter",
+      "degraded": false,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "GONZALES GROUP",
+        "invoice_date": "2026-07-04",
+        "invoice_number": "B683-NE",
+        "currency": null,
+        "subtotal": 360.03,
+        "tax": 0.0,
+        "total": 360.03,
+        "line_items": [
+          {
+            "description": "SSL CERTIFICATE",
+            "quantity": 1.0,
+            "unit_price": 360.03,
+            "amount": 360.03
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002174,
+        "latency_s": 1.215,
+        "input_tokens": 2229,
+        "output_tokens": 122,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_17",
+      "template": "typewriter",
+      "degraded": true,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "currency: predicted 'USD', expected None"
+      ],
+      "prediction": {
+        "vendor_name": "LANDRY PLC",
+        "invoice_date": "2025-03-17",
+        "invoice_number": "M771-NE",
+        "currency": "USD",
+        "subtotal": 44401.26,
+        "tax": 0.0,
+        "total": 44401.26,
+        "line_items": [
+          {
+            "description": "USB-C DOCK",
+            "quantity": 10.0,
+            "unit_price": 2133.15,
+            "amount": 21331.5
+          },
+          {
+            "description": "SSL CERTIFICATE",
+            "quantity": 1.0,
+            "unit_price": 193.93,
+            "amount": 193.93
+          },
+          {
+            "description": "SUPPORT PLAN",
+            "quantity": 1.0,
+            "unit_price": 15.15,
+            "amount": 15.15
+          },
+          {
+            "description": "WIRELESS KEYBOARD",
+            "quantity": 1.0,
+            "unit_price": 43.96,
+            "amount": 43.96
+          },
+          {
+            "description": "TRAINING SESSION",
+            "quantity": 3.0,
+            "unit_price": 1225.2,
+            "amount": 3675.6
+          },
+          {
+            "description": "TRAINING SESSION",
+            "quantity": 12.0,
+            "unit_price": 1517.91,
+            "amount": 18214.92
+          },
+          {
+            "description": "TRAINING SESSION",
+            "quantity": 5.0,
+            "unit_price": 185.24,
+            "amount": 926.2
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003715,
+        "latency_s": 3.052,
+        "input_tokens": 3152,
+        "output_tokens": 373,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_18",
+      "template": "typewriter",
+      "degraded": true,
+      "currency": "none",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "MCMILLAN, FISCHER AND GONZALEZ",
+        "invoice_date": "2025-06-01",
+        "invoice_number": "A-2025-9996",
+        "currency": null,
+        "subtotal": 10479.31,
+        "tax": 838.34,
+        "total": 11317.65,
+        "line_items": [
+          {
+            "description": "SHIPPING AND HANDLING",
+            "quantity": 1.0,
+            "unit_price": 298.18,
+            "amount": 298.18
+          },
+          {
+            "description": "MOBILE APP QA TESTING",
+            "quantity": 4.0,
+            "unit_price": 1261.79,
+            "amount": 5047.16
+          },
+          {
+            "description": "SHIPPING AND HANDLING",
+            "quantity": 2.5,
+            "unit_price": 1489.23,
+            "amount": 3723.07
+          },
+          {
+            "description": "INSTALLATION LABOR",
+            "quantity": 7.5,
+            "unit_price": 188.12,
+            "amount": 1410.9
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003113,
+        "latency_s": 2.485,
+        "input_tokens": 2807,
+        "output_tokens": 271,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_c01",
+      "template": "typewriter",
+      "degraded": false,
+      "currency": "JPY",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "GOULD LLC",
+        "invoice_date": "2026-03-22",
+        "invoice_number": "T734-QA",
+        "currency": "JPY",
+        "subtotal": 2336150.0,
+        "tax": 146009.0,
+        "total": 2482159.0,
+        "line_items": [
+          {
+            "description": "SSL CERTIFICATE",
+            "quantity": 2.5,
+            "unit_price": 3914.0,
+            "amount": 9785.0
+          },
+          {
+            "description": "SEO REPORT",
+            "quantity": 12.0,
+            "unit_price": 14806.0,
+            "amount": 177672.0
+          },
+          {
+            "description": "MOBILE APP QA TESTING",
+            "quantity": 1.0,
+            "unit_price": 367843.0,
+            "amount": 367843.0
+          },
+          {
+            "description": "LAPTOP STAND",
+            "quantity": 5.0,
+            "unit_price": 1390.0,
+            "amount": 6950.0
+          },
+          {
+            "description": "MARKET RESEARCH SURVEY",
+            "quantity": 1.0,
+            "unit_price": 5260.0,
+            "amount": 5260.0
+          },
+          {
+            "description": "SOFTWARE LICENSE",
+            "quantity": 5.0,
+            "unit_price": 353728.0,
+            "amount": 1768640.0
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.003419,
+        "latency_s": 2.532,
+        "input_tokens": 3026,
+        "output_tokens": 312,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_c02",
+      "template": "typewriter",
+      "degraded": true,
+      "currency": "EUR",
+      "split": "dev",
+      "field_accuracy": 0.8571428571428571,
+      "line_accuracy": 1.0,
+      "fully_correct": false,
+      "errors": [
+        "vendor_name: predicted 'MOCHLICHEN ROSENOW GBR', expected 'M\u00f6chlichen Rosenow GbR'"
+      ],
+      "prediction": {
+        "vendor_name": "MOCHLICHEN ROSENOW GBR",
+        "invoice_date": "2025-11-13",
+        "invoice_number": "D187-US",
+        "currency": "EUR",
+        "subtotal": 16643.47,
+        "tax": 832.17,
+        "total": 17475.64,
+        "line_items": [
+          {
+            "description": "DATA MIGRATION",
+            "quantity": 5.0,
+            "unit_price": 1941.15,
+            "amount": 9705.75
+          },
+          {
+            "description": "PRINTER TONER CARTRIDGE",
+            "quantity": 2.5,
+            "unit_price": 171.9,
+            "amount": 429.75
+          },
+          {
+            "description": "OFFICE CHAIR",
+            "quantity": 4.0,
+            "unit_price": 286.72,
+            "amount": 1146.88
+          },
+          {
+            "description": "NETWORK SWITCH 24-PORT",
+            "quantity": 1.0,
+            "unit_price": 42.77,
+            "amount": 42.77
+          },
+          {
+            "description": "SSL CERTIFICATE",
+            "quantity": 12.0,
+            "unit_price": 150.55,
+            "amount": 1806.6
+          },
+          {
+            "description": "DESK LAMP",
+            "quantity": 1.0,
+            "unit_price": 161.51,
+            "amount": 161.51
+          },
+          {
+            "description": "SERVER MAINTENANCE",
+            "quantity": 1.0,
+            "unit_price": 815.4,
+            "amount": 815.4
+          },
+          {
+            "description": "SSL CERTIFICATE",
+            "quantity": 1.0,
+            "unit_price": 38.81,
+            "amount": 38.81
+          },
+          {
+            "description": "COPYWRITING",
+            "quantity": 2.5,
+            "unit_price": 31.29,
+            "amount": 78.22
+          },
+          {
+            "description": "LAPTOP STAND",
+            "quantity": 2.0,
+            "unit_price": 1208.89,
+            "amount": 2417.78
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.004528,
+        "latency_s": 3.89,
+        "input_tokens": 3648,
+        "output_tokens": 503,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_c03",
+      "template": "typewriter",
+      "degraded": true,
+      "currency": "GBP",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "BRYANT PLC",
+        "invoice_date": "2025-06-30",
+        "invoice_number": "215834",
+        "currency": "GBP",
+        "subtotal": 8114.43,
+        "tax": 486.87,
+        "total": 8601.3,
+        "line_items": [
+          {
+            "description": "ONBOARDING WORKSHOP",
+            "quantity": 2.5,
+            "unit_price": 1962.01,
+            "amount": 4905.02
+          },
+          {
+            "description": "USB-C DOCK",
+            "quantity": 4.0,
+            "unit_price": 58.33,
+            "amount": 233.32
+          },
+          {
+            "description": "CUSTOM API INTEGRATION",
+            "quantity": 12.0,
+            "unit_price": 236.41,
+            "amount": 2836.92
+          },
+          {
+            "description": "INSTALLATION LABOR",
+            "quantity": 3.0,
+            "unit_price": 46.39,
+            "amount": 139.17
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.002929,
+        "latency_s": 2.117,
+        "input_tokens": 2641,
+        "output_tokens": 255,
+        "parse_error": null
+      }
+    },
+    {
+      "doc_id": "inv_typewriter_c04",
+      "template": "typewriter",
+      "degraded": false,
+      "currency": "INR",
+      "split": "dev",
+      "field_accuracy": 1.0,
+      "line_accuracy": 1.0,
+      "fully_correct": true,
+      "errors": [],
+      "prediction": {
+        "vendor_name": "PERI-CHATTERJEE",
+        "invoice_date": "2025-11-27",
+        "invoice_number": "782149",
+        "currency": "INR",
+        "subtotal": 2933302.88,
+        "tax": 0.0,
+        "total": 2933302.88,
+        "line_items": [
+          {
+            "description": "DATABASE TUNING",
+            "quantity": 7.5,
+            "unit_price": 6919.48,
+            "amount": 51896.1
+          },
+          {
+            "description": "DATA MIGRATION",
+            "quantity": 1.0,
+            "unit_price": 22189.66,
+            "amount": 22189.66
+          },
+          {
+            "description": "LAPTOP STAND",
+            "quantity": 3.0,
+            "unit_price": 2604.13,
+            "amount": 7812.39
+          },
+          {
+            "description": "USB-C DOCK",
+            "quantity": 1.0,
+            "unit_price": 911.61,
+            "amount": 911.61
+          },
+          {
+            "description": "SERVER MAINTENANCE",
+            "quantity": 4.0,
+            "unit_price": 197746.46,
+            "amount": 790985.84
+          },
+          {
+            "description": "DESK LAMP",
+            "quantity": 2.0,
+            "unit_price": 32782.14,
+            "amount": 65564.28
+          },
+          {
+            "description": "CLOUD HOSTING (MONTHLY)",
+            "quantity": 2.0,
+            "unit_price": 27788.02,
+            "amount": 55576.04
+          },
+          {
+            "description": "ONBOARDING WORKSHOP",
+            "quantity": 12.0,
+            "unit_price": 161530.58,
+            "amount": 1938366.96
+          }
+        ],
+        "confidence": 0.0
+      },
+      "call": {
+        "cost_usd": 0.004234,
+        "latency_s": 3.565,
+        "input_tokens": 3472,
+        "output_tokens": 455,
+        "parse_error": null
+      }
+    }
+  ]
+}

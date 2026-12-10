@@ -204,6 +204,41 @@ On dev, all the checks together flag all 15 claims Haiku got wrong and 1 of 15 i
 
 **By print style (agent, held-out):** compact 60% fully correct, offset 20%. Scanned-looking forms: 3 of 9 fully correct, vs 5 of 11 clean ones.
 
+## Comparing other models (dev only)
+
+Haiku 4.5 compared with Kimi K3.1 (`us.moonshotai.kimi-k3.1`, US cross-region profile) and Amazon Nova Pro (`amazon.nova-pro-v1:0`, in-region) on the dev sets only (2026-12-10): same frozen prompts, same agent and checks (image check included; both models accept images), cached Textract output, so only the model calls are new. No per-model prompt tuning. Held-out was not run for Kimi or Nova; the Haiku column is the frozen dev result from the tables above. Full pipeline (invoices: agent v2, claims: agent):
+
+| | Haiku 4.5 | Kimi K3.1 | Nova Pro |
+|---|---|---|---|
+| **Invoices, 66 dev** | | | |
+| Field / line accuracy | 99.6% / 98.1% | 99.6% / 100% | 98.9% / 97.7% |
+| Fully correct | 95.5% | 97.0% | 90.9% |
+| Auto-filed | 92.4% (61) | 98.5% (65) | 75.8% (50) |
+| Wrong auto-filed | 0 of 61 | 1 of 65 | 2 of 50 |
+| Cost per invoice (incl. Textract) | $0.0164 | $0.0371 | $0.0145 |
+| Median / p95 latency | 1.9 / 7.4 s | 2.3 / 10.2 s | 3.5 / 9.9 s |
+| **Claims, 30 dev** | | | |
+| Field / service-line accuracy | 94.8% / 99.2% | 97.6% / 100% | 96.2% / 53.8% |
+| Fully correct | 60.0% | 83.3% | 36.7% |
+| Auto-filed | 56.7% (17) | 76.7% (23) | 36.7% (11) |
+| Wrong auto-filed | 0 of 17 | 0 of 23 | 1 of 11 |
+| Cost per claim (incl. Textract) | $0.0268 | $0.0801 | $0.0270 |
+| Median / p95 latency | 3.4 / 11.5 s | 13.7 / 31.3 s | 4.5 / 17.2 s |
+| Per-document $0.05 cost cap fired | 0 | 6 | 0 |
+
+- **Model-call spend for the comparison:** Kimi $3.74, Nova Pro $0.66 (96 dev documents each). No crashes and no malformed outputs from either model (every call returned a tool answer).
+- **Kimi** was the most accurate, mainly on claims (83.3% fully correct vs 60.0%), but cost about 2.3x Haiku per invoice and 3x per claim, and claims took a median 13.7 s because Kimi writes about 2,200 output tokens per claim, mostly hidden reasoning. Its 5 wrong claims were all the billing NPI, and the checks sent all 5 to review. The $0.05 cost cap (set with Haiku prices) stopped corrections on 6 claims; 4 of those were wrong and 2 were correct claims flagged by a check.
+- **Nova Pro** cost about the same as Haiku but got only 53.8% of claim service lines right and needed a correction attempt on 25 of 30 claims.
+- **Date order:** Kimi (`inv_banded_c04`) and Nova (`inv_banded_c04`, `inv_classic_c04`) auto-filed invoices with day and month swapped. The value-on-page check cannot catch this because the same digits are printed. Haiku read both correctly. This is the one error type that got past the checks for the other models.
+- **Haiku was the only model with 0 wrong auto-filed documents** (0 of 78 auto-filed across the 96 dev documents). It stays the default model.
+- **Small samples:** 66 invoices and 30 claims, one run each. Kimi runs without temperature 0, so a rerun can differ.
+- **Latency** is local wall time per document from separate runs (Haiku's from its original dev runs), so it includes network variation; compare it loosely.
+- The Nova run surfaced a bug that Haiku never triggered on dev: when the image reader marked the whole line-item list as unclear (`inv_typewriter_15`), the review flag held schema objects instead of plain data, so saving the eval results failed. Fixed; it did not change any routing decision.
+
+- **Cost is computed from the tokens Bedrock reports, at the price of the exact route called** (`src/config/model_prices.py`, with date and source): uncached input, cache reads, cache writes and output are priced separately. Reasoning tokens are billed as output.
+- **Kimi's prompt caching is automatic on Bedrock:** most of its input comes back as cache reads or cache writes rather than normal input, so its cost depends on what was sent shortly before. This project did not enable prompt caching for Haiku or Nova, so their input is all normal input.
+- **Kimi does not accept a temperature setting** through Converse, so its calls run without `temperature: 0` and its answers can vary between runs. Haiku and Nova run at temperature 0.
+
 ## Limitations
 
 - **Synthetic data only.** Every invoice and claim was generated for this project; no real document has been tested.
@@ -212,6 +247,8 @@ On dev, all the checks together flag all 15 claims Haiku got wrong and 1 of 15 i
 - **Unknown performance on real documents:** real scans, handwriting, stamps, multi-page documents and other invoice layouts may fail in ways these sets never show.
 - **Confidence is effectively binary.** Any failed check sets it to 0; otherwise it is Textract's mean word confidence, which is high on these documents. On claims dev, every threshold from 0.50 to 0.95 routed the same way, so the threshold mostly separates "all checks passed" from "a check failed" and cannot rank how likely a passing document is to be wrong.
 - **Open issues listed above:** no image cross-check for claims, the unfixed claims row-grouping bug, and row shifts on strongly tilted invoice scans.
+- **Claims row grouping (unfixed):** text lines are grouped into rows by comparing each line with the row's first item, so a value printed slightly lower can start a new row. It caused the held-out `cms_offset_04` false alarm. On the 30 dev claims it moves no service-line value (0 of 101 lines) and explains none of the 13 claims sent to review; the offset print style, where it shows up, is held-out only.
+- **One known false alarm on dev claims:** `cms_software_05` was sent to review although its extraction is correct: the value-on-page check reported the patient's date of birth as not printed, while the same check finds it on the other 29 dev claims. Safe direction (review, not a wrong auto-file); cause not investigated yet.
 
 ## Reproduce the evals
 

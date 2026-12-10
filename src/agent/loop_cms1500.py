@@ -23,7 +23,8 @@ import time
 from src.agent.loop import ESCALATE_SPEC, MAX_ATTEMPTS, MAX_COST_PER_DOC_USD, AgentResult
 from src.agent.validators_cms1500 import Failure, page_text_from_textract, validate_claim
 from src.config.settings import BEDROCK_MODEL_ID, DATA_DIR
-from src.extract.bedrock_structure import USD_PER_M_INPUT, USD_PER_M_OUTPUT, _client
+from src.config.model_prices import cost_usd, inference_config
+from src.extract.bedrock_structure import _client
 from src.extract.cms1500_structure import (
     PROMPT_VERSION, SYSTEM_PROMPT, TOOL_SPEC, _to_claim, build_user_text, structure_claim,
 )
@@ -109,7 +110,7 @@ def _correction_call(doc_id: str, attempt: int, user_text: str, current: Cms1500
         system=[{"text": CORRECTION_SYSTEM}],
         messages=[{"role": "user", "content": [{"text": message}]}],
         toolConfig={"tools": [SUBMIT_SPEC, ESCALATE_SPEC], "toolChoice": {"any": {}}},
-        inferenceConfig={"maxTokens": 4000, "temperature": 0},
+        inferenceConfig=inference_config(BEDROCK_MODEL_ID, 4000),
     )
     latency = time.perf_counter() - start
     usage = resp.get("usage", {})
@@ -119,10 +120,11 @@ def _correction_call(doc_id: str, attempt: int, user_text: str, current: Cms1500
         "failures_in": [f.to_dict() for f in failures],
         "action": tool["name"] if tool else None,
         "tool_input": tool["input"] if tool else None,
-        "input_tokens": usage.get("inputTokens", 0), "output_tokens": usage.get("outputTokens", 0),
+        "input_tokens": usage.get("inputTokens", 0), "cache_read_input_tokens": usage.get("cacheReadInputTokens", 0),
+        "cache_write_input_tokens": usage.get("cacheWriteInputTokens", 0), "output_tokens": usage.get("outputTokens", 0),
         "latency_s": round(latency, 3),
-        "cost_usd": round(usage.get("inputTokens", 0) / 1e6 * USD_PER_M_INPUT
-                          + usage.get("outputTokens", 0) / 1e6 * USD_PER_M_OUTPUT, 6),
+        "cost_usd": cost_usd(BEDROCK_MODEL_ID, usage.get("inputTokens", 0), usage.get("outputTokens", 0),
+                             usage.get("cacheReadInputTokens", 0), usage.get("cacheWriteInputTokens", 0)),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")

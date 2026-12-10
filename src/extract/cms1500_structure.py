@@ -15,7 +15,8 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from src.config.settings import BEDROCK_MODEL_ID, DATA_DIR
-from src.extract.bedrock_structure import USD_PER_M_INPUT, USD_PER_M_OUTPUT, _center, _client, page_slope
+from src.config.model_prices import cost_usd, inference_config
+from src.extract.bedrock_structure import _center, _client, page_slope
 from src.extract.textract_client import query_answers
 from src.schema.cms1500 import Cms1500Claim, ServiceLine
 
@@ -142,7 +143,7 @@ def structure_claim(doc_id: str, textract_response: dict, *, allow_call: bool = 
             system=[{"text": SYSTEM_PROMPT}],
             messages=[{"role": "user", "content": [{"text": user_text}]}],
             toolConfig={"tools": [TOOL_SPEC], "toolChoice": {"tool": {"name": "record_claim"}}},
-            inferenceConfig={"maxTokens": 4000, "temperature": 0},
+            inferenceConfig=inference_config(BEDROCK_MODEL_ID, 4000),
         )
         latency = time.perf_counter() - start
         usage = resp.get("usage", {})
@@ -150,10 +151,11 @@ def structure_claim(doc_id: str, textract_response: dict, *, allow_call: bool = 
         record = {
             "doc_id": doc_id, "model_id": BEDROCK_MODEL_ID, "prompt_version": PROMPT_VERSION,
             "input_text": user_text, "output": tool_input, "stop_reason": resp.get("stopReason"),
-            "input_tokens": usage.get("inputTokens", 0), "output_tokens": usage.get("outputTokens", 0),
+            "input_tokens": usage.get("inputTokens", 0), "cache_read_input_tokens": usage.get("cacheReadInputTokens", 0),
+        "cache_write_input_tokens": usage.get("cacheWriteInputTokens", 0), "output_tokens": usage.get("outputTokens", 0),
             "latency_s": round(latency, 3),
-            "cost_usd": round(usage.get("inputTokens", 0) / 1e6 * USD_PER_M_INPUT
-                              + usage.get("outputTokens", 0) / 1e6 * USD_PER_M_OUTPUT, 6),
+            "cost_usd": cost_usd(BEDROCK_MODEL_ID, usage.get("inputTokens", 0), usage.get("outputTokens", 0),
+                             usage.get("cacheReadInputTokens", 0), usage.get("cacheWriteInputTokens", 0)),
         }
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
